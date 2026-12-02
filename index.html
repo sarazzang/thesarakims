@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sara Kim · 김사라</title>
-<meta name="description" content="AI 데이터·모델 평가에서 출발해 AI 매장, 메타버스 100화점, 그림과 음악까지. 김사라를 소개합니다.">
+<meta name="description" content="사이트를 새롭게 준비하고 있습니다. 곧 다시 만나요.">
 <meta property="og:title" content="Sara Kim · 김사라">
 <meta property="og:description" content="Founder · AI Data & Evaluation · AI Creator · Educator">
 <meta property="og:url" content="https://thesarakims.com">
@@ -18,7 +18,6 @@
 <style>
 :root{
   --bg:#0a0a0a;
-  --bg2:#111111;
   --line:#262626;
   --silver:#cfcfcf;
   --silver-hi:#f2f2f2;
@@ -29,11 +28,9 @@
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--silver);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--silver);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:1px solid var(--silver-hi);outline-offset:4px}
 
 /* film grain */
@@ -47,472 +44,35 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
 
 .label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.nav .mark{font-family:var(--serif);font-size:18px;letter-spacing:.04em;color:var(--silver-hi)}
-.nav ul{display:flex;gap:clamp(16px,2.6vw,36px);list-style:none}
-.nav ul a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .3s}
-.nav ul a:hover{color:var(--silver-hi)}
-.nav ul a.order-cta{color:#0a0a0a;background:var(--silver-hi);padding:10px 16px;border:1px solid var(--silver-hi);transition:background .3s,color .3s}
-.nav ul a.order-cta:hover{background:transparent;color:var(--silver-hi)}
-
-/* hero */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#161616 0%,#0a0a0a 62%)}
-#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#stage.drag{cursor:grabbing}
-.hero-text{position:absolute;left:0;right:0;bottom:clamp(54px,9vh,96px);text-align:center;pointer-events:none;padding:0 var(--pad)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,10.5vw,190px);line-height:.9;letter-spacing:-.025em;text-shadow:0 0 40px rgba(0,0,0,.6)}
-.hero h1 i{font-style:italic}
-.roles{margin-top:clamp(16px,2.6vh,26px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.hero .label{position:absolute;top:clamp(76px,11vh,110px);left:0;right:0;text-align:center;pointer-events:none}
-.hint{position:absolute;top:clamp(98px,14vh,136px);left:0;right:0;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--dim);pointer-events:none;transition:opacity .8s}
-.scroll-cue{position:absolute;left:50%;bottom:14px;z-index:3;width:1px;height:34px;background:linear-gradient(var(--silver),transparent);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--pad);background:radial-gradient(ellipse at 50% 42%,#161616 0%,#0a0a0a 62%)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:-.025em;margin-top:clamp(18px,3vh,30px)}
+h1 i{font-style:italic}
+.rule{width:1px;height:clamp(36px,7vh,64px);background:linear-gradient(var(--silver),transparent);margin:clamp(26px,5vh,44px) auto clamp(20px,3.5vh,30px);transform-origin:top;animation:cue 2.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.msg{font-size:clamp(15px,1.6vw,18px);color:var(--silver);max-width:28em}
+.sub{margin-top:8px;font-size:14px;color:var(--muted)}
+.contact{position:absolute;left:0;right:0;bottom:clamp(22px,4vh,40px);font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.contact a{color:var(--muted);transition:color .3s}
+.contact a:hover{color:var(--silver-hi)}
 
-/* entrance */
 .in{opacity:0;transform:translateY(18px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
 .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
 @keyframes rise{to{opacity:1;transform:none}}
-@keyframes fade{to{opacity:1}}
 
-/* sections */
-section{position:relative;padding:clamp(64px,10vh,120px) var(--pad)}
-.wrap{max-width:1280px;margin:0 auto}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:clamp(36px,6vh,64px)}
-.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.01em;color:var(--silver-hi)}
-.head .label{white-space:nowrap}
-
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-.js .rv.on{opacity:1;transform:none}
-
-/* about */
-.about .wrap{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,5vw,80px)}
-.about p.big{font-size:clamp(20px,2.2vw,30px);line-height:1.6;color:var(--silver-hi);font-weight:300;letter-spacing:-.01em}
-.about p.big em{font-style:normal;color:var(--muted)}
-
-/* work */
-.work-list{list-style:none;border-top:1px solid var(--line)}
-.work-item{display:grid;grid-template-columns:70px 1.1fr 1fr 220px;gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(28px,4vh,42px) 0;border-bottom:1px solid var(--line);transition:padding .5s cubic-bezier(.2,.7,.2,1)}
-.work-item:hover{padding-left:14px}
-.work-item .no{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:18px}
-.work-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,46px);line-height:1.1;color:var(--silver-hi)}
-.work-item .tag{display:block;margin-top:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.work-item p{font-size:15px;color:var(--silver)}
-.work-item .side{justify-self:end;width:100%}
-.work-item .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--bg2)}
-.work-item .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6);transition:filter .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.work-item:hover .thumb img{filter:none;transform:scale(1.04)}
-.visit{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver-hi);border:1px solid #3a3a3a;padding:13px 20px;transition:background .3s,color .3s,border-color .3s}
-.visit:hover{background:var(--silver-hi);color:#0a0a0a;border-color:var(--silver-hi)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.chips span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 10px}
-
-.press{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;letter-spacing:.06em;color:var(--silver-hi);border-bottom:1px solid #444;padding-bottom:3px;transition:border-color .3s}
-.press:hover{border-color:var(--silver-hi)}
-.press small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-/* gallery */
-.gallery .grid{display:flex;flex-wrap:wrap;gap:clamp(36px,5vh,56px) clamp(18px,2.4vw,32px)}
-.art{flex-grow:var(--r);flex-basis:calc(var(--r) * 250px);text-align:left;display:block;min-width:0}
-.art .frame{aspect-ratio:var(--r)}
-.art .frame img{height:100%;object-fit:cover}
-.art .frame{overflow:hidden;background:var(--bg2)}
-.art img{width:100%;height:auto;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.9)}
-.art:hover img{transform:scale(1.03);filter:none}
-.art .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
-.art .cap b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--silver-hi);line-height:1.25}
-.art .cap i{font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--dim);white-space:nowrap}
-.art .award{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;color:#bdbdbd;border:1px solid #3a3a3a;padding:4px 9px}
-
-/* music */
-.music .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px)}
-.song{text-align:left}
-.song .cv{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg2)}
-.song .cv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transition:filter .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.song:hover .cv img,.song:focus-visible .cv img{filter:none;transform:scale(1.04)}
-.song .play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .4s}
-.song:hover .play{opacity:1}
-.song .play::before{content:"";width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:rgba(10,10,10,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat;backdrop-filter:blur(4px)}
-.song b{display:block;margin-top:14px;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--silver-hi);line-height:1.3}
-.song i{font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--dim)}
-.more{margin-top:clamp(40px,6vh,60px);display:flex;justify-content:center}
-
-/* career */
-.career-list{list-style:none;border-top:1px solid var(--line)}
-.career-list li{display:grid;grid-template-columns:1fr 1.3fr 160px;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.career-list strong{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,26px);color:var(--silver-hi);letter-spacing:.02em}
-.career-list span{font-size:14px;color:var(--muted)}
-.career-list em{font-style:normal;justify-self:end;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
-
-/* contact */
-.contact{text-align:center;padding-bottom:clamp(70px,10vh,120px)}
-.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,200px);line-height:.9;letter-spacing:-.02em}
-.contact h2 i{font-style:italic}
-.contact .mail{display:inline-block;margin-top:clamp(30px,5vh,48px);font-size:clamp(18px,2vw,26px);color:var(--silver-hi);border-bottom:1px solid #444;padding-bottom:6px;transition:border-color .3s}
-.contact .mail:hover{border-color:var(--silver-hi)}
-.links{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pad) calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:200;display:none;background:#070707;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.lb.open{display:block;animation:fade .35s ease}
-.lb-inner{min-height:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(70px,9vh,90px) var(--pad) 50px;max-width:1500px;margin:0 auto}
-.lb-img img{max-height:82vh;width:auto;max-width:100%;margin:0 auto}
-.lb-text h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.1;color:var(--silver-hi)}
-.lb-text .en{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:4px}
-.lb-text .meta{margin-top:10px;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-.lb-text .lead{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:17px;font-weight:500;color:var(--silver-hi);line-height:1.7}
-.lb-text .desc{margin-top:14px;font-size:15px;color:var(--silver)}
-.lb-close{position:fixed;top:16px;right:calc(var(--pad) - 10px);z-index:210;width:44px;height:44px;font-size:26px;line-height:1;color:var(--silver-hi)}
-.lb-nav{display:flex;gap:10px;margin-top:30px}
-.lb-nav button{border:1px solid #3a3a3a;padding:10px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
-.lb-nav button:hover{border-color:var(--silver-hi);color:var(--silver-hi)}
-.lb.video .lb-inner{grid-template-columns:1fr;max-width:1100px}
-.yt{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.lb.video h3{margin-top:22px;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--silver-hi)}
-
-/* responsive */
-@media (max-width:980px){
-  .work-item{grid-template-columns:44px 1fr;row-gap:14px}
-  .work-item p,.work-item .side{grid-column:2}
-  .work-item .side{justify-self:start;max-width:420px}
-  .chips{justify-content:flex-start}
-  .about .wrap{grid-template-columns:1fr;gap:20px}
-  .music .grid{grid-template-columns:repeat(2,1fr)}
-  .career-list li{grid-template-columns:1fr auto;row-gap:2px}
-  .career-list span{grid-column:1/-1;grid-row:2}
-  .lb-inner{grid-template-columns:1fr}
-  .lb-img img{max-height:62vh}
-}
-@media (max-width:720px){
-  .nav ul{gap:14px}
-  .nav ul a{font-size:11px;letter-spacing:.14em}
-  .hero h1{font-size:clamp(60px,19vw,110px)}
-  .roles{gap:6px 14px;font-size:10px;letter-spacing:.2em;max-width:320px;margin-left:auto;margin-right:auto}
-  .head{flex-direction:column;align-items:flex-start;gap:8px}
-  .gallery .grid{display:block}
-  .art{margin-bottom:44px}
-  .art .frame{aspect-ratio:auto}
-  .art .frame img{height:auto}
-  footer{flex-direction:column;align-items:center;gap:6px}
-}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .in{opacity:1;transform:none}
-  .js .rv{opacity:1;transform:none}
+  body::after,.silver,.rule{animation:none}
+  .in{animation:none;opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-
-<nav class="nav" id="nav">
-  <a class="mark" href="#top">Sara Kim</a>
-  <ul>
-    <li><a class="order-cta" href="/gallery/">AI Art Work Order <span aria-hidden="true">→</span></a></li>
-  </ul>
-</nav>
-
-<header class="hero" id="top">
-  <canvas id="stage" aria-label="작품과 앨범이 떠 있는 3D 공간"></canvas>
-  <p class="label in d1">Portfolio · 2026</p>
-  <p class="hint in d4" id="hint">드래그해서 돌려보고, 작품을 눌러보세요</p>
-  <div class="hero-text">
-    <h1 class="in d2"><span class="silver">Sara <i>Kim</i></span></h1>
-    <div class="roles in d3"><span>Founder</span><span>AI Data &amp; Evaluation</span><span>AI Creator</span><span>Educator</span></div>
-  </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
-</header>
-
-
-<section class="about" id="about">
-  <div class="wrap">
-    <p class="label rv">About</p>
-    <p class="big rv"><span style="color:var(--silver-hi)">AI 데이터를 다루던 사람이 가게를 열고, 그림을 그리고, 노래를 만듭니다. 모두 AI로.</span><br><br><span style="font-size:.78em;color:var(--silver)">대화형 AI와 음성인식 데이터에서 출발했습니다. SK텔레콤·NAVER·NCSOFT·카카오에서 모델 평가와 학습 데이터 품질을 다뤘고, 2025년 롯데몰 은평에 AI 매장 <em>RARALAND.AI</em>를 열었습니다. 지금은 동네 가게가 입점하는 3D 메타버스 <em>100화점</em>을 운영하며, AI로 그림과 음악을 만들고 AI를 가르칩니다.</span></p>
-  </div>
-</section>
-
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="head rv"><h2>Work</h2><span class="label">Selected projects</span></div>
-    <ul class="work-list">
-      <li class="work-item rv">
-        <span class="no">01</span>
-        <div><h3>100화점</h3><span class="tag">Web 3D Metaverse · 2026 · Live</span></div>
-        <p>실제 동네 가게가 입점하는 웹 3D 메타버스 상가. 가게마다 3D 매장과 네이버 예약, 게임 속 결제를 연결합니다.<br><a class="press" href="https://www.daenews.co.kr/27013" target="_blank" rel="noopener"><small>Press</small> 기사 보기 ↗</a></p>
-        <div class="side"><a class="visit" href="https://raraland-ai.com" target="_blank" rel="noopener">raraland-ai.com <span aria-hidden="true">↗</span></a></div>
-      </li>
-      <li class="work-item rv">
-        <span class="no">02</span>
-        <div><h3>RARALAND.AI</h3><span class="tag">Founder · CEO · 2025 – 2026</span></div>
-        <p>서울시·롯데 청년창업 공모로 롯데몰 은평에서 1년간 운영한 AI 매장. 생성형 AI로 만드는 커스텀 제품과 AI 교육.<br><a class="press" href="https://www.themosttimes.co.kr/53089" target="_blank" rel="noopener"><small>Press · 더모스트타임즈</small> 기사 보기 ↗</a></p>
-        <div class="side"><div class="thumb"><img src="a/store.webp" alt="롯데몰 은평 RARALAND AI 매장" loading="lazy" width="1388" height="964"></div></div>
-      </li>
-      <li class="work-item rv">
-        <span class="no">03</span>
-        <div><h3>AI Data &amp; Evaluation</h3><span class="tag">LLM · Speech AI</span></div>
-        <p>LLM-as-a-Judge 평가, Synthetic·Instruction·Preference 데이터 구축, Safety 규정 작성, 음성인식·음성합성 데이터 품질 관리.</p>
-        <div class="side chips"><span>SK Telecom</span><span>NAVER</span><span>NCSOFT</span><span>Kakao</span></div>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="gallery" id="gallery">
-  <div class="wrap">
-    <div class="head rv"><h2>Gallery</h2><span class="label">AI-generated works · 2026</span></div>
-    <div class="grid" id="artGrid"></div>
-  </div>
-</section>
-
-<section class="music" id="music">
-  <div class="wrap">
-    <div class="head rv"><h2>Music</h2><span class="label">saraislove · AI Music</span></div>
-    <div class="grid" id="songGrid"></div>
-    <div class="more rv"><a class="visit" href="https://www.youtube.com/@saraislove-AI" target="_blank" rel="noopener">YouTube @saraislove-AI <span aria-hidden="true">↗</span></a></div>
-  </div>
-</section>
-
-<section class="career" id="career">
-  <div class="wrap">
-    <div class="head rv"><h2>Career</h2><span class="label">Where I've been</span></div>
-    <ul class="career-list">
-      <li class="rv"><strong>RARALAND.AI</strong><span>AI Retail · Metaverse 100화점</span><em>Founder</em></li>
-      <li class="rv"><strong>SK Telecom</strong><span>LLM-as-a-Judge · Synthetic Data · Safety</span><em>LLM Data</em></li>
-      <li class="rv"><strong>NAVER</strong><span>Speech Recognition DB · QA/QC</span><em>Speech AI</em></li>
-      <li class="rv"><strong>NCSOFT</strong><span>Speech Synthesis · Model Evaluation</span><em>TTS</em></li>
-      <li class="rv"><strong>Kakao</strong><span>Conversational AI</span><em>Conv. AI</em></li>
-      <li class="rv"><strong>GLG</strong><span>Global expert network · AI</span><em>Advisor</em></li>
-      <li class="rv"><strong>Lectures</strong><span>명지전문대 AI게임소프트웨어학과 · 한국항공대 · 고양여성인력개발센터</span><em>AI Lecturer</em></li>
-    </ul>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <p class="label rv">Contact</p>
-  <h2 class="rv" style="margin-top:22px"><span class="silver">Let's <i>talk</i></span></h2>
-  <a class="mail rv" href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a>
-  <div class="links rv">
-    <a class="visit" href="https://www.linkedin.com/in/raraland/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="visit" href="https://www.youtube.com/@saraislove-AI" target="_blank" rel="noopener">YouTube ↗</a>
-    <a class="visit" href="https://raraland-ai.com" target="_blank" rel="noopener">100화점 ↗</a>
-  </div>
-</section>
-
-<footer><span>© 2026 Sara Kim</span><span>thesarakims.com</span></footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="자세히 보기">
-  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
-  <div class="lb-inner" id="lbInner"></div>
-</div>
-
-<script>
-const WORKS=[
-  {t:'서울은 나를 기억할까', k:'seoul', meta:'2026 · AI-generated image', award:'2026 AI 이미지 콘테스트 입선 · 사단법인 한국사진작가협회',
-   lead:'오래된 흑백 사진 속 가족이 인화지 밖으로 걸어 나왔다.',
-   desc:'그들에게 익숙했던 서울은 하늘을 찌르는 빌딩과 낯선 거리로 변해 있다. 아이는 감탄하고, 아버지는 길을 잃은 듯 두리번거리며, 할머니는 사라진 동네를 떠올리며 눈시울을 붉힌다. 그러나 지금의 서울을 걷는 사람들은 고개를 숙인 채 화면만 볼 뿐, 아무도 이들을 알아보지 못한다.'},
-  {t:'만원(滿員)', k:'manwon', meta:'2026 · AI-generated image',
-   lead:'출근길 지하철이 빈틈없이 가득 찼다. 그러나 좌석과 통로, 손잡이를 채운 것은 사람이 아니라 수백 대의 휴대폰이다.',
-   desc:'창밖으로 햇살 가득한 한강과 남산이 지나가지만, 어떤 화면도 그쪽을 향하지 않는다. 사람으로 붐비는 도시에서 우리는 정말 그곳에 있는지를 묻는다.'},
-  {t:'CROWD NOISE', k:'crowd', meta:'2026 · 29.7 × 42 cm · AI-generated image, digital print on canvas',
-   lead:'붉은색과 푸른색, 두 원색의 미세한 반복이 화면 전체를 덮는다. 거리에 따라 하나의 보라색 면으로 지각된다.',
-   desc:'근접한 시선 앞에서 그 색의 입자는 같은 박자 위에 선 익명의 군중으로 전환된다. 중앙의 음파는 채색이 아닌 여백으로 구현되어, 부재가 곧 형상이 되는 역설을 드러낸다. 엄격한 반복의 질서 속에 놓인 단 하나의 어긋남, 누워 있는 한 인물만이 처음부터 혼색되지 않은 보라로 존재한다. 뮤지션 7illin(홍승훈)을 위해 제작되었다.'},
-  {t:'Iassc', k:'iassc', meta:'2026 · 53.0 × 72.7 cm · AI-generated image, print on canvas',
-   lead:'멀리서는 단단하고, 가까이에서는 따뜻하다.<br>가장 깊이 갈라진 자리에, 가장 밝은 빛이 머문다.',
-   desc:'Two dark forms rise from a single root, like a tree that does not bend. Their edges are cool, almost cold, but inside they are deep and warm. The space where they part, like a wound, is the brightest place in the painting.'},
-  {t:'서울제색도', en:'Seoul After the Rain', k:'rain', meta:'2026 · AI-generated image',
-   lead:'겸재 정선은 비 갠 뒤 안개 속에 드러나는 인왕산을 그렸다.',
-   desc:'오늘날 서울의 산에 다시 안개가 걷히면, 그 능선은 금 가고 녹슨 낡은 콘크리트 건물들로 이루어져 있다. 「인왕제색도」의 구도에 AI 이미지를 결합해, 개발이 지나간 자리에 남은 서울의 또 다른 풍경을 묻는다.'},
-  {t:'정체', en:'停滯', k:'jeongche', meta:'2026 · AI-generated image',
-   lead:'광화문에서 일을 마치고 돌아가던 저녁, 세종대로는 꽉 막혀 있었다. 이 길은 원래 말이 달리던 길이었을 텐데.',
-   desc:'빽빽한 차량 격자 한가운데 아스팔트를 걷어낸 흙 한 줌을 남겼다. 흙은 포장된 도시 아래 아직 남아 있는 옛길이고, 그 위에 선 흰 말은 그 길의 원래 주인이다. 말은 달리지도, 비켜서지도 않고 그저 제자리에 서 있다. 모든 것이 멈춘 순간에야 비로소 눈에 들어오는 존재처럼.'},
-  {t:'White, Within', k:'white', meta:'2026 · 27.3 × 22.0 cm · AI-generated image, print on canvas',
-   lead:'겨울의 빛 아래, 가장 안쪽에 온기를 품은 백동백.<br>조용하고 쉽게 다가가기 어려워 보이지만, 그 안에는 오래도록 사랑을 지켜내는 따뜻한 마음이 있다.',
-   desc:'A white camellia holds its warmth at the quiet center of winter. She may seem reserved and difficult to approach at first, yet within her lives a tender heart that keeps love for a long time. This work was made for someone who knows how to love deeply, with the hope that she, too, will be loved and cherished for a long time.'},
-  {t:'Christian Barbershop', k:'ctb', meta:'2026 · 53.0 × 72.7 cm · AI-generated image, print on canvas',
-   lead:'가장 낮은 곳에서 시작된 선.<br>그 선은 꺾이지 않고, 조용히 빛의 자리에 닿는다.',
-   desc:'From the darkest ground, a single line rises without bending and becomes a cross. As it climbs, the green slowly grows clearer. This painting is about a place built on a new beginning.'}
-];
-const SONGS=[
-  {t:'Midnight Arcade Circuit', kind:'Album · 7 tracks', v:'V-ket7anxJ4', list:'OLAK5uy_nVrYh9fCaZ1NSYgpvJYG-aRWoCwl3Lk6Y'},
-  {t:'Velvet Snow', kind:'Album · 30 tracks', v:'QZaSjTjm1wU', list:'OLAK5uy_kc1WQXkrm49fVj2RDFTZSEhDpT3Ele7xU'},
-  {t:'SLEIGH MODE', kind:'Album · 28 tracks', v:'GgQ9GjvA924', list:'OLAK5uy_l13UfWkXCnHE5ar6abgbJe96HqtG38iJM'},
-  {t:'Somewhere in Between', kind:'Album · 10 tracks', v:'ZvQye3WgvJk', list:'OLAK5uy_mdBKWkoOWK8BAgu1wMXfNgx6xIPZ4GICY'},
-  {t:'A Journey in Search of Light', kind:'Album · 7 tracks', v:'Lhkb1L6ePfY', list:'OLAK5uy_mvOSOOL-fh-OIhNDVzeVk8iJWE8bKjdzI'},
-  {t:'고양이 김로로', kind:'Album · 4 tracks', v:'-oV8ZtT9ZSU', list:'OLAK5uy_l7xDqaRhlpWPsCNFj6MktNYtPb1BrHMwk'},
-  {t:'自明 (자명)', kind:'Single', v:'4GC0jwdk_Bk'},
-  {t:'보내줘야만 하는 너', kind:'Single', v:'y8MJMHDhiqc'},
-  {t:'넌 참 웃기는 남자야', kind:'Single', v:'cLx6YLEMLsU'}
-];
-const SIZES={white:[886,1100],seoul:[1100,1375],manwon:[1100,619],crowd:[880,1100],rain:[1100,733],iassc:[821,1100],jeongche:[1100,733],ctb:[825,1100]};
-
-(()=>{
-  const $=s=>document.querySelector(s);
-  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  /* gallery */
-  $('#artGrid').innerHTML=WORKS.map((w,i)=>{const [W,H]=SIZES[w.k];return `
-    <button class="art rv" style="--r:${(W/H).toFixed(3)}" data-i="${i}" aria-label="${esc(w.t)} 자세히 보기">
-      <div class="frame"><img src="a/g-${w.k}-t.webp" alt="${esc(w.t)}" loading="lazy" width="${W}" height="${H}"></div>
-      <div class="cap"><b>${esc(w.t)}</b><i>${String(i+1).padStart(2,'0')}</i></div>
-      ${w.award?`<span class="award">${esc(w.award.split(' · ')[0])}</span>`:''}
-    </button>`}).join('');
-
-  /* music */
-  $('#songGrid').innerHTML=SONGS.map((s,i)=>`
-    <button class="song rv" data-i="${i}" aria-label="${esc(s.t)} 재생">
-      <div class="cv"><img src="a/covers-${s.v.replace(/^-/,'')}.webp" alt="" loading="lazy" width="480" height="480"><span class="play"></span></div>
-      <b>${esc(s.t)}</b><i>${esc(s.kind)}</i>
-    </button>`).join('');
-
-  /* lightbox */
-  const lb=$('#lb'), inner=$('#lbInner'); let cur=0, lastFocus=null;
-  function showArt(i){
-    cur=(i+WORKS.length)%WORKS.length; const w=WORKS[cur];
-    lb.classList.remove('video');
-    inner.innerHTML=`
-      <div class="lb-img"><img src="a/g-${w.k}-hq.webp" alt="${esc(w.t)}"></div>
-      <div class="lb-text">
-        <h3>${esc(w.t)}</h3>${w.en?`<p class="en">${esc(w.en)}</p>`:''}
-        <p class="meta">${esc(w.meta)}</p>
-        ${w.award?`<p class="meta" style="color:#bdbdbd">${esc(w.award)}</p>`:''}
-        <p class="lead">${w.lead}</p>
-        <p class="desc">${esc(w.desc)}</p>
-        <div class="lb-nav"><button data-go="-1">← Prev</button><button data-go="1">Next →</button></div>
-      </div>`;
-    lb.scrollTop=0;
-  }
-  function showSong(i){
-    const s=SONGS[i];
-    lb.classList.add('video');
-    inner.innerHTML=`<div><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${s.v}?autoplay=1&playsinline=1${s.list?'&list='+s.list:''}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(s.t)}"></iframe></div><h3>${esc(s.t)}</h3><p class="label" style="margin-top:6px">${esc(s.kind)}</p></div>`;
-  }
-  function open(fn,i){lastFocus=document.activeElement;fn(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
-  function close(){lb.classList.remove('open');inner.innerHTML='';document.body.style.overflow='';lastFocus&&lastFocus.focus()}
-  $('#artGrid').addEventListener('click',e=>{const b=e.target.closest('.art');b&&open(showArt,+b.dataset.i)});
-  $('#songGrid').addEventListener('click',e=>{const b=e.target.closest('.song');b&&open(showSong,+b.dataset.i)});
-  window.__open={art:i=>open(showArt,i),song:i=>open(showSong,i)};
-  $('#lbClose').addEventListener('click',close);
-  lb.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){showArt(cur+ +g.dataset.go);return}
-    if(e.target===lb||e.target===inner)close()});
-  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close();
-    if(!lb.classList.contains('video')){if(e.key==='ArrowRight')showArt(cur+1);if(e.key==='ArrowLeft')showArt(cur-1)}});
-
-  /* nav background */
-  const nav=$('#nav'); const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
-  /* reveal */
-  const els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(el=>io.observe(el));
-  } else els.forEach(el=>el.classList.add('on'));
-})();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(()=>{
-  const cv=document.getElementById('stage');
-  if(!window.THREE){cv.remove();return}
-  let gl;
-  try{gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){cv.remove();return}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  gl.setPixelRatio(Math.min(devicePixelRatio,2));
-  const scene=new THREE.Scene();
-  const cam=new THREE.PerspectiveCamera(34,1,.1,100);
-  const ring=new THREE.Group(); scene.add(ring);
-  const FLOOR=-2.35;
-
-  /* cards: artworks + album covers, interleaved */
-  const items=[];
-  WORKS.forEach((w,i)=>{const [W,H]=SIZES[w.k];items.push({src:`a/g-${w.k}-t.webp`,r:W/H,kind:'art',i})});
-  SONGS.forEach((s,i)=>items.push({src:`a/covers-${s.v.replace(/^-/,'')}.webp`,r:1,kind:'song',i}));
-  const order=[];const a=items.filter(x=>x.kind=='art'),b=items.filter(x=>x.kind=='song');
-  while(a.length||b.length){a.length&&order.push(a.shift());a.length&&order.push(a.shift());b.length&&order.push(b.shift())}
-
-  const VS=`varying vec2 vUv;varying float vDepth;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}`;
-  const FS=`uniform sampler2D map;uniform float uRefl;uniform float uHover;uniform float uNear;uniform float uFar;varying vec2 vUv;varying float vDepth;
-  void main(){vec4 c=texture2D(map,vUv);
-    float fog=1.-smoothstep(uNear,uFar,vDepth);
-    float side=gl_FrontFacing?1.:.32;
-    vec2 e=min(vUv,1.-vUv);float edge=smoothstep(0.,.012,min(e.x,e.y));
-    vec3 col=c.rgb*(.55+.45*fog)*side*(1.+uHover*.18);
-    float a=mix(.0,1.,fog*.85+.15)*edge;
-    if(uRefl>0.){a*=uRefl*(1.-smoothstep(0.,.55,vUv.y));col*=.8;}
-    gl_FragColor=vec4(col,a);}`;
-  const loader=new THREE.TextureLoader();
-  const N=order.length, R=innerWidth<720?4.6:6.2, H=innerWidth<720?1.55:1.9;
-  const cards=[];
-  order.forEach((it,k)=>{
-    const tex=loader.load(it.src);tex.anisotropy=4;
-    const w=H*it.r, geo=new THREE.PlaneGeometry(w,H);
-    const mk=refl=>new THREE.ShaderMaterial({uniforms:{map:{value:tex},uRefl:{value:refl},uHover:{value:0},uNear:{value:10},uFar:{value:27}},vertexShader:VS,fragmentShader:FS,transparent:true,side:THREE.DoubleSide,depthWrite:!refl});
-    const th=k/N*Math.PI*2, y=Math.sin(k*1.7)*.32;
-    const holder=new THREE.Group();
-    holder.position.set(Math.sin(th)*R,0,Math.cos(th)*R); holder.rotation.y=th;
-    const m=new THREE.Mesh(geo,mk(0)); m.position.y=y; m.userData=it;
-    const rf=new THREE.Mesh(geo,mk(.28)); rf.scale.y=-1; rf.position.y=2*FLOOR-y;
-    holder.add(m,rf); ring.add(holder); cards.push({m,rf,y,ph:k*.9});
-  });
-
-  /* floor line glow + dust */
-  const fl=new THREE.Mesh(new THREE.RingGeometry(R-.02,R+.02,128),new THREE.MeshBasicMaterial({color:0x9a9a9a,transparent:true,opacity:.13,side:THREE.DoubleSide}));
-  fl.rotation.x=-Math.PI/2; fl.position.y=FLOOR; scene.add(fl);
-  const P=700,pos=new Float32Array(P*3);
-  for(let i=0;i<P;i++){const r=3+Math.random()*13,t=Math.random()*Math.PI*2;pos[i*3]=Math.sin(t)*r;pos[i*3+1]=-3+Math.random()*9;pos[i*3+2]=Math.cos(t)*r}
-  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xdddddd,size:.035,transparent:true,opacity:.55,depthWrite:false}));
-  scene.add(dust);
-
-  /* sizing */
-  function size(){const w=cv.clientWidth,h=cv.clientHeight;gl.setSize(w,h,false);cam.aspect=w/h;
-    cam.fov=w<720?56:34;cam.updateProjectionMatrix()}
-  size();addEventListener('resize',size);
-
-  /* interaction */
-  let rot=0,vel=reduce?0:.0016,auto=reduce?0:.0016,mx=0,my=0,tmx=0,tmy=0,drag=false,lx=0,moved=0,hover=null;
-  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
-  const hint=document.getElementById('hint');
-  function pick(e){const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);
-    const hit=ray.intersectObjects(cards.map(c=>c.m))[0];return hit&&hit.face&&hit.object.userData?hit:null}
-  cv.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;cv.classList.add('drag');try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-  cv.addEventListener('pointermove',e=>{
-    const r=cv.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5;
-    if(drag){const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);vel=dx*.0045;rot+=dx*.0045}
-    else if(e.pointerType==='mouse'){const h=pick(e);hover=h?h.object:null;cv.style.cursor=hover?'pointer':'grab'}
-  });
-  const up=e=>{if(!drag)return;drag=false;cv.classList.remove('drag');
-    if(moved<6){const h=pick(e);if(h){const d=h.object.userData;window.__open&&window.__open[d.kind](d.i)}}
-    else hint&&(hint.style.opacity=0)};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=false;cv.classList.remove('drag')});
-
-  /* scroll spin + visibility */
-  let lastY=scrollY,visible=true;
-  addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;if(!reduce)vel+=d*.00045},{passive:true});
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);
-
-  const clock=new THREE.Clock();
-  function frame(){
-    requestAnimationFrame(frame);
-    if(!visible)return;
-    const t=clock.getElapsedTime();
-    if(!drag){vel+=(auto-vel)*.03;rot+=vel}
-    ring.rotation.y=rot;
-    mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
-    const prog=Math.min(1,scrollY/innerHeight);
-    const mob=innerWidth<720;
-    cam.position.set(mx*2.2,(mob?2.2:2.3)-my*1.2+prog*1.5,(mob?11.8:16.5)-prog*3);
-    cam.lookAt(0,mob?-1.1:-1.05,0);
-    cards.forEach(c=>{const f=reduce?0:Math.sin(t*.8+c.ph)*.08;c.m.position.y=c.y+f;c.rf.position.y=2*FLOOR-c.y-f;
-      const u=c.m.material.uniforms.uHover;u.value+=((hover===c.m?1:0)-u.value)*.15});
-    dust.rotation.y=t*.012;dust.position.y=reduce?0:Math.sin(t*.2)*.15;
-    gl.render(scene,cam);
-  }
-  frame();
-})();
-</script>
+<main>
+  <p class="label in d1">Under Construction</p>
+  <h1 class="silver in d2">Sara <i>Kim</i></h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="msg in d3">사이트를 새롭게 준비하고 있습니다.</p>
+  <p class="sub in d4">곧 다시 만나요.</p>
+  <p class="contact in d4"><a href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a></p>
+</main>
 </body>
 </html>
