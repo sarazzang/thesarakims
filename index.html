@@ -65,7 +65,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
     <li><a href="#find">막힌 곳 찾기</a></li>
     <li><a href="#solutions">솔루션</a></li>
     <li><a href="#process">진행 방식</a></li>
-    <li><a href="#proof">사라킴</a></li>
+    <li><a href="#proof">사례</a></li>
+    <li><a href="ceo/">대표 소개</a></li>
     <li class="keep"><a class="btn" href="#contact">문의하기</a></li>
   </ul>
 </nav>
@@ -119,18 +120,19 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 <main>
 
 <style>
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px)}
-.figs b{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(84px,11vw,190px);line-height:.95;letter-spacing:-.02em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,56px)}
+.figs b{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(72px,9vw,156px);line-height:.95;letter-spacing:-.02em;white-space:nowrap}
 .figs b small{font-family:var(--sans);font-size:.3em;font-weight:700;letter-spacing:-.04em;margin-left:.12em}
 .figs p{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:clamp(17px,1.4vw,21px);color:var(--white)}
 .figs p em{display:block;font-style:normal;font-size:16px;color:var(--muted)}
-@media (max-width:760px){.figs{grid-template-columns:1fr;gap:44px}}
+@media (max-width:860px){.figs{grid-template-columns:1fr 1fr;gap:44px 24px}}
 </style>
 <section class="band">
   <div class="wrap figs">
+    <div class="rv"><b class="silver">4<small>개사</small></b><p>AI 실무를 쌓은 기업<em>SK텔레콤, NAVER, NCSOFT, 카카오</em></p></div>
+    <div class="rv"><b class="silver">10<small>개+</small></b><p>직접 만들어 운영한 사이트와 AI 도구<em>홈페이지, 3D 메타버스, 챗봇, 키오스크, 게임</em></p></div>
+    <div class="rv"><b class="silver">3<small>곳</small></b><p>AI를 강의한 기관<em>명지전문대, 한국항공대, 고양여성인력개발센터</em></p></div>
     <div class="rv"><b class="silver">0<small>원</small></b><p>첫 상담과 진단<em>무엇이 막혔는지부터 듣습니다</em></p></div>
-    <div class="rv"><b class="silver">3<small>만원</small></b><p>100화점 3D 매장, 한 달<em>7일 무료로 써 보신 뒤 결정</em></p></div>
-    <div class="rv"><b class="silver">3<small>분야</small></b><p>현장, AI 설계, DX 전문가가 함께<em>세 분야가 모여 하나의 AI 솔루션을 만듭니다</em></p></div>
   </div>
 </section>
 
@@ -238,36 +240,21 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 </section>
 
 <style>
-.proof-photo{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden}
-.proof-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62) contrast(1.08)}
-.proof-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,1) 2%,rgba(10,10,10,.55) 44%,rgba(10,10,10,.15) 100%)}
-.proof-photo .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vh,84px)}
-.proof-photo h2{font-size:clamp(40px,7vw,116px);line-height:1.1}
-.proof-photo p{margin-top:24px;max-width:30em;font-size:clamp(18px,1.5vw,22px);line-height:1.65;color:var(--white)}
-.names{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(34px,6vh,60px) 0;border-bottom:1px solid var(--line)}
-.names span{font-family:var(--sans);font-weight:700;font-size:clamp(26px,3.6vw,56px);line-height:1.2;letter-spacing:-.04em;color:var(--white)}
-.names p{flex-basis:100%;margin-top:10px;color:var(--muted)}
-.cases{list-style:none;margin-top:clamp(40px,7vh,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.cases{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.cases.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cases.three li{padding-top:22px;border-top:1px solid #4a4a4a}
+.seen{margin:clamp(56px,9vh,104px) 0 clamp(24px,4vh,40px);font-size:clamp(30px,3.8vw,56px);line-height:1.15}
 .cases h3{font-size:clamp(24px,2.2vw,34px);line-height:1.25}
 .cases p{margin-top:12px}
 .cases a{display:inline-block;margin-top:14px;font-size:16px;font-weight:500;color:var(--white);border-bottom:1px solid #6a6a6a;padding-bottom:3px;transition:border-color .25s}
 .cases a:hover{border-color:var(--white)}
 .cases a+a{margin-left:18px}
-@media (max-width:860px){.cases{grid-template-columns:1fr;gap:40px}}
+.more{margin-top:clamp(40px,7vh,72px)}
+@media (max-width:860px){.cases,.cases.three{grid-template-columns:1fr;gap:40px}}
 </style>
-<section id="proof">
-  <div class="proof-photo">
-    <img src="a/store.webp" alt="롯데몰 은평에 있던 RARALAND AI 매장 전경" width="1388" height="964">
-    <div class="wrap">
-      <h2 class="rv">직접 가게를<br>해 봐서 압니다</h2>
-      <p class="rv">사라킴 대표 김사라는 롯데몰 은평에서 AI 매장 RARALAND.AI를 1년 동안 직접 운영했습니다. 매장 챗봇, 주문 키오스크, SNS 콘텐츠, 운영 자동화를 모두 AI로 만들어 썼습니다.</p>
-    </div>
-  </div>
-  <div class="wrap" style="padding-bottom:var(--gap)">
-    <div class="names rv">
-      <span>SK텔레콤</span><span>NAVER</span><span>NCSOFT</span><span>카카오</span><span>GLG</span>
-      <p>AI 모델 평가와 학습 데이터를 다뤘고, 지금은 GLG에서 AI 분야를 자문합니다.</p>
-    </div>
+<section class="band" id="proof" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><h2>이렇게<br>해 왔습니다</h2><i>Cases</i></div>
     <ul class="cases">
       <li class="rv">
         <h3>RARALAND.AI</h3>
@@ -277,13 +264,25 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
       <li class="rv">
         <h3>100화점</h3>
         <p>실제 가게가 입점하는 웹 3D 메타버스 상가. 가게마다 3D 매장을 만들고 예약으로 이어지게 합니다.</p>
-        <a href="https://raraland-ai.com" target="_blank" rel="noopener">들어가 보기</a><a href="https://www.daenews.co.kr/27013" target="_blank" rel="noopener">동아경제신문 기사</a>
-      </li>
-      <li class="rv">
-        <h3>입점 회사의 변화</h3>
-        <p>한 바디케어 브랜드는 100화점에 입점한 뒤 자사몰 구매가 늘었습니다. 담당자분이 직접 전해 주신 소식입니다.</p>
+        <a href="https://raraland-ai.com" target="_blank" rel="noopener">소상공인들이 모여 있는 100화점 입장하기</a><a href="https://www.daenews.co.kr/27013" target="_blank" rel="noopener">동아경제신문 기사</a>
       </li>
     </ul>
+    <h3 class="seen rv">눈으로 보이는 변화</h3>
+    <ul class="cases three">
+      <li class="rv">
+        <h3>자사몰 구매 증가</h3>
+        <p>한 바디케어 브랜드는 100화점에 입점한 뒤 자사몰 구매량이 늘었습니다.</p>
+      </li>
+      <li class="rv">
+        <h3>축제 부스 매출 1위</h3>
+        <p>축제 현장에서 참가 부스 가운데 매출 1위를 했습니다.</p>
+      </li>
+      <li class="rv">
+        <h3>리포트와 성과 공유</h3>
+        <p>방문과 반응을 정리한 리포트를 가게마다 보내, 성과를 눈으로 확인하실 수 있게 공유해 드립니다.</p>
+      </li>
+    </ul>
+    <p class="more rv"><a class="btn ghost" href="ceo/">대표 소개 보기</a></p>
   </div>
 </section>
 
