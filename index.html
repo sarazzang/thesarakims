@@ -13,11 +13,11 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 닫힌 벽이 열리고 빛이 들어온다. 색은 검정과 은색, 빛은 흰색 하나만 쓴다 */
-:root{--black:#0a0a0a;--ink:#111;--line:#2b2b2b;--silver:#cfcfcf;--white:#f5f5f5;--muted:#8f8f8f;--paper:#efefed;
+/* 닫힌 벽이 열리고 빛이 들어온다. 색은 검정과 아이보리, 빛은 민트(Aqua Splash) 하나만 쓴다. 명함과 같은 색 */
+:root{--black:#0a0a0a;--ink:#111;--line:#2b2b2b;--silver:#cfcbc2;--white:#f3eee4;--mint:#85CED1;--muted:#8f8f8f;--paper:#f1ede4;
   --latin:"Bodoni Moda","Didot",Georgia,serif;
   --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
   --pad:clamp(20px,5vw,80px);--gap:clamp(88px,14vh,176px)}
@@ -27,17 +27,17 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72p
 body{background:var(--black);color:var(--silver);font-family:var(--sans);font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spacing:-.045em}
-.silver{background:linear-gradient(100deg,#8d8d8d 0%,#f7f7f7 26%,#a9a9a9 46%,#fff 62%,#9a9a9a 82%,#dedede 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
+.silver{background:linear-gradient(100deg,#f3eee4 0%,#f3eee4 30%,#85CED1 50%,#f3eee4 70%,#f3eee4 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
 .band{padding:var(--gap) 0}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(36px,6vh,72px)}
 .head h2{font-size:clamp(34px,5vw,76px);line-height:1.14}
 .head i{font-family:var(--latin);font-size:clamp(18px,1.8vw,26px);color:var(--muted);white-space:nowrap}
-.btn{display:inline-block;padding:17px 30px;font-size:17px;font-weight:700;line-height:1.3;border:1px solid var(--white);background:var(--white);color:#0a0a0a;transition:background .3s,color .3s}
-.btn:hover{background:transparent;color:var(--white)}
+.btn{display:inline-block;padding:17px 30px;font-size:17px;font-weight:700;line-height:1.3;border:1px solid var(--mint);background:var(--mint);color:#0a0a0a;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--mint)}
 .btn.ghost{background:transparent;border-color:#5a5a5a;color:var(--white)}
 .btn.ghost:hover{border-color:var(--white);background:var(--white);color:#0a0a0a}
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
@@ -51,16 +51,16 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 <style>
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--pad);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
 .nav.solid{background:rgba(10,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-.mark{font-family:var(--latin);font-size:24px;letter-spacing:.03em;color:var(--white);white-space:nowrap}
+.mark{font-family:"Aboreto",var(--latin);font-size:21px;letter-spacing:.07em;color:var(--white);white-space:nowrap}
 .nav ul{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);list-style:none}
 .nav li a{font-size:16px;color:var(--silver);transition:color .25s}
 .nav li a:hover{color:var(--white)}
 .nav li a.btn{padding:11px 20px;font-size:15px;color:#0a0a0a}
-.nav li a.btn:hover{color:var(--white)}
+.nav li a.btn:hover{color:var(--mint)}
 @media (max-width:860px){.nav li:not(.keep){display:none}}
 </style>
 <nav class="nav" id="nav" aria-label="주요 메뉴">
-  <a class="mark" href="#top">Sara Kim</a>
+  <a class="mark" href="#top" aria-label="Sara Kim 사라킴">SARA KIM</a>
   <ul>
     <li><a href="#find">막힌 곳 찾기</a></li>
     <li><a href="#solutions">솔루션</a></li>
@@ -76,7 +76,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 #door{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,0) 17%),linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.3) 40%,rgba(10,10,10,0) 58%),linear-gradient(0deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,0) 26%)}
 .hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(52px,10vh,116px)}
-.hero .who{font-size:clamp(15px,1.25vw,19px);font-weight:500;letter-spacing:.04em;color:var(--white)}
+.hero .who{font-size:clamp(16px,1.35vw,21px);font-weight:700;letter-spacing:-.01em;color:var(--mint)}
 .hero h1{margin-top:18px;font-size:clamp(58px,9.4vw,164px);line-height:1.08;letter-spacing:-.055em}
 .hero h1 span{display:block}
 .hero p.sub{margin-top:clamp(20px,3.4vh,34px);max-width:24em;font-size:clamp(18px,1.6vw,23px);line-height:1.6;color:var(--white)}
@@ -93,14 +93,14 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 }
 </style>
 <header class="hero" id="top">
-  <canvas id="door" aria-label="닫혀 있던 검은 벽이 좌우로 열리며 흰 빛이 쏟아져 들어오는 3D 장면"></canvas>
+  <canvas id="door" aria-label="닫혀 있던 검은 벽이 좌우로 열리며 민트빛이 쏟아져 들어오는 3D 장면"></canvas>
   <div class="hero-text">
-    <p class="who in d1">소상공인, 사업장, 기업을 위한 AI DX 솔루션</p>
+    <p class="who in d1">비즈니스의 AI 전환을 설계합니다</p>
     <h1 class="in d2"><span class="silver">막힌 곳에</span> <span class="silver">길을 냅니다</span></h1>
-    <p class="sub in d3">홈페이지, SNS, 예약과 주문, 직원 교육까지. 디지털에서 막힌 사업장을 AI로 풀어 드립니다.</p>
+    <p class="sub in d3">소상공인부터 기업까지. 홈페이지, SNS, 예약과 주문, 업무 자동화, AI 교육까지 디지털에서 막힌 곳을 AI로 풀어 드립니다.</p>
     <div class="acts in d4">
       <a class="btn" href="#find">막힌 곳 찾아보기</a>
-      <a class="btn ghost" href="#contact">문의하기</a>
+      <a class="btn ghost" href="#contact">무료 상담 신청</a>
     </div>
   </div>
 </header>
@@ -203,16 +203,32 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .sol-list p{font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:var(--white)}
 .sol-list p em{display:block;margin-top:10px;font-style:normal;font-size:16px;color:var(--muted)}
 @media (max-width:860px){.sol-list li{grid-template-columns:1fr;gap:12px}.sol-list li:hover{padding-left:0}}
+.who-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(8px,2vh,20px)}
+.who-tabs button{padding:14px 24px;font-size:clamp(16px,1.3vw,19px);font-weight:700;line-height:1.3;border:1px solid #4a4a4a;color:var(--silver);transition:background .3s,color .3s,border-color .3s}
+.who-tabs button:hover{border-color:var(--mint);color:var(--white)}
+.who-tabs button[aria-selected="true"]{background:var(--mint);border-color:var(--mint);color:#0a0a0a}
+.who-note{margin-top:14px;font-size:clamp(17px,1.4vw,20px);color:var(--silver)}
 </style>
 <section class="band" id="solutions">
   <div class="wrap">
     <div class="head rv"><h2>저희가<br>해드리겠습니다</h2><i>Solutions</i></div>
-    <ul class="sol-list">
+    <div class="who-tabs rv" role="tablist" aria-label="고객 유형">
+      <button type="button" role="tab" id="tabBiz" aria-controls="solBiz" aria-selected="true">소상공인·사업장</button>
+      <button type="button" role="tab" id="tabEnt" aria-controls="solEnt" aria-selected="false" tabindex="-1">기업·기관</button>
+    </div>
+    <p class="who-note rv" id="whoNote">가게와 사업장에 바로 필요한 것부터 만들어 드립니다.</p>
+    <ul class="sol-list" id="solBiz" role="tabpanel" aria-labelledby="tabBiz">
       <li class="rv"><h3>홈페이지와<br>3D 매장</h3><p>가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.<em>3D 메타버스 상가 100화점 입점, 7일 무료 후 월 3만원</em></p></li>
       <li class="rv"><h3>AI SNS 마케팅</h3><p>인스타그램 캐러셀, 릴스, 홍보 영상을 AI로 만듭니다. 대신 만들어 드리거나, 만드는 법을 알려 드립니다.</p></li>
       <li class="rv"><h3>주문·예약·응대<br>자동화</h3><p>매장 챗봇, 주문 키오스크, 멤버십 관리. 손이 많이 가는 일을 AI가 맡도록 만듭니다.</p></li>
       <li class="rv"><h3>AI 교육</h3><p>사장님과 직원이 내 일에 바로 쓰는 AI를 배웁니다.<em>AI를 활용한 SNS 마케팅 기초, 2시간씩 4회</em></p></li>
       <li class="rv"><h3>AI DX 컨설팅</h3><p>지금 일하는 방식을 함께 들여다보고, AI를 어디에 넣으면 시간과 비용이 줄어드는지 설계합니다.</p></li>
+    </ul>
+    <ul class="sol-list" id="solEnt" role="tabpanel" aria-labelledby="tabEnt" hidden>
+      <li><h3>AI 도입 전략</h3><p>지금 일하는 방식을 진단하고, 어디에 AI를 먼저 넣을지 우선순위와 단계를 설계합니다.<em>범위를 함께 정한 뒤 견적을 먼저 드립니다</em></p></li>
+      <li><h3>기업 맞춤<br>AI 교육</h3><p>직무와 수준에 맞춘 실습형 교육입니다. 임직원이 자기 업무에 바로 쓰도록 구성합니다.</p></li>
+      <li><h3>업무 자동화<br>구축</h3><p>반복되는 문서 작업, 고객 응대, 데이터 정리를 챗봇과 자동화 도구로 바꿉니다.</p></li>
+      <li><h3>AI 자문</h3><p>대화형 AI 설계, 모델 평가, 학습 데이터 품질처럼 실무 경험이 필요한 질문에 답합니다.</p></li>
     </ul>
   </div>
 </section>
@@ -249,7 +265,11 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .cases a{display:inline-block;margin-top:14px;font-size:16px;font-weight:500;color:var(--white);border-bottom:1px solid #6a6a6a;padding-bottom:3px;transition:border-color .25s}
 .cases a:hover{border-color:var(--white)}
 .cases a+a{margin-left:18px}
-.more{margin-top:clamp(40px,7vh,72px)}
+.more{margin-top:clamp(28px,5vh,48px)}
+.lead-by{margin-top:clamp(56px,9vh,104px);padding-top:clamp(28px,5vh,48px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:start}
+.lead-by h3{font-size:clamp(28px,3.4vw,52px);line-height:1.18}
+.lead-by p{font-size:clamp(18px,1.5vw,22px);line-height:1.65;color:var(--white)}
+@media (max-width:860px){.lead-by{grid-template-columns:1fr}}
 @media (max-width:860px){.cases,.cases.three{grid-template-columns:1fr;gap:40px}}
 </style>
 <section class="band" id="proof" style="padding-top:0">
@@ -282,6 +302,10 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
         <p>방문과 반응을 정리한 리포트를 가게마다 보내, 성과를 눈으로 확인하실 수 있게 공유해 드립니다.</p>
       </li>
     </ul>
+    <div class="lead-by rv">
+      <h3>AI를 만드는 현장과<br>AI가 필요한 현장을<br>모두 겪었습니다</h3>
+      <p>대표 김사라는 SK텔레콤, NAVER, NCSOFT, 카카오에서 AI 실무를 했고, 롯데몰 은평에서 AI 매장을 직접 운영했습니다. 지금은 글로벌 전문가 네트워크 GLG에서 AI 분야 자문을 하고 있습니다.</p>
+    </div>
     <p class="more rv"><a class="btn ghost" href="ceo/">대표 소개 보기</a></p>
   </div>
 </section>
@@ -301,7 +325,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .ask input,.ask textarea{display:block;width:100%;margin-top:6px;padding:12px 0 14px;background:transparent;border:0;border-bottom:1px solid #5a5a5a;border-radius:0;color:var(--white);font:inherit;font-size:clamp(19px,1.7vw,24px);line-height:1.5;transition:border-color .3s}
 .ask textarea{resize:vertical;min-height:4.6em}
 .ask input::placeholder,.ask textarea::placeholder{color:#5f5f5f}
-.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--white)}
+.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--mint)}
 .ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .ask .btn{width:100%;padding:20px 30px;font-size:19px;text-align:center}
 .ask .btn[disabled]{opacity:.6;cursor:default}
@@ -352,7 +376,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 .bot header div{display:flex;align-items:center}
 .bot header i{display:grid;place-items:center;width:36px;height:36px;margin-right:12px;border-radius:50%;background:var(--white)}
 .bot header i svg{width:26px;height:auto;display:block}
-.bot header b{font-family:var(--latin);font-weight:400;font-size:21px;letter-spacing:.03em;color:var(--white)}
+.bot header b{font-family:"Aboreto",var(--latin);font-weight:400;font-size:17px;letter-spacing:.07em;color:var(--white)}
 .bot header span{margin-left:10px;font-size:14px;color:var(--muted)}
 .bot header button{width:40px;height:40px;font-size:26px;line-height:1;color:var(--silver);transition:color .25s}
 .bot header button:hover{color:var(--white)}
@@ -376,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 </style>
 <button class="bot-open" id="botOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="챗봇 상담 열기" title="챗봇 상담"><svg viewBox="7 14 50 44" aria-hidden="true" focusable="false"><path d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#0a0a0a" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="#d6d6d6"/><path d="M19 35a13 13 0 0 1 26 0c-5.2-.8-8.6-3.6-10.4-7.2C31.4 32.2 25.8 35 19 35z" fill="#0a0a0a"/><rect x="9.5" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><rect x="47" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><path d="M50.8 43.500v2.500a7 7 0 0 1-7 7h-5" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/><rect x="32.5" y="50.7" width="7.5" height="4.6" rx="2.3" fill="#0a0a0a"/><circle cx="27.2" cy="38.6" r="1.7" fill="#0a0a0a"/><circle cx="36.8" cy="38.6" r="1.7" fill="#0a0a0a"/><path d="M28.6 43.300q3.4 2.8 6.8 0" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round"/></svg></button>
 <section class="bot" id="bot" role="dialog" aria-label="사라킴 안내 챗봇" hidden>
-  <header><div><i><svg viewBox="7 14 50 44" aria-hidden="true" focusable="false"><path d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#0a0a0a" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="#d6d6d6"/><path d="M19 35a13 13 0 0 1 26 0c-5.2-.8-8.6-3.6-10.4-7.2C31.4 32.2 25.8 35 19 35z" fill="#0a0a0a"/><rect x="9.5" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><rect x="47" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><path d="M50.8 43.500v2.500a7 7 0 0 1-7 7h-5" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/><rect x="32.5" y="50.7" width="7.5" height="4.6" rx="2.3" fill="#0a0a0a"/><circle cx="27.2" cy="38.6" r="1.7" fill="#0a0a0a"/><circle cx="36.8" cy="38.6" r="1.7" fill="#0a0a0a"/><path d="M28.6 43.300q3.4 2.8 6.8 0" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round"/></svg></i><b>Sara Kim</b><span>안내 챗봇</span></div><button type="button" id="botClose" aria-label="챗봇 닫기">×</button></header>
+  <header><div><i><svg viewBox="7 14 50 44" aria-hidden="true" focusable="false"><path d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#0a0a0a" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="#d6d6d6"/><path d="M19 35a13 13 0 0 1 26 0c-5.2-.8-8.6-3.6-10.4-7.2C31.4 32.2 25.8 35 19 35z" fill="#0a0a0a"/><rect x="9.5" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><rect x="47" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><path d="M50.8 43.500v2.500a7 7 0 0 1-7 7h-5" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/><rect x="32.5" y="50.7" width="7.5" height="4.6" rx="2.3" fill="#0a0a0a"/><circle cx="27.2" cy="38.6" r="1.7" fill="#0a0a0a"/><circle cx="36.8" cy="38.6" r="1.7" fill="#0a0a0a"/><path d="M28.6 43.300q3.4 2.8 6.8 0" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round"/></svg></i><b>SARA KIM</b><span>안내 챗봇</span></div><button type="button" id="botClose" aria-label="챗봇 닫기">×</button></header>
   <div class="bot-log" id="botLog" aria-live="polite"></div>
   <form id="botForm" autocomplete="off">
     <input id="botInput" type="text" maxlength="500" placeholder="궁금한 점을 적어 보세요" aria-label="메시지 입력">
@@ -393,6 +417,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   /* 스크롤하면 나타나기 */
+  /* 고객 유형 탭 */
+  (function(){const tabs=[document.getElementById('tabBiz'),document.getElementById('tabEnt')],note=document.getElementById('whoNote');
+    if(!tabs[0]||!tabs[1])return;
+    const text={tabBiz:'가게와 사업장에 바로 필요한 것부터 만들어 드립니다.',tabEnt:'조직의 일하는 방식에 맞춰 AI 도입을 설계하고, 교육과 구축까지 함께합니다.'};
+    function pick(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});note.textContent=text[t.id];if(focus)t.focus()}
+    tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[1-i],true)}})});
+  })();
   const els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -580,19 +611,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   floor.rotation.x=-Math.PI/2;scene.add(floor);
 
   /* 빛 */
-  const back=[1.1,4.6,8.6].map(y=>{const l=new THREE.PointLight(0xffffff,0,30,1.6);l.position.set(0,y,-2.4);scene.add(l);return l});
-  const spill=new THREE.PointLight(0xffffff,0,17,1.8);spill.position.set(0,3.4,3);scene.add(spill);
+  const back=[1.1,4.6,8.6].map(y=>{const l=new THREE.PointLight(0xb9eaec,0,30,1.6);l.position.set(0,y,-2.4);scene.add(l);return l});
+  const spill=new THREE.PointLight(0xb9eaec,0,17,1.8);spill.position.set(0,3.4,3);scene.add(spill);
   const fill=new THREE.DirectionalLight(0xffffff,.07);fill.position.set(-7,9,12);scene.add(fill);
 
   /* 틈 뒤의 흰 공간, 틈에서 번지는 빛, 바닥에 떨어지는 빛 */
   const gauss=tex(256,8,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);
-    gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.36,'rgba(255,255,255,.16)');gr.addColorStop(.5,'rgba(255,255,255,1)');gr.addColorStop(.64,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    gr.addColorStop(0,'rgba(133,206,209,0)');gr.addColorStop(.36,'rgba(133,206,209,.2)');gr.addColorStop(.5,'rgba(226,248,248,1)');gr.addColorStop(.64,'rgba(133,206,209,.2)');gr.addColorStop(1,'rgba(133,206,209,0)');
     g.fillStyle=gr;g.fillRect(0,0,w,h)});
   const spillTex=tex(256,256,(g,w,h)=>{const img=g.createImageData(w,h);
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=1-y/h,spread=.1+(1-v)*.4,dx=(x/w-.5)/spread;
-      const a=Math.exp(-dx*dx)*Math.pow(v,1.7);const i=(y*w+x)*4;img.data[i]=img.data[i+1]=img.data[i+2]=255;img.data[i+3]=a*255}
+      const a=Math.exp(-dx*dx)*Math.pow(v,1.7);const i=(y*w+x)*4;img.data[i]=176;img.data[i+1]=228;img.data[i+2]=230;img.data[i+3]=a*255}
     g.putImageData(img,0,0)});
-  const sky=new THREE.Mesh(new THREE.PlaneGeometry(40,50),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));
+  const sky=new THREE.Mesh(new THREE.PlaneGeometry(40,50),new THREE.MeshBasicMaterial({color:0xd6f3f4,fog:false}));
   sky.position.set(0,10,-7);scene.add(sky);
   const add=(geo,map,o)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,...o}));scene.add(m);return m};
   const bloom=add(new THREE.PlaneGeometry(1,22),gauss);bloom.position.set(0,11,DEP/2+.3);
@@ -603,7 +634,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   const P=150,pos=new Float32Array(P*3);
   for(let i=0;i<P;i++){const g=(rnd()+rnd()+rnd()-1.5)*1.5;pos[i*3]=g;pos[i*3+1]=rnd()*8;pos[i*3+2]=.8+rnd()*9}
   const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.03,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xc4eced,size:.03,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   scene.add(dust);
 
   let mob=false;
