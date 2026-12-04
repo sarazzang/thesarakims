@@ -1,78 +1,512 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sara Kim · 김사라</title>
-<meta name="description" content="사이트를 새롭게 준비하고 있습니다. 곧 다시 만나요.">
-<meta property="og:title" content="Sara Kim · 김사라">
-<meta property="og:description" content="Founder · AI Data & Evaluation · AI Creator · Educator">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사라킴 Sara Kim | 소상공인·스타트업 AI DX 솔루션</title>
+<meta name="description" content="홈페이지, SNS, 예약·주문, 직원 교육까지. 디지털에서 막힌 사업장을 AI로 풀어 드리는 사라킴입니다. 첫 상담은 무료입니다.">
+<meta property="og:title" content="사라킴 Sara Kim | 막힌 곳에 길을 냅니다">
+<meta property="og:description" content="소상공인·스타트업을 위한 AI DX 솔루션. 홈페이지 제작부터 운영까지 한 곳에서.">
 <meta property="og:url" content="https://thesarakims.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thesarakims.com/a/og.jpg">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{
-  --bg:#0a0a0a;
-  --line:#262626;
-  --silver:#cfcfcf;
-  --silver-hi:#f2f2f2;
-  --muted:#8a8a8a;
-  --dim:#5c5c5c;
-  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
-  --sans:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
-  --pad:clamp(20px,5vw,72px);
-}
+/* 닫힌 벽이 열리고 빛이 들어온다. 색은 검정과 은색, 빛은 흰색 하나만 쓴다 */
+:root{--black:#0a0a0a;--ink:#111;--line:#2b2b2b;--silver:#cfcfcf;--white:#f5f5f5;--muted:#8f8f8f;--paper:#efefed;
+  --latin:"Bodoni Moda","Didot",Georgia,serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px);--gap:clamp(88px,14vh,176px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--silver);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow:hidden}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:1px solid var(--silver-hi);outline-offset:4px}
-
-/* film grain */
-body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-
-.silver{background:linear-gradient(100deg,#8d8d8d 0%,#f5f5f5 28%,#a9a9a9 46%,#ffffff 62%,#9a9a9a 82%,#dcdcdc 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{background:var(--black);color:var(--silver);font-family:var(--sans);font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spacing:-.045em}
+.silver{background:linear-gradient(100deg,#8d8d8d 0%,#f7f7f7 26%,#a9a9a9 46%,#fff 62%,#9a9a9a 82%,#dedede 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
 @keyframes sheen{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-
-.label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--pad);background:radial-gradient(ellipse at 50% 42%,#161616 0%,#0a0a0a 62%)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:-.025em;margin-top:clamp(18px,3vh,30px)}
-h1 i{font-style:italic}
-.rule{width:1px;height:clamp(36px,7vh,64px);background:linear-gradient(var(--silver),transparent);margin:clamp(26px,5vh,44px) auto clamp(20px,3.5vh,30px);transform-origin:top;animation:cue 2.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-.msg{font-size:clamp(15px,1.6vw,18px);color:var(--silver);max-width:28em}
-.sub{margin-top:8px;font-size:14px;color:var(--muted)}
-.contact{position:absolute;left:0;right:0;bottom:clamp(22px,4vh,40px);font-size:12px;letter-spacing:.2em;color:var(--dim)}
-.contact a{color:var(--muted);transition:color .3s}
-.contact a:hover{color:var(--silver-hi)}
-
-.in{opacity:0;transform:translateY(18px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
-.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}
-@keyframes rise{to{opacity:1;transform:none}}
-
-@media (prefers-reduced-motion:reduce){
-  body::after,.silver,.rule{animation:none}
-  .in{animation:none;opacity:1;transform:none}
-}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.band{padding:var(--gap) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(36px,6vh,72px)}
+.head h2{font-size:clamp(34px,5vw,76px);line-height:1.14}
+.head i{font-family:var(--latin);font-size:clamp(18px,1.8vw,26px);color:var(--muted);white-space:nowrap}
+.btn{display:inline-block;padding:17px 30px;font-size:17px;font-weight:700;line-height:1.3;border:1px solid var(--white);background:var(--white);color:#0a0a0a;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--white)}
+.btn.ghost{background:transparent;border-color:#5a5a5a;color:var(--white)}
+.btn.ghost:hover{border-color:var(--white);background:var(--white);color:#0a0a0a}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px var(--pad);border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.nav.solid{background:rgba(10,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.mark{font-family:var(--latin);font-size:24px;letter-spacing:.03em;color:var(--white);white-space:nowrap}
+.nav ul{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);list-style:none}
+.nav li a{font-size:16px;color:var(--silver);transition:color .25s}
+.nav li a:hover{color:var(--white)}
+.nav li a.btn{padding:11px 20px;font-size:15px;color:#0a0a0a}
+.nav li a.btn:hover{color:var(--white)}
+@media (max-width:860px){.nav li:not(.keep){display:none}}
+</style>
+<nav class="nav" id="nav" aria-label="주요 메뉴">
+  <a class="mark" href="#top">Sara Kim</a>
+  <ul>
+    <li><a href="#find">막힌 곳 찾기</a></li>
+    <li><a href="#solutions">솔루션</a></li>
+    <li><a href="#process">진행 방식</a></li>
+    <li><a href="#proof">사라킴</a></li>
+    <li class="keep"><a class="btn" href="#contact">문의하기</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;background:#0a0a0a}
+#door{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,0) 17%),linear-gradient(90deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.3) 40%,rgba(10,10,10,0) 58%),linear-gradient(0deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,0) 26%)}
+.hero-text{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(52px,10vh,116px)}
+.hero .who{font-size:clamp(15px,1.25vw,19px);font-weight:500;letter-spacing:.04em;color:var(--white)}
+.hero h1{margin-top:18px;font-size:clamp(58px,9.4vw,164px);line-height:1.08;letter-spacing:-.055em}
+.hero h1 span{display:block}
+.hero p.sub{margin-top:clamp(20px,3.4vh,34px);max-width:24em;font-size:clamp(18px,1.6vw,23px);line-height:1.6;color:var(--white)}
+.hero .acts{margin-top:clamp(26px,4vh,40px);display:flex;flex-wrap:wrap;gap:12px}
+.in{opacity:0;transform:translateY(22px);animation:rise 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.9s}.d2{animation-delay:1.15s}.d3{animation-delay:1.5s}.d4{animation-delay:1.75s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none}}
+@media (max-width:860px){
+  #door{inset:0 0 auto 0;height:60%}
+  .hero::after{background:linear-gradient(180deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,0) 14%),linear-gradient(0deg,rgba(10,10,10,1) 0%,rgba(10,10,10,.97) 42%,rgba(10,10,10,0) 64%)}
+  .hero-text{bottom:34px}
+  .hero h1{font-size:clamp(50px,15.5vw,84px)}
+}
+</style>
+<header class="hero" id="top">
+  <canvas id="door" aria-label="닫혀 있던 검은 벽이 좌우로 열리며 흰 빛이 쏟아져 들어오는 3D 장면"></canvas>
+  <div class="hero-text">
+    <p class="who in d1">소상공인과 스타트업을 위한 AI DX 솔루션</p>
+    <h1 class="in d2"><span class="silver">막힌 곳에</span><span class="silver">길을 냅니다</span></h1>
+    <p class="sub in d3">홈페이지, SNS, 예약과 주문, 직원 교육까지. 디지털에서 막힌 사업장을 AI로 풀어 드립니다.</p>
+    <div class="acts in d4">
+      <a class="btn" href="#find">막힌 곳 찾아보기</a>
+      <a class="btn ghost" href="#contact">문의하기</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,3vh,30px) 0}
+.ticker div{display:flex;width:max-content;animation:slide 46s linear infinite}
+.ticker span{font-family:var(--sans);font-weight:700;font-size:clamp(34px,5.4vw,84px);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #7d7d7d;padding-right:.9em}
+.ticker span:nth-child(odd){color:var(--white);-webkit-text-stroke:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div>
+  <span>홈페이지 제작</span><span>AI SNS 마케팅</span><span>주문·예약 자동화</span><span>AI 교육</span><span>AI DX 컨설팅</span><span>3D 매장</span>
+  <span>홈페이지 제작</span><span>AI SNS 마케팅</span><span>주문·예약 자동화</span><span>AI 교육</span><span>AI DX 컨설팅</span><span>3D 매장</span>
+</div></div>
+
 <main>
-  <p class="label in d1">Under Construction</p>
-  <h1 class="silver in d2">Sara <i>Kim</i></h1>
-  <div class="rule" aria-hidden="true"></div>
-  <p class="msg in d3">사이트를 새롭게 준비하고 있습니다.</p>
-  <p class="sub in d4">곧 다시 만나요.</p>
-  <p class="contact in d4"><a href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a></p>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,72px)}
+.figs b{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(84px,11vw,190px);line-height:.95;letter-spacing:-.02em}
+.figs b small{font-family:var(--sans);font-size:.3em;font-weight:700;letter-spacing:-.04em;margin-left:.12em}
+.figs p{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:clamp(17px,1.4vw,21px);color:var(--white)}
+.figs p em{display:block;font-style:normal;font-size:16px;color:var(--muted)}
+@media (max-width:760px){.figs{grid-template-columns:1fr;gap:44px}}
+</style>
+<section class="band">
+  <div class="wrap figs">
+    <div class="rv"><b class="silver">0<small>원</small></b><p>첫 상담과 진단<em>무엇이 막혔는지부터 듣습니다</em></p></div>
+    <div class="rv"><b class="silver">3<small>만원</small></b><p>100화점 3D 매장, 한 달<em>14일 무료로 써 보신 뒤 결정</em></p></div>
+    <div class="rv"><b class="silver">1<small>년</small></b><p>AI 매장을 직접 운영한 시간<em>롯데몰 은평 RARALAND.AI</em></p></div>
+  </div>
+</section>
+
+<style>
+.find{background:var(--paper);color:#0a0a0a}
+.find .head{border-color:rgba(10,10,10,.2)}
+.find .head h2{color:#0a0a0a}
+.find .head i{color:#6a6a6a}
+.find .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:start}
+.checks{list-style:none;display:grid;gap:12px}
+.checks label{display:grid;grid-template-columns:1fr 30px;gap:18px;align-items:center;padding:24px 28px;border:1px solid rgba(10,10,10,.24);cursor:pointer;font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.45;color:#0a0a0a;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.checks label:hover{border-color:#0a0a0a;transform:translateX(6px)}
+.checks input{position:absolute;opacity:0;width:1px;height:1px}
+.checks i{width:30px;height:30px;border:1px solid rgba(10,10,10,.4);border-radius:50%;position:relative;transition:background .3s,border-color .3s}
+.checks i::after{content:"";position:absolute;left:9px;top:5px;width:8px;height:14px;border:solid #0a0a0a;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.checks label:has(input:checked){background:#0a0a0a;color:var(--white);border-color:#0a0a0a}
+.checks label:has(input:checked) i{background:var(--white);border-color:var(--white)}
+.checks label:has(input:checked) i::after{transform:rotate(45deg) scale(1)}
+.checks label:has(input:focus-visible){outline:2px solid #0a0a0a;outline-offset:4px}
+.answer{position:sticky;top:96px;background:#0a0a0a;color:var(--silver);padding:clamp(28px,3.4vw,48px)}
+.answer h3{font-size:clamp(26px,2.6vw,38px);line-height:1.25}
+.answer .empty{margin-top:14px;color:var(--muted)}
+.answer ol{list-style:none;margin-top:22px}
+.answer ol li{padding:18px 0;border-top:1px solid var(--line)}
+.answer ol b{display:block;font-size:20px;font-weight:700;color:var(--white)}
+.answer ol span{display:block;margin-top:4px;font-size:17px;line-height:1.6}
+.answer .send{padding-top:24px;border-top:1px solid var(--line)}
+.answer .send p{color:var(--white)}
+.answer .send .acts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.answer .done{margin-top:14px;font-size:16px}
+@media (max-width:860px){.find .cols{grid-template-columns:1fr}.answer{position:static}.checks label{padding:20px}}
+</style>
+<section class="band find" id="find">
+  <div class="wrap">
+    <div class="head rv"><h2>어디에서<br>막히셨나요</h2><i>Find what's blocked</i></div>
+    <div class="cols">
+      <ul class="checks rv" id="checks">
+        <li><label><span>홈페이지가 없거나, 있어도 손을 못 대고 있어요</span><input type="checkbox" data-s="홈페이지와 3D 매장" data-how="가게 홈페이지를 만들고 예약 링크를 연결합니다. 수정과 관리도 맡습니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>인스타그램에 올릴 시간도 없고, 뭘 올릴지도 모르겠어요</span><input type="checkbox" data-s="AI SNS 마케팅" data-how="캐러셀, 릴스, 홍보 영상을 AI로 만들어 드리거나 만드는 법을 알려 드립니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>예약과 주문을 아직 전화와 손으로 받아요</span><input type="checkbox" data-s="주문·예약·응대 자동화" data-how="예약 링크, 주문 키오스크, 멤버십 관리를 사업장에 맞게 만듭니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>같은 질문에 하루 종일 답하고 있어요</span><input type="checkbox" data-s="주문·예약·응대 자동화" data-how="자주 받는 질문에 대신 답하는 매장 챗봇을 만듭니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>AI가 좋다는데 우리 일에 어떻게 쓰는지 모르겠어요</span><input type="checkbox" data-s="AI DX 컨설팅" data-how="일하는 방식을 함께 살펴보고 AI를 넣을 자리를 찾아 설계합니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>나도 직원도 AI를 써 본 적이 없어요</span><input type="checkbox" data-s="AI 교육" data-how="내 일에 바로 쓰는 것부터 배우는 수업을 엽니다."><i aria-hidden="true"></i></label></li>
+        <li><label><span>업체에 맡겼더니 고칠 때마다 돈이 들어요</span><input type="checkbox" data-s="홈페이지와 3D 매장" data-how="만든 뒤의 수정과 관리까지 한 번에 맡습니다. 직접 고치는 법도 알려 드립니다."><i aria-hidden="true"></i></label></li>
+      </ul>
+      <aside class="answer rv" aria-live="polite">
+        <h3 id="ansTitle">이렇게 풉니다</h3>
+        <p class="empty" id="ansEmpty">해당하는 것을 모두 눌러 보세요. 무엇부터 풀면 되는지 여기에 바로 나옵니다.</p>
+        <ol id="ansList"></ol>
+        <div class="send" id="ansSend" hidden>
+          <p>첫 상담은 무료입니다. 고른 내용을 그대로 보내 주세요.</p>
+          <div class="acts">
+            <a class="btn" id="ansMail" href="#contact">이 내용으로 상담 신청하기</a>
+            <button class="btn ghost" id="ansCopy" type="button">내용 복사</button>
+          </div>
+          <p class="done" id="ansDone" hidden></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.sol-list{list-style:none}
+.sol-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:center;padding:clamp(30px,5vh,56px) 0;border-bottom:1px solid var(--line);transition:padding .5s cubic-bezier(.2,.7,.2,1),background .5s}
+.sol-list li:hover{padding-left:20px;background:linear-gradient(90deg,#141414,rgba(10,10,10,0) 70%)}
+.sol-list h3{font-size:clamp(32px,4.4vw,68px);line-height:1.14}
+.sol-list p{font-size:clamp(18px,1.5vw,22px);line-height:1.6;color:var(--white)}
+.sol-list p em{display:block;margin-top:10px;font-style:normal;font-size:16px;color:var(--muted)}
+@media (max-width:860px){.sol-list li{grid-template-columns:1fr;gap:12px}.sol-list li:hover{padding-left:0}}
+</style>
+<section class="band" id="solutions">
+  <div class="wrap">
+    <div class="head rv"><h2>저희가<br>해드리겠습니다</h2><i>Solutions</i></div>
+    <ul class="sol-list">
+      <li class="rv"><h3>홈페이지와<br>3D 매장</h3><p>가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.<em>3D 메타버스 상가 100화점 입점, 14일 무료 후 월 3만원</em></p></li>
+      <li class="rv"><h3>AI SNS 마케팅</h3><p>인스타그램 캐러셀, 릴스, 홍보 영상을 AI로 만듭니다. 대신 만들어 드리거나, 만드는 법을 알려 드립니다.</p></li>
+      <li class="rv"><h3>주문·예약·응대<br>자동화</h3><p>매장 챗봇, 주문 키오스크, 멤버십 관리. 손이 많이 가는 일을 AI가 맡도록 만듭니다.</p></li>
+      <li class="rv"><h3>AI 교육</h3><p>사장님과 직원이 내 일에 바로 쓰는 AI를 배웁니다.<em>AI를 활용한 SNS 마케팅 기초, 2시간씩 4회</em></p></li>
+      <li class="rv"><h3>AI DX 컨설팅</h3><p>지금 일하는 방식을 함께 들여다보고, AI를 어디에 넣으면 시간과 비용이 줄어드는지 설계합니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.steps b{display:block;font-family:var(--latin);font-weight:400;font-size:clamp(72px,8vw,132px);line-height:1}
+.steps h3{margin-top:20px;padding-top:20px;border-top:1px solid #4a4a4a;font-size:clamp(24px,2.2vw,34px);line-height:1.25}
+.steps p{margin-top:10px;color:var(--silver)}
+.after{margin-top:clamp(40px,7vh,72px);font-size:clamp(18px,1.5vw,22px);color:var(--white)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><h2>제작부터 운영까지<br>한 곳에서</h2><i>Process</i></div>
+    <ol class="steps">
+      <li class="rv"><b class="silver">1</b><h3>진단</h3><p>무엇이 막혔는지 듣습니다. 비용은 받지 않습니다.</p></li>
+      <li class="rv"><b class="silver">2</b><h3>설계</h3><p>예산과 상황에 맞춰 무엇부터 할지 정합니다.</p></li>
+      <li class="rv"><b class="silver">3</b><h3>제작</h3><p>홈페이지, 콘텐츠, 자동화 도구를 만듭니다.</p></li>
+      <li class="rv"><b class="silver">4</b><h3>운영과 교육</h3><p>직접 쓰실 수 있게 알려 드리고, 관리를 이어 갑니다.</p></li>
+    </ol>
+    <p class="after rv">제작과 교육은 범위를 함께 정한 뒤, 견적을 먼저 드리고 시작합니다.</p>
+  </div>
+</section>
+
+<style>
+.proof-photo{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden}
+.proof-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62) contrast(1.08)}
+.proof-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,1) 2%,rgba(10,10,10,.55) 44%,rgba(10,10,10,.15) 100%)}
+.proof-photo .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vh,84px)}
+.proof-photo h2{font-size:clamp(40px,7vw,116px);line-height:1.1}
+.proof-photo p{margin-top:24px;max-width:30em;font-size:clamp(18px,1.5vw,22px);line-height:1.65;color:var(--white)}
+.names{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(34px,6vh,60px) 0;border-bottom:1px solid var(--line)}
+.names span{font-family:var(--sans);font-weight:700;font-size:clamp(26px,3.6vw,56px);line-height:1.2;letter-spacing:-.04em;color:var(--white)}
+.names p{flex-basis:100%;margin-top:10px;color:var(--muted)}
+.cases{list-style:none;margin-top:clamp(40px,7vh,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,56px)}
+.cases h3{font-size:clamp(24px,2.2vw,34px);line-height:1.25}
+.cases p{margin-top:12px}
+.cases a{display:inline-block;margin-top:14px;font-size:16px;font-weight:500;color:var(--white);border-bottom:1px solid #6a6a6a;padding-bottom:3px;transition:border-color .25s}
+.cases a:hover{border-color:var(--white)}
+.cases a+a{margin-left:18px}
+@media (max-width:860px){.cases{grid-template-columns:1fr;gap:40px}}
+</style>
+<section id="proof">
+  <div class="proof-photo">
+    <img src="a/store.webp" alt="롯데몰 은평에 있던 RARALAND AI 매장 전경" width="1388" height="964">
+    <div class="wrap">
+      <h2 class="rv">직접 가게를<br>해 봐서 압니다</h2>
+      <p class="rv">사라킴 대표 김사라는 롯데몰 은평에서 AI 매장 RARALAND.AI를 1년 동안 직접 운영했습니다. 매장 챗봇, 주문 키오스크, SNS 콘텐츠, 운영 자동화를 모두 AI로 만들어 썼습니다.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:var(--gap)">
+    <div class="names rv">
+      <span>SK텔레콤</span><span>NAVER</span><span>NCSOFT</span><span>카카오</span><span>GLG</span>
+      <p>AI 모델 평가와 학습 데이터를 다뤘고, 지금은 GLG에서 AI 분야를 자문합니다.</p>
+    </div>
+    <ul class="cases">
+      <li class="rv">
+        <h3>RARALAND.AI</h3>
+        <p>서울시·롯데 청년창업 공모로 연 AI 매장. 생성형 AI로 커스텀 제품을 만들고 AI 수업을 열었습니다.</p>
+        <a href="https://www.themosttimes.co.kr/53089" target="_blank" rel="noopener">더모스트타임즈 기사</a>
+      </li>
+      <li class="rv">
+        <h3>100화점</h3>
+        <p>실제 가게가 입점하는 웹 3D 메타버스 상가. 가게마다 3D 매장을 만들고 예약으로 이어지게 합니다.</p>
+        <a href="https://raraland-ai.com" target="_blank" rel="noopener">들어가 보기</a><a href="https://www.daenews.co.kr/27013" target="_blank" rel="noopener">동아경제신문 기사</a>
+      </li>
+      <li class="rv">
+        <h3>입점 회사의 변화</h3>
+        <p>화장품 회사 시티르(CITIR)는 100화점에 입점한 뒤 자사몰 구매가 늘었습니다. 담당자분이 직접 전해 주신 소식입니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.contact{border-top:1px solid var(--line)}
+.contact .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,112px);align-items:start}
+.contact h2{font-size:clamp(50px,7.2vw,128px);line-height:1.08;letter-spacing:-.055em}
+.contact h2 span{display:block}
+.contact .free{margin-top:clamp(22px,4vh,40px);max-width:22em;font-size:clamp(18px,1.6vw,23px);color:var(--white)}
+.contact .alt{margin-top:clamp(28px,5vh,56px);color:var(--muted)}
+.contact .alt a{color:var(--white);border-bottom:1px solid #5a5a5a;padding-bottom:2px;transition:border-color .3s}
+.contact .alt a:hover{border-color:var(--white)}
+.contact .alt a+a{margin-left:18px}
+.ask label{display:block;margin-bottom:clamp(22px,3.4vh,34px)}
+.ask label b{display:block;font-size:16px;font-weight:500;color:var(--silver)}
+.ask input,.ask textarea{display:block;width:100%;margin-top:6px;padding:12px 0 14px;background:transparent;border:0;border-bottom:1px solid #5a5a5a;border-radius:0;color:var(--white);font:inherit;font-size:clamp(19px,1.7vw,24px);line-height:1.5;transition:border-color .3s}
+.ask textarea{resize:vertical;min-height:4.6em}
+.ask input::placeholder,.ask textarea::placeholder{color:#5f5f5f}
+.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--white)}
+.ask .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ask .btn{width:100%;padding:20px 30px;font-size:19px;text-align:center}
+.ask .btn[disabled]{opacity:.6;cursor:default}
+.ask .note{margin-top:14px;font-size:15px;color:var(--muted)}
+.ask .state{margin-top:18px;font-size:17px;color:var(--white)}
+.ask .state a{border-bottom:1px solid var(--white)}
+.sent h3{font-size:clamp(30px,3.4vw,52px);line-height:1.2}
+.sent p{margin-top:16px;font-size:clamp(18px,1.5vw,22px);color:var(--white)}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+@media (max-width:860px){.contact .cols{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cols">
+    <div>
+      <h2 class="rv"><span class="silver">막힌 곳을</span><span class="silver">알려 주세요</span></h2>
+      <p class="free rv">첫 상담은 무료입니다. 사업장 이름과 막힌 점을 한두 줄만 적어 보내 주세요.</p>
+      <p class="alt rv"><a href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a><a href="https://www.linkedin.com/in/raraland/" target="_blank" rel="noopener">LinkedIn</a><a href="https://raraland-ai.com" target="_blank" rel="noopener">100화점</a></p>
+    </div>
+    <div class="rv">
+      <form class="ask" id="ask" novalidate>
+        <label><b>사업장 이름</b><input name="biz" type="text" autocomplete="organization" maxlength="80" placeholder="예: 구파발 OO카페" required></label>
+        <label><b>연락처</b><input name="contact" type="text" autocomplete="tel" maxlength="80" placeholder="전화번호 또는 이메일" required></label>
+        <label><b>막힌 점</b><textarea name="msg" rows="3" maxlength="2000" placeholder="예: 홈페이지가 없고, 예약을 전화로만 받고 있어요" required></textarea></label>
+        <input class="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="askBtn" type="submit">무료 상담 신청하기</button>
+        <p class="note">적어 주신 내용은 상담 답변에만 씁니다.</p>
+        <p class="state" id="askState" role="status" hidden></p>
+      </form>
+      <div class="sent" id="askSent" hidden tabindex="-1">
+        <h3>신청을 받았습니다</h3>
+        <p>확인하는 대로 적어 주신 연락처로 답을 드리겠습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer><div class="wrap"><span>© 2026 Sara Kim 사라킴</span><span>thesarakims.com</span></div></footer>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+
+  /* 메뉴 배경 */
+  const nav=$('#nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* 스크롤하면 나타나기 */
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+  } else els.forEach(el=>el.classList.add('on'));
+
+  /* 막힌 곳 찾기 */
+  const MAIL='ceo@raraland-ai.com';
+  const boxes=[...document.querySelectorAll('#checks input')];
+  const list=$('#ansList'),empty=$('#ansEmpty'),send=$('#ansSend'),mail=$('#ansMail'),done=$('#ansDone'),title=$('#ansTitle');
+  let text='';
+  function render(){
+    const on=boxes.filter(b=>b.checked);
+    list.textContent='';
+    const groups=new Map();
+    on.forEach(b=>{if(!groups.has(b.dataset.s))groups.set(b.dataset.s,[]);groups.get(b.dataset.s).push(b.dataset.how)});
+    groups.forEach((hows,name)=>{
+      const li=document.createElement('li'),s=document.createElement('b');s.textContent=name;li.append(s);
+      hows.forEach(t=>{const h=document.createElement('span');h.textContent=t;li.append(h)});
+      list.append(li);
+    });
+    empty.hidden=on.length>0;send.hidden=on.length===0;done.hidden=true;
+    title.textContent=on.length?`막힌 곳 ${on.length}가지, 이렇게 풉니다`:'이렇게 풉니다';
+    text=on.map(b=>'- '+b.closest('label').querySelector('span').textContent).join('\n');
+  }
+  mail.addEventListener('click',()=>{const ta=document.querySelector('#ask textarea');
+    if(ta&&text&&!ta.value.includes(text))ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+text;
+    setTimeout(()=>{const f=document.querySelector('#ask input[name=biz]');f&&f.focus({preventScroll:true})},700)});
+  boxes.forEach(b=>b.addEventListener('change',render));
+  $('#ansCopy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(text);done.textContent=`복사했습니다. ${MAIL} 로 메일을 보내거나 메신저에 붙여 넣어 주세요.`}
+    catch(e){done.textContent=`복사가 막혀 있습니다. ${MAIL} 로 막힌 점을 적어 보내 주세요.`}
+    done.hidden=false;
+  });
+  render();
+
+  /* 상담 신청: 적은 내용을 메일로 보낸다 */
+  const form=$('#ask'),btn=$('#askBtn'),state=$('#askState'),sent=$('#askSent');
+  const ENDPOINT='https://formsubmit.co/ajax/'+MAIL;
+  const say=(nodes)=>{state.textContent='';state.append(...nodes);state.hidden=false};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const d=new FormData(form),v=k=>(d.get(k)||'').toString().trim();
+    const miss=['biz','contact','msg'].find(k=>!v(k));
+    if(miss){say([({biz:'사업장 이름을',contact:'연락처를',msg:'막힌 점을'})[miss]+' 적어 주세요.']);form.elements[miss].focus();return}
+    if(v('_honey'))return;
+    btn.disabled=true;btn.textContent='보내는 중';state.hidden=true;
+    let ok=false;
+    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:`[AI DX 상담 신청] ${v('biz')}`,_template:'box',_captcha:'false',
+        사업장:v('biz'),연락처:v('contact'),막힌점:v('msg'),보낸곳:'thesarakims.com 상담 신청 폼'})});
+      ok=r.ok}catch(_){ok=false}
+    btn.disabled=false;btn.textContent='무료 상담 신청하기';
+    if(ok){form.hidden=true;sent.hidden=false;sent.focus({preventScroll:true});return}
+    const a=document.createElement('a');a.textContent='메일 앱으로 보내기';
+    a.href=`mailto:${MAIL}?subject=${encodeURIComponent('[AI DX 상담 신청] '+v('biz'))}&body=${encodeURIComponent('사업장: '+v('biz')+'\n연락처: '+v('contact')+'\n\n막힌 점:\n'+v('msg'))}`;
+    say([`전송되지 않았습니다. 적은 내용은 그대로 있습니다. 다시 눌러 보시거나 ${MAIL} 로 보내 주세요. `,a]);
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* 닫힌 벽이 좌우로 열리고 빛이 들어온다 */
+(()=>{
+  const cv=document.getElementById('door');
+  if(!window.THREE){cv.remove();return}
+  let gl;
+  try{gl=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){cv.remove();return}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gl.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x0a0a0a,15,38);
+  const cam=new THREE.PerspectiveCamera(38,1,.1,120);
+
+  let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)};
+
+  /* 벽: 양쪽으로 갈라지는 높은 판들 */
+  const W=2.3,DEP=.9,N=8;
+  const mat=new THREE.MeshStandardMaterial({color:0x151515,metalness:.5,roughness:.46});
+  const left=new THREE.Group(),right=new THREE.Group();scene.add(left,right);
+  for(let i=0;i<N;i++)for(const side of [-1,1]){
+    const h=18+rnd()*3,dz=-i*.16;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(W+.01,h,DEP),mat);
+    m.position.set(side*(W/2+i*W),h/2,dz);(side<0?left:right).add(m);
+  }
+  for(const side of [-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(N*W,24,.3),new THREE.MeshBasicMaterial({color:0x050505}));
+    b.position.set(side*N*W/2,12,-.85);(side<0?left:right).add(b)}
+
+  /* 바닥 */
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,70),new THREE.MeshStandardMaterial({color:0x0c0c0c,metalness:.7,roughness:.34}));
+  floor.rotation.x=-Math.PI/2;scene.add(floor);
+
+  /* 빛 */
+  const back=[1.1,4.6,8.6].map(y=>{const l=new THREE.PointLight(0xffffff,0,30,1.6);l.position.set(0,y,-2.4);scene.add(l);return l});
+  const spill=new THREE.PointLight(0xffffff,0,17,1.8);spill.position.set(0,3.4,3);scene.add(spill);
+  const fill=new THREE.DirectionalLight(0xffffff,.07);fill.position.set(-7,9,12);scene.add(fill);
+
+  /* 틈 뒤의 흰 공간, 틈에서 번지는 빛, 바닥에 떨어지는 빛 */
+  const gauss=tex(256,8,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);
+    gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.36,'rgba(255,255,255,.16)');gr.addColorStop(.5,'rgba(255,255,255,1)');gr.addColorStop(.64,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(255,255,255,0)');
+    g.fillStyle=gr;g.fillRect(0,0,w,h)});
+  const spillTex=tex(256,256,(g,w,h)=>{const img=g.createImageData(w,h);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=1-y/h,spread=.1+(1-v)*.4,dx=(x/w-.5)/spread;
+      const a=Math.exp(-dx*dx)*Math.pow(v,1.7);const i=(y*w+x)*4;img.data[i]=img.data[i+1]=img.data[i+2]=255;img.data[i+3]=a*255}
+    g.putImageData(img,0,0)});
+  const sky=new THREE.Mesh(new THREE.PlaneGeometry(40,50),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));
+  sky.position.set(0,10,-7);scene.add(sky);
+  const add=(geo,map,o)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,...o}));scene.add(m);return m};
+  const bloom=add(new THREE.PlaneGeometry(1,22),gauss);bloom.position.set(0,11,DEP/2+.3);
+  const halo=add(new THREE.PlaneGeometry(1,22),gauss);halo.position.set(0,11,DEP/2+.5);
+  const pool=add(new THREE.PlaneGeometry(1,16),spillTex);pool.rotation.x=-Math.PI/2;pool.position.set(0,.015,DEP/2+8);
+
+  /* 빛 속의 먼지 */
+  const P=150,pos=new Float32Array(P*3);
+  for(let i=0;i<P;i++){const g=(rnd()+rnd()+rnd()-1.5)*1.5;pos[i*3]=g;pos[i*3+1]=rnd()*8;pos[i*3+2]=.8+rnd()*9}
+  const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffffff,size:.03,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  scene.add(dust);
+
+  let mob=false;
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;gl.setSize(w,h,false);cam.aspect=w/h;
+    mob=innerWidth<=860;cam.fov=mob?46:38;
+    if(mob)cam.clearViewOffset();else cam.setViewOffset(w,h,-w*.2,0,w,h);
+    cam.updateProjectionMatrix()}
+  size();addEventListener('resize',()=>{size();if(reduce)draw(9)});
+
+  let tmx=0,tmy=0,mx=0,my=0;
+  addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
+
+  const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,4)};
+  function draw(t){
+    const open=ease((t-.35)/3.6);
+    const prog=Math.min(1,scrollY/innerHeight);
+    const gap=.03+open*(mob?1.0:1.25)+prog*2.6+(reduce?0:Math.sin(t*.5)*.03*open);
+    left.position.x=-gap/2;right.position.x=gap/2;
+    const k=.08+.92*open;
+    back.forEach(l=>l.intensity=3.2*k);spill.intensity=2.4*k;
+    bloom.scale.x=gap*1.5+.5;bloom.material.opacity=.95*k;
+    halo.scale.x=gap*3+2.4;halo.material.opacity=.2*k;
+    pool.scale.x=gap*3.4+2.4;pool.material.opacity=.6*k;
+    dust.material.opacity=.38*open;dust.rotation.y=Math.sin(t*.05)*.04;dust.position.y=reduce?0:Math.sin(t*.22)*.2;
+    cam.position.set(mx*1.4,2.7-my*.5,(mob?17:15.5)-prog*5.5);
+    cam.lookAt(mx*.4,mob?4.6:4.0,0);
+    gl.render(scene,cam);
+  }
+
+  if(reduce){draw(9);return}
+  let visible=true;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);
+  const clock=new THREE.Clock();
+  (function frame(){requestAnimationFrame(frame);if(!visible)return;
+    mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;draw(clock.getElapsedTime())})();
+})();
+</script>
 </body>
 </html>
