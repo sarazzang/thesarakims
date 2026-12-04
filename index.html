@@ -87,7 +87,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 @media (max-width:860px){
   #door{inset:0 0 auto 0;height:60%}
   .hero::after{background:linear-gradient(180deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,0) 14%),linear-gradient(0deg,rgba(10,10,10,1) 0%,rgba(10,10,10,.97) 42%,rgba(10,10,10,0) 64%)}
-  .hero-text{bottom:34px}
+  .hero-text{bottom:96px}
   .hero h1{font-size:clamp(50px,15.5vw,84px)}
 }
 </style>
@@ -320,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     <div>
       <h2 class="rv"><span class="silver">막힌 곳을</span> <span class="silver">알려 주세요</span></h2>
       <p class="free rv">첫 상담은 무료입니다. 사업장 이름과 막힌 점을 한두 줄만 적어 보내 주세요.</p>
-      <p class="alt rv"><a href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a><a href="https://www.linkedin.com/in/raraland/" target="_blank" rel="noopener">LinkedIn</a><a href="https://raraland-ai.com" target="_blank" rel="noopener">100화점</a></p>
+      <p class="alt rv"><a href="#bot" data-bot>챗봇으로 물어보기</a><a href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a><a href="https://www.linkedin.com/in/raraland/" target="_blank" rel="noopener">LinkedIn</a><a href="https://raraland-ai.com" target="_blank" rel="noopener">100화점</a></p>
     </div>
     <div class="rv">
       <form class="ask" id="ask" novalidate>
@@ -343,6 +343,47 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 </main>
 
 <footer><div class="wrap"><span>© 2026 Sara Kim 사라킴</span><span>thesarakims.com</span></div></footer>
+
+<style>
+.bot-open{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--white);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.5),0 0 0 7px rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.bot-open:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 44px rgba(0,0,0,.6),0 0 0 1px #fff,0 0 0 10px rgba(255,255,255,.16)}
+.bot-open svg{width:48px;height:auto;display:block}
+.bot{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:70;width:400px;height:min(660px,calc(100svh - 48px));display:flex;flex-direction:column;background:#0e0e0e;border:1px solid #3a3a3a;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+.bot header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 16px 22px;border-bottom:1px solid var(--line)}
+.bot header div{display:flex;align-items:center}
+.bot header i{display:grid;place-items:center;width:36px;height:36px;margin-right:12px;border-radius:50%;background:var(--white)}
+.bot header i svg{width:26px;height:auto;display:block}
+.bot header b{font-family:var(--latin);font-weight:400;font-size:21px;letter-spacing:.03em;color:var(--white)}
+.bot header span{margin-left:10px;font-size:14px;color:var(--muted)}
+.bot header button{width:40px;height:40px;font-size:26px;line-height:1;color:var(--silver);transition:color .25s}
+.bot header button:hover{color:var(--white)}
+.bot-log{flex:1;overflow-y:auto;padding:22px 18px 10px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.bot-log p{max-width:86%;padding:13px 16px;font-size:16px;line-height:1.6;white-space:pre-line}
+.bot-log .b{align-self:flex-start;background:#1c1c1c;color:var(--white)}
+.bot-log .b strong{display:block;font-weight:700}
+.bot-log .u{align-self:flex-end;background:var(--white);color:#0a0a0a;font-weight:500}
+.bot-log .b a{border-bottom:1px solid var(--white)}
+.bot-opts{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}
+.bot-opts button{padding:11px 15px;border:1px solid #6a6a6a;color:var(--white);font-size:15px;font-weight:500;line-height:1.3;text-align:left;transition:background .25s,color .25s,border-color .25s}
+.bot-opts button:hover,.bot-opts button[aria-pressed="true"]{background:var(--white);color:#0a0a0a;border-color:var(--white)}
+.bot-opts button.go{background:var(--white);color:#0a0a0a;border-color:var(--white);font-weight:700}
+.bot form{display:flex;gap:0;border-top:1px solid var(--line)}
+.bot form input{flex:1;min-width:0;padding:18px 18px 18px 22px;background:transparent;border:0;color:var(--white);font:inherit;font-size:16px}
+.bot form input::placeholder{color:#6a6a6a}
+.bot form input:focus{outline:0;background:#151515}
+.bot form button{padding:0 22px;font-size:15px;font-weight:700;color:var(--white);border-left:1px solid var(--line);transition:background .25s,color .25s}
+.bot form button:hover{background:var(--white);color:#0a0a0a}
+@media (max-width:560px){.bot{inset:0;width:auto;height:auto;border:0}.bot-open{width:60px;height:60px}.bot-open svg{width:42px}}
+</style>
+<button class="bot-open" id="botOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="챗봇 상담 열기" title="챗봇 상담"><svg viewBox="7 14 50 44" aria-hidden="true" focusable="false"><path d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#0a0a0a" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="#d6d6d6"/><path d="M19 35a13 13 0 0 1 26 0c-5.2-.8-8.6-3.6-10.4-7.2C31.4 32.2 25.8 35 19 35z" fill="#0a0a0a"/><rect x="9.5" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><rect x="47" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><path d="M50.8 43.500v2.500a7 7 0 0 1-7 7h-5" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/><rect x="32.5" y="50.7" width="7.5" height="4.6" rx="2.3" fill="#0a0a0a"/><circle cx="27.2" cy="38.6" r="1.7" fill="#0a0a0a"/><circle cx="36.8" cy="38.6" r="1.7" fill="#0a0a0a"/><path d="M28.6 43.300q3.4 2.8 6.8 0" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<section class="bot" id="bot" role="dialog" aria-label="사라킴 안내 챗봇" hidden>
+  <header><div><i><svg viewBox="7 14 50 44" aria-hidden="true" focusable="false"><path d="M14 36a18 18 0 0 1 36 0" fill="none" stroke="#0a0a0a" stroke-width="3.6" stroke-linecap="round"/><circle cx="32" cy="36" r="13" fill="#d6d6d6"/><path d="M19 35a13 13 0 0 1 26 0c-5.2-.8-8.6-3.6-10.4-7.2C31.4 32.2 25.8 35 19 35z" fill="#0a0a0a"/><rect x="9.5" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><rect x="47" y="31" width="7.5" height="12.5" rx="3.750" fill="#0a0a0a"/><path d="M50.8 43.500v2.500a7 7 0 0 1-7 7h-5" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/><rect x="32.5" y="50.7" width="7.5" height="4.6" rx="2.3" fill="#0a0a0a"/><circle cx="27.2" cy="38.6" r="1.7" fill="#0a0a0a"/><circle cx="36.8" cy="38.6" r="1.7" fill="#0a0a0a"/><path d="M28.6 43.300q3.4 2.8 6.8 0" fill="none" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round"/></svg></i><b>Sara Kim</b><span>안내 챗봇</span></div><button type="button" id="botClose" aria-label="챗봇 닫기">×</button></header>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <form id="botForm" autocomplete="off">
+    <input id="botInput" type="text" maxlength="500" placeholder="궁금한 점을 적어 보세요" aria-label="메시지 입력">
+    <button type="submit">보내기</button>
+  </form>
+</section>
 
 <script>
 (()=>{
@@ -411,6 +452,95 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     a.href=`mailto:${MAIL}?subject=${encodeURIComponent('[AI DX 상담 신청] '+v('biz'))}&body=${encodeURIComponent('사업장: '+v('biz')+'\n연락처: '+v('contact')+'\n\n막힌 점:\n'+v('msg'))}`;
     say([`전송되지 않았습니다. 적은 내용은 그대로 있습니다. 다시 눌러 보시거나 ${MAIL} 로 보내 주세요. `,a]);
   });
+})();
+</script>
+<script>
+/* 안내 챗봇: 정해 둔 질문과 답을 버튼으로 안내하고, 상담 신청을 메일로 보낸다 */
+(()=>{
+  const MAIL='ceo@raraland-ai.com',ENDPOINT='https://formsubmit.co/ajax/'+MAIL;
+  const $=s=>document.querySelector(s);
+  const box=$('#bot'),openBtn=$('#botOpen'),log=$('#botLog'),form=$('#botForm'),input=$('#botInput');
+  const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const KB={
+    site:{t:'홈페이지와 3D 매장',a:'가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.\n3D 메타버스 상가 100화점 입점은 14일 무료로 써 보신 뒤 월 3만원입니다.'},
+    sns:{t:'AI SNS 마케팅',a:'인스타그램 캐러셀, 릴스, 홍보 영상을 AI로 만듭니다. 대신 만들어 드리거나, 만드는 법을 알려 드립니다.'},
+    auto:{t:'주문·예약·응대 자동화',a:'매장 챗봇, 주문 키오스크, 멤버십 관리처럼 손이 많이 가는 일을 AI가 맡도록 만듭니다.'},
+    edu:{t:'AI 교육',a:'사장님과 직원이 내 일에 바로 쓰는 AI를 배웁니다.\n"AI를 활용한 SNS 마케팅 기초" 과정은 2시간씩 4회입니다.'},
+    dx:{t:'AI DX 컨설팅',a:'지금 일하는 방식을 함께 들여다보고, AI를 어디에 넣으면 시간과 비용이 줄어드는지 설계합니다.'}
+  };
+  const BLOCKS=[['홈페이지가 없어요','site'],['SNS를 못 하고 있어요','sns'],['예약·주문을 손으로 받아요','auto'],['같은 질문에 계속 답해요','auto'],
+    ['AI를 어디에 쓸지 모르겠어요','dx'],['직원이 AI를 못 써요','edu'],['고칠 때마다 돈이 들어요','site']];
+  const PRICE='첫 상담과 진단은 비용을 받지 않습니다.\n100화점 입점은 14일 무료로 써 보신 뒤 월 3만원입니다.\n그 밖의 제작과 교육은 범위를 함께 정한 뒤 견적을 먼저 드리고 시작합니다.';
+  const PROCESS='네 단계로 진행합니다.\n1. 진단: 무엇이 막혔는지 듣습니다. 무료입니다.\n2. 설계: 예산과 상황에 맞춰 무엇부터 할지 정합니다.\n3. 제작: 홈페이지, 콘텐츠, 자동화 도구를 만듭니다.\n4. 운영과 교육: 직접 쓰실 수 있게 알려 드리고 관리를 이어 갑니다.';
+  const ABOUT='사라킴은 소상공인과 스타트업의 막힌 디지털을 AI로 풀어 드리는 회사입니다.\n대표 김사라는 롯데몰 은평에서 AI 매장 RARALAND.AI를 1년 동안 직접 운영했고, 그 전에는 SK텔레콤, NAVER, NCSOFT, 카카오에서 AI 모델 평가와 학습 데이터를 다뤘습니다.';
+
+  let step='idle',lead={biz:'',contact:'',msg:''},picked=[],started=false,queue=Promise.resolve();
+  const wait=ms=>new Promise(r=>setTimeout(r,quick?0:ms));
+  const down=()=>{log.scrollTop=log.scrollHeight};
+  const clearOpts=()=>log.querySelectorAll('.bot-opts').forEach(o=>o.remove());
+  function bubble(cls,text,title){const p=document.createElement('p');p.className=cls;
+    if(title){const s=document.createElement('strong');s.textContent=title;p.append(s)}
+    p.append(text);log.append(p);down();return p}
+  const bot=(text,title)=>queue=queue.then(()=>wait(380)).then(()=>bubble('b',text,title));
+  const me=text=>{clearOpts();bubble('u',text)};
+  function opts(list){queue=queue.then(()=>{const d=document.createElement('div');d.className='bot-opts';
+    list.forEach(([label,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;
+      b.addEventListener('click',()=>fn(b,label));d.append(b)});
+    log.append(d);down()})}
+  const say=fn=>(b,label)=>{me(label);fn()};
+
+  const MENU=()=>[['막힌 곳 상담 받기',say(blocked)],['무엇을 해 주나요',say(services)],['비용이 궁금해요',say(price)],
+    ['어떻게 진행되나요',say(process)],['사라킴은 어떤 곳인가요',say(about)],['바로 상담 신청',say(apply),'go']];
+  const AFTER=()=>[['상담 신청하기',say(apply),'go'],['다른 것도 물어보기',say(menu)]];
+  function menu(){step='idle';bot('무엇이 궁금하세요?');opts(MENU())}
+  function services(){step='idle';bot('다섯 가지를 해 드립니다. 궁금한 것을 눌러 보세요.');
+    opts(Object.keys(KB).map(k=>[KB[k].t,say(()=>answer(k))]))}
+  function answer(k){step='idle';bot(KB[k].a,KB[k].t);opts(AFTER())}
+  function price(){step='idle';bot(PRICE);opts(AFTER())}
+  function process(){step='idle';bot(PROCESS);opts(AFTER())}
+  function about(){step='idle';bot(ABOUT);opts(AFTER())}
+  function blocked(){step='idle';picked=[];bot('어디에서 막히셨나요? 해당하는 것을 모두 고른 뒤 "다 골랐어요"를 눌러 주세요.');
+    opts([...BLOCKS.map(([label,k])=>[label,b=>{const on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!on));
+        picked=on?picked.filter(x=>x!==label):[...picked,label]}]),
+      ['다 골랐어요',()=>{if(!picked.length){bot('하나 이상 골라 주세요.');return}
+        const keys=[...new Set(picked.map(l=>BLOCKS.find(x=>x[0]===l)[1]))];
+        me(picked.join(', '));bot('이렇게 풀 수 있습니다.');keys.forEach(k=>bot(KB[k].a,KB[k].t));
+        lead.msg=picked.map(l=>'- '+l).join('\n');bot('첫 상담은 무료입니다. 상담을 신청하시겠어요?');opts(AFTER())},'go']])}
+  function apply(){step='biz';bot('상담 신청을 받겠습니다. 사업장 이름을 아래 입력칸에 적어 주세요.');queue.then(()=>input.focus())}
+  function confirm(){step='confirm';
+    bot(`사업장: ${lead.biz}\n연락처: ${lead.contact}\n막힌 점:\n${lead.msg}`,'이 내용으로 신청할까요?');
+    opts([['신청하기',()=>{me('신청하기');send()},'go'],['다시 적기',()=>{me('다시 적기');lead={biz:'',contact:'',msg:''};apply()}]])}
+  async function send(){step='sending';bot('보내는 중입니다.');await queue;let ok=false;
+    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:`[챗봇 상담 신청] ${lead.biz}`,_template:'box',_captcha:'false',
+        사업장:lead.biz,연락처:lead.contact,막힌점:lead.msg,보낸곳:'thesarakims.com 안내 챗봇'})});ok=r.ok}catch(_){ok=false}
+    if(ok){step='idle';bot('확인하는 대로 적어 주신 연락처로 답을 드리겠습니다.','신청을 받았습니다');lead={biz:'',contact:'',msg:''};opts([['다른 것도 물어보기',say(menu)]]);return}
+    step='confirm';
+    queue=queue.then(()=>{const p=bubble('b','다시 눌러 보시거나 메일로 보내 주세요. ','전송되지 않았습니다');
+      const a=document.createElement('a');a.textContent=MAIL;
+      a.href=`mailto:${MAIL}?subject=${encodeURIComponent('[AI DX 상담 신청] '+lead.biz)}&body=${encodeURIComponent('사업장: '+lead.biz+'\n연락처: '+lead.contact+'\n\n막힌 점:\n'+lead.msg)}`;p.append(a)});
+    opts([['다시 보내기',()=>{me('다시 보내기');send()},'go'],['처음으로',say(menu)]])}
+
+  const RULES=[[/가격|비용|얼마|요금|견적|무료|돈/,price],[/상담|신청|연락|전화|문의/,apply],[/홈페이지|사이트|웹|3d|매장|100화점|입점/i,()=>answer('site')],
+    [/sns|인스타|릴스|마케팅|홍보|영상|블로그/i,()=>answer('sns')],[/예약|주문|키오스크|챗봇|자동|멤버십|응대/,()=>answer('auto')],
+    [/교육|강의|수업|배우|클래스/,()=>answer('edu')],[/컨설팅|진단|dx|모르겠/i,()=>answer('dx')],[/진행|과정|절차|순서|단계/,process],[/누구|어떤 곳|회사|경력|대표|사라킴/,about]];
+  form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t||step==='sending')return;input.value='';me(t);
+    if(step==='biz'){lead.biz=t.slice(0,80);step='contact';bot('연락받으실 전화번호나 이메일을 적어 주세요.');return}
+    if(step==='contact'){lead.contact=t.slice(0,80);if(lead.msg){confirm()}else{step='msg';bot('어떤 점이 막혀 있는지 한두 줄로 적어 주세요.')}return}
+    if(step==='msg'){lead.msg=t.slice(0,1500);confirm();return}
+    if(step==='confirm'){confirm();return}
+    const hit=RULES.find(([re])=>re.test(t));
+    if(hit){hit[1]();return}
+    bot('그 질문에는 아직 준비된 답이 없습니다. 상담을 신청하시면 직접 답을 드리겠습니다.');opts(MENU())});
+
+  function open(){box.hidden=false;openBtn.hidden=true;openBtn.setAttribute('aria-expanded','true');
+    if(!started){started=true;bot('안녕하세요, 사라킴 안내 챗봇입니다. 정해 둔 내용을 안내해 드리고, 상담 신청을 대표에게 전해 드립니다.');menu()}
+    input.focus({preventScroll:true});down()}
+  function close(){box.hidden=true;openBtn.hidden=false;openBtn.setAttribute('aria-expanded','false');openBtn.focus({preventScroll:true})}
+  openBtn.addEventListener('click',open);$('#botClose').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+  document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
