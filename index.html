@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사라킴 Sara Kim | 소상공인·스타트업 AI DX 솔루션</title>
+<title>사라킴 Sara Kim | 소상공인·사업장·기업 AI DX 솔루션</title>
 <meta name="description" content="홈페이지, SNS, 예약·주문, 직원 교육까지. 디지털에서 막힌 사업장을 AI로 풀어 드리는 사라킴입니다. 첫 상담은 무료입니다.">
 <meta property="og:title" content="사라킴 Sara Kim | 막힌 곳에 길을 냅니다">
-<meta property="og:description" content="소상공인·스타트업을 위한 AI DX 솔루션. 홈페이지 제작부터 운영까지 한 곳에서.">
+<meta property="og:description" content="소상공인, 사업장, 기업을 위한 AI DX 솔루션. 홈페이지 제작부터 운영까지 한 곳에서.">
 <meta property="og:url" content="https://thesarakims.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thesarakims.com/a/og.jpg">
@@ -94,7 +94,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 <header class="hero" id="top">
   <canvas id="door" aria-label="닫혀 있던 검은 벽이 좌우로 열리며 흰 빛이 쏟아져 들어오는 3D 장면"></canvas>
   <div class="hero-text">
-    <p class="who in d1">소상공인과 스타트업을 위한 AI DX 솔루션</p>
+    <p class="who in d1">소상공인, 사업장, 기업을 위한 AI DX 솔루션</p>
     <h1 class="in d2"><span class="silver">막힌 곳에</span> <span class="silver">길을 냅니다</span></h1>
     <p class="sub in d3">홈페이지, SNS, 예약과 주문, 직원 교육까지. 디지털에서 막힌 사업장을 AI로 풀어 드립니다.</p>
     <div class="acts in d4">
@@ -129,7 +129,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 <section class="band">
   <div class="wrap figs">
     <div class="rv"><b class="silver">0<small>원</small></b><p>첫 상담과 진단<em>무엇이 막혔는지부터 듣습니다</em></p></div>
-    <div class="rv"><b class="silver">3<small>만원</small></b><p>100화점 3D 매장, 한 달<em>14일 무료로 써 보신 뒤 결정</em></p></div>
+    <div class="rv"><b class="silver">3<small>만원</small></b><p>100화점 3D 매장, 한 달<em>7일 무료로 써 보신 뒤 결정</em></p></div>
     <div class="rv"><b class="silver">1<small>년</small></b><p>AI 매장을 직접 운영한 시간<em>롯데몰 은평 RARALAND.AI</em></p></div>
   </div>
 </section>
@@ -206,7 +206,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
   <div class="wrap">
     <div class="head rv"><h2>저희가<br>해드리겠습니다</h2><i>Solutions</i></div>
     <ul class="sol-list">
-      <li class="rv"><h3>홈페이지와<br>3D 매장</h3><p>가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.<em>3D 메타버스 상가 100화점 입점, 14일 무료 후 월 3만원</em></p></li>
+      <li class="rv"><h3>홈페이지와<br>3D 매장</h3><p>가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.<em>3D 메타버스 상가 100화점 입점, 7일 무료 후 월 3만원</em></p></li>
       <li class="rv"><h3>AI SNS 마케팅</h3><p>인스타그램 캐러셀, 릴스, 홍보 영상을 AI로 만듭니다. 대신 만들어 드리거나, 만드는 법을 알려 드립니다.</p></li>
       <li class="rv"><h3>주문·예약·응대<br>자동화</h3><p>매장 챗봇, 주문 키오스크, 멤버십 관리. 손이 많이 가는 일을 AI가 맡도록 만듭니다.</p></li>
       <li class="rv"><h3>AI 교육</h3><p>사장님과 직원이 내 일에 바로 쓰는 AI를 배웁니다.<em>AI를 활용한 SNS 마케팅 기초, 2시간씩 4회</em></p></li>
@@ -463,19 +463,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   const quick=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const KB={
-    site:{t:'홈페이지와 3D 매장',a:'가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.\n3D 메타버스 상가 100화점 입점은 14일 무료로 써 보신 뒤 월 3만원입니다.'},
+    site:{t:'홈페이지와 3D 매장',a:'가게 홈페이지를 만들고 예약까지 연결합니다. 만든 뒤의 수정과 관리도 맡습니다.\n3D 메타버스 상가 100화점 입점은 7일 무료로 써 보신 뒤 월 3만원입니다.'},
     sns:{t:'AI SNS 마케팅',a:'인스타그램 캐러셀, 릴스, 홍보 영상을 AI로 만듭니다. 대신 만들어 드리거나, 만드는 법을 알려 드립니다.'},
     auto:{t:'주문·예약·응대 자동화',a:'매장 챗봇, 주문 키오스크, 멤버십 관리처럼 손이 많이 가는 일을 AI가 맡도록 만듭니다.'},
     edu:{t:'AI 교육',a:'사장님과 직원이 내 일에 바로 쓰는 AI를 배웁니다.\n"AI를 활용한 SNS 마케팅 기초" 과정은 2시간씩 4회입니다.'},
     dx:{t:'AI DX 컨설팅',a:'지금 일하는 방식을 함께 들여다보고, AI를 어디에 넣으면 시간과 비용이 줄어드는지 설계합니다.'}
   };
-  const BLOCKS=[['홈페이지가 없어요','site'],['SNS를 못 하고 있어요','sns'],['예약·주문을 손으로 받아요','auto'],['같은 질문에 계속 답해요','auto'],
-    ['AI를 어디에 쓸지 모르겠어요','dx'],['직원이 AI를 못 써요','edu'],['고칠 때마다 돈이 들어요','site']];
-  const PRICE='첫 상담과 진단은 비용을 받지 않습니다.\n100화점 입점은 14일 무료로 써 보신 뒤 월 3만원입니다.\n그 밖의 제작과 교육은 범위를 함께 정한 뒤 견적을 먼저 드리고 시작합니다.';
+  const OTHER='이 외에 다른 문제가 있어요';
+  const BLOCKS=[['홈페이지가 없어요','site'],['SNS를 못 하고 있어요','sns'],['예약·주문을 손으로 받아요','auto'],
+    ['AI를 어디에 쓸지 모르겠어요','dx'],['직원이 AI를 못 써요','edu'],[OTHER,'other']];
+  const PRICE='첫 상담과 진단은 비용을 받지 않습니다.\n100화점 입점은 7일 무료로 써 보신 뒤 월 3만원입니다.\n그 밖의 제작과 교육은 범위를 함께 정한 뒤 견적을 먼저 드리고 시작합니다.';
   const PROCESS='네 단계로 진행합니다.\n1. 진단: 무엇이 막혔는지 듣습니다. 무료입니다.\n2. 설계: 예산과 상황에 맞춰 무엇부터 할지 정합니다.\n3. 제작: 홈페이지, 콘텐츠, 자동화 도구를 만듭니다.\n4. 운영과 교육: 직접 쓰실 수 있게 알려 드리고 관리를 이어 갑니다.';
-  const ABOUT='사라킴은 소상공인과 스타트업의 막힌 디지털을 AI로 풀어 드리는 회사입니다.\n대표 김사라는 롯데몰 은평에서 AI 매장 RARALAND.AI를 1년 동안 직접 운영했고, 그 전에는 SK텔레콤, NAVER, NCSOFT, 카카오에서 AI 모델 평가와 학습 데이터를 다뤘습니다.';
+  const ABOUT='사라킴은 소상공인과 스타트업의 막힌 디지털을 AI로 풀어 드리는 회사입니다.\n다양한 직군의 전문가들이 모여 솔루션을 개발하며 사업장의 막히는 부분을 해결해 드립니다.';
 
-  let step='idle',lead={biz:'',contact:'',msg:''},picked=[],started=false,queue=Promise.resolve();
+  let step='idle',lead={biz:'',contact:'',msg:''},picked=[],askMore=false,started=false,queue=Promise.resolve();
   const wait=ms=>new Promise(r=>setTimeout(r,quick?0:ms));
   const down=()=>{log.scrollTop=log.scrollHeight};
   const clearOpts=()=>log.querySelectorAll('.bot-opts').forEach(o=>o.remove());
@@ -500,22 +501,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
   function price(){step='idle';bot(PRICE);opts(AFTER())}
   function process(){step='idle';bot(PROCESS);opts(AFTER())}
   function about(){step='idle';bot(ABOUT);opts(AFTER())}
-  function blocked(){step='idle';picked=[];bot('어디에서 막히셨나요? 해당하는 것을 모두 고른 뒤 "다 골랐어요"를 눌러 주세요.');
+  function blocked(){step='idle';picked=[];askMore=false;lead.msg='';bot('어디에서 막히셨나요? 해당하는 것을 모두 고른 뒤 "다 골랐어요"를 눌러 주세요.');
     opts([...BLOCKS.map(([label,k])=>[label,b=>{const on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!on));
         picked=on?picked.filter(x=>x!==label):[...picked,label]}]),
       ['다 골랐어요',()=>{if(!picked.length){bot('하나 이상 골라 주세요.');return}
-        const keys=[...new Set(picked.map(l=>BLOCKS.find(x=>x[0]===l)[1]))];
-        me(picked.join(', '));bot('이렇게 풀 수 있습니다.');keys.forEach(k=>bot(KB[k].a,KB[k].t));
-        lead.msg=picked.map(l=>'- '+l).join('\n');bot('첫 상담은 무료입니다. 상담을 신청하시겠어요?');opts(AFTER())},'go']])}
+        const keys=[...new Set(picked.map(l=>BLOCKS.find(x=>x[0]===l)[1]))].filter(k=>k!=='other');
+        askMore=picked.includes(OTHER);
+        me(picked.join(', '));
+        if(keys.length){bot('이렇게 풀 수 있습니다.');keys.forEach(k=>bot(KB[k].a,KB[k].t))}
+        if(askMore)bot('다른 문제는 상담에서 직접 듣겠습니다. 상담을 신청하실 때 어떤 점인지 한두 줄로 적어 주세요.');
+        lead.msg=picked.filter(l=>l!==OTHER).map(l=>'- '+l).join('\n');bot('첫 상담은 무료입니다. 상담을 신청하시겠어요?');opts(AFTER())},'go']])}
   function apply(){step='biz';bot('상담 신청을 받겠습니다. 사업장 이름을 아래 입력칸에 적어 주세요.');queue.then(()=>input.focus())}
   function confirm(){step='confirm';
     bot(`사업장: ${lead.biz}\n연락처: ${lead.contact}\n막힌 점:\n${lead.msg}`,'이 내용으로 신청할까요?');
-    opts([['신청하기',()=>{me('신청하기');send()},'go'],['다시 적기',()=>{me('다시 적기');lead={biz:'',contact:'',msg:''};apply()}]])}
+    opts([['신청하기',()=>{me('신청하기');send()},'go'],['다시 적기',()=>{me('다시 적기');lead={biz:'',contact:'',msg:''};askMore=false;apply()}]])}
   async function send(){step='sending';bot('보내는 중입니다.');await queue;let ok=false;
     try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:`[챗봇 상담 신청] ${lead.biz}`,_template:'box',_captcha:'false',
         사업장:lead.biz,연락처:lead.contact,막힌점:lead.msg,보낸곳:'thesarakims.com 안내 챗봇'})});ok=r.ok}catch(_){ok=false}
-    if(ok){step='idle';bot('확인하는 대로 적어 주신 연락처로 답을 드리겠습니다.','신청을 받았습니다');lead={biz:'',contact:'',msg:''};opts([['다른 것도 물어보기',say(menu)]]);return}
+    if(ok){step='idle';bot('확인하는 대로 적어 주신 연락처로 답을 드리겠습니다.','신청을 받았습니다');lead={biz:'',contact:'',msg:''};askMore=false;opts([['다른 것도 물어보기',say(menu)]]);return}
     step='confirm';
     queue=queue.then(()=>{const p=bubble('b','다시 눌러 보시거나 메일로 보내 주세요. ','전송되지 않았습니다');
       const a=document.createElement('a');a.textContent=MAIL;
@@ -527,15 +531,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
     [/교육|강의|수업|배우|클래스/,()=>answer('edu')],[/컨설팅|진단|dx|모르겠/i,()=>answer('dx')],[/진행|과정|절차|순서|단계/,process],[/누구|어떤 곳|회사|경력|대표|사라킴/,about]];
   form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t||step==='sending')return;input.value='';me(t);
     if(step==='biz'){lead.biz=t.slice(0,80);step='contact';bot('연락받으실 전화번호나 이메일을 적어 주세요.');return}
-    if(step==='contact'){lead.contact=t.slice(0,80);if(lead.msg){confirm()}else{step='msg';bot('어떤 점이 막혀 있는지 한두 줄로 적어 주세요.')}return}
-    if(step==='msg'){lead.msg=t.slice(0,1500);confirm();return}
+    if(step==='contact'){lead.contact=t.slice(0,80);if(lead.msg&&!askMore){confirm()}else{step='msg';bot('어떤 점이 막혀 있는지 한두 줄로 적어 주세요.')}return}
+    if(step==='msg'){lead.msg=(lead.msg?lead.msg+'\n':'')+'- '+t.slice(0,1500);askMore=false;confirm();return}
     if(step==='confirm'){confirm();return}
     const hit=RULES.find(([re])=>re.test(t));
     if(hit){hit[1]();return}
     bot('그 질문에는 아직 준비된 답이 없습니다. 상담을 신청하시면 직접 답을 드리겠습니다.');opts(MENU())});
 
   function open(){box.hidden=false;openBtn.hidden=true;openBtn.setAttribute('aria-expanded','true');
-    if(!started){started=true;bot('안녕하세요, 사라킴 안내 챗봇입니다. 정해 둔 내용을 안내해 드리고, 상담 신청을 대표에게 전해 드립니다.');menu()}
+    if(!started){started=true;bot('안녕하세요, 사라킴 안내 챗봇입니다. 정해 둔 내용을 안내해 드리고, 상담 신청을 담당자에게 전해 드립니다.');menu()}
     input.focus({preventScroll:true});down()}
   function close(){box.hidden=true;openBtn.hidden=false;openBtn.setAttribute('aria-expanded','false');openBtn.focus({preventScroll:true})}
   openBtn.addEventListener('click',open);$('#botClose').addEventListener('click',close);
