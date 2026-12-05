@@ -127,19 +127,21 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .creds li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,56px);padding:clamp(26px,4.4vh,44px) 0;border-bottom:1px solid var(--line);align-items:baseline}
 .creds h3{font-size:clamp(16px,1.25vw,19px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--mint)}
 .creds .names{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,44px);font-size:clamp(26px,3.1vw,46px);font-weight:700;line-height:1.22;letter-spacing:-.04em;color:var(--white)}
-.creds .names small{font-size:clamp(14px,.42em,19px);font-weight:500;letter-spacing:-.01em;color:var(--silver);margin-left:.25em}
 .creds .names.many{font-size:clamp(20px,2.05vw,30px);gap:6px clamp(16px,2vw,32px);letter-spacing:-.03em;line-height:1.35}
 .creds .note{margin-top:12px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--silver)}
 .creds-foot{margin-top:clamp(22px,3.4vh,34px);font-size:clamp(16px,1.3vw,19px);color:var(--silver)}
+.js .creds .many span{opacity:0;transform:translateY(.55em);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*100ms + .15s)}
+.js .creds li.on .many span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .creds .many span{opacity:1;transform:none}}
 @media (max-width:860px){.creds li{grid-template-columns:1fr;gap:10px}}
 </style>
 <section class="band">
   <div class="wrap">
     <ul class="creds">
-      <li class="rv"><h3>AI 실무</h3><div><p class="names"><span>SK텔레콤</span><span>NAVER</span><span>NCSOFT</span><span>카카오</span></p><p class="note">대화형 AI와 음성 AI를 만드는 팀에서 모델 평가와 학습 데이터 품질을 맡았습니다.</p></div></li>
-      <li class="rv"><h3>직접 운영</h3><div><p class="names"><span>롯데몰 은평 AI 셀렉트샵</span><span>RARALAND.AI</span></p><p class="note">롯데 청년창업 공모에 선정되어 1년 동안 매장을 직접 운영했습니다.</p></div></li>
-      <li class="rv"><h3>자문과 강의</h3><div><p class="names"><span>GLG <small>Gerson Lehrman Group, 뉴욕 본사</small></span><span>명지전문대</span><span>한국항공대</span><span>고양여성인력개발센터</span></p><p class="note">뉴욕에 본사를 둔 글로벌 전문가 네트워크 GLG(Gerson Lehrman Group)에서 AI 분야를 자문하고, 대학과 교육기관에서 AI를 강의했습니다.</p></div></li>
-      <li class="rv"><h3>직접 만든 것</h3><div><p class="names many"><span>홈페이지</span><span>3D 메타버스 상가</span><span>매장 AI 챗봇</span><span>주문 키오스크</span><span>결제 연동</span><span>사장님 리포트</span><span>관리자 페이지</span><span>멤버십 관리</span><span>AI 3자 토론 프로그램</span><span>모션 인식 게임</span><span>웹게임</span><span>AI 홍보 영상</span><span>AI 음악과 뮤직비디오</span><span>AI 그림</span><span>전자책</span></p><p class="note">기획부터 개발, 운영까지 직접 했습니다. 영상과 음악, 그림, 전자책도 AI로 만들어 발표했습니다.</p></div></li>
+      <li class="rv"><h3>AI 실무</h3><div><p class="names"><span>SK텔레콤</span><span>NAVER</span><span>NCSOFT</span><span>카카오</span><span>아이쿠카</span><span>튜링</span></p><p class="note">대화형 AI와 음성 AI의 모델 평가와 학습 데이터 품질 담당</p></div></li>
+      <li class="rv"><h3>직접 운영</h3><div><p class="names"><span>롯데몰 은평 AI 셀렉트샵</span></p><p class="note">RARALAND.AI</p></div></li>
+      <li class="rv"><h3>자문과 강의</h3><div><p class="names"><span>Gerson Lehrman Group</span><span>명지전문대</span><span>한국항공대</span><span>고양여성인력개발센터</span></p><p class="note">뉴욕 본사 GLG(Gerson Lehrman Group)에서 AI 분야 자문, 대학과 교육기관에서 AI 강의</p></div></li>
+      <li class="rv"><h3>What we make</h3><div><p class="names many"><span style="--i:0">홈페이지</span><span style="--i:1">3D 메타버스 상가</span><span style="--i:2">매장 AI 챗봇</span><span style="--i:3">주문 키오스크</span><span style="--i:4">결제 연동</span><span style="--i:5">사장님 리포트</span><span style="--i:6">관리자 페이지</span><span style="--i:7">멤버십 관리</span><span style="--i:8">AI 3자 토론 프로그램</span><span style="--i:9">모션 인식 게임</span><span style="--i:10">웹게임</span><span style="--i:11">AI 홍보 영상</span><span style="--i:12">AI 음악과 뮤직비디오</span><span style="--i:13">AI 그림</span><span style="--i:14">전자책</span></p></div></li>
     </ul>
     <p class="creds-foot rv">첫 상담과 진단은 무료입니다. 무엇이 막혔는지부터 듣습니다.</p>
   </div>
