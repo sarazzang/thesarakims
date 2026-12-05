@@ -3,413 +3,359 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sara Kim Gallery · 1:1 AI 그림 주문 제작</title>
-<meta name="description" content="AI 이미지 콘테스트 입선 작가 김사라가 당신의 이야기로 단 하나의 그림을 1:1로 제작합니다.">
-<meta property="og:title" content="당신만을 위한 단 하나의 그림 · Sara Kim">
-<meta property="og:description" content="수상 경력의 AI 아티스트가 1:1로 제작하는 맞춤 그림. 작품 보기와 주문을 한곳에서.">
+<title>Sara Kim — 작품과 주문 제작</title>
+<meta name="description" content="김사라의 작품과 1:1 주문 제작 안내. 한 사람의 이야기를 듣고 그 사람만을 위한 그림을 제작해 캔버스 액자로 보내드립니다.">
+<meta property="og:title" content="Sara Kim — 작품과 주문 제작">
+<meta property="og:description" content="한 사람의 이야기로 한 점의 그림을 만듭니다. 캔버스 액자와 작품 캡션으로 전해드립니다.">
 <meta property="og:url" content="https://thesarakims.com/gallery/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://thesarakims.com/a/og.jpg">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#faf9f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#f6f4ef;--bg2:#fffdf9;--line:#e1dbd0;--silver:#4d4943;--silver-hi:#1d1b18;--muted:#867f74;--dim:#a39b8e;--on:#fffdf9;
-  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+:root{
+  --wall:#faf9f6;--paper:#fff;--ink:#161616;--text:#3a3a3a;--grey:#7b7b7b;--soft:#a6a6a6;--rule:#e4e1db;
+  --serif:"Noto Serif KR",Georgia,serif;--sans:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,64px);--max:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--silver);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{background:var(--wall);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:1px solid var(--silver-hi);outline-offset:4px}
-body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-.silver{background:linear-gradient(100deg,#8d8d8d 0%,#f5f5f5 28%,#a9a9a9 46%,#fff 62%,#9a9a9a 82%,#dcdcdc 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
-@keyframes sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
-.label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-@keyframes fade{to{opacity:1}}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:var(--serif)}
+.tl{border-bottom:1px solid currentColor;padding-bottom:1px;transition:opacity .2s}
+.tl:hover{opacity:.55}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:rgba(246,244,239,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .mark{font-family:var(--serif);font-size:18px;letter-spacing:.04em;color:var(--silver-hi)}
-.nav ul{display:flex;gap:clamp(16px,2.6vw,36px);list-style:none;align-items:center}
-.nav ul a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .3s}
-.nav ul a:hover{color:var(--silver-hi)}
-.nav ul a.cta{color:var(--on);background:var(--silver-hi);padding:9px 14px}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(250,249,246,.94);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--rule)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--ink)}
+.nav ul{display:flex;gap:clamp(18px,3vw,36px);list-style:none;font-size:14px}
+.nav ul a{color:var(--grey);transition:color .2s}
+.nav ul a:hover,.nav ul a.on{color:var(--ink)}
 
-.visit{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver-hi);border:1px solid #d3ccbf;padding:13px 20px;transition:background .3s,color .3s,border-color .3s}
-.visit:hover,.visit.solid{background:var(--silver-hi);color:var(--on);border-color:var(--silver-hi)}
-.visit.solid:hover{background:transparent;color:var(--silver-hi)}
-.award{display:inline-block;font-size:11px;letter-spacing:.06em;color:#6f685e;border:1px solid #d3ccbf;padding:4px 9px}
+/* intro */
+.intro{padding:clamp(48px,9vh,96px) 0 clamp(64px,10vh,112px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+.intro p{margin-top:24px;max-width:420px;color:var(--text)}
+.intro .links{margin-top:36px;display:flex;gap:28px;font-size:14px;color:var(--ink)}
+.feature img{width:100%;height:auto;max-height:76vh;object-fit:contain;object-position:left bottom}
+.label{margin-top:16px;font-size:13px;line-height:1.6;color:var(--grey)}
+.label b{display:block;font-family:var(--serif);font-weight:500;font-size:15px;color:var(--ink)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:100svh;padding:clamp(100px,14vh,140px) var(--pad) clamp(50px,8vh,90px);max-width:1440px;margin:0 auto}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.2vw,104px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 0}
-.hero h1 i{font-style:italic}
-.hero .ko{margin-top:26px;font-size:clamp(20px,2vw,28px);line-height:1.55;color:var(--silver-hi);font-weight:300}
-.hero .sub{margin-top:16px;font-size:16px;color:var(--silver);max-width:560px}
-.hero .btns{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
-.hero .creds{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
-.hero .creds b{color:var(--silver-hi);font-weight:500}
-.hero-art{position:relative}
-.hero-art img{width:100%;max-height:78vh;object-fit:cover}
-.hero-art figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--dim)}
-.hero-art figcaption b{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--silver-hi)}
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-top:1px solid var(--ink);margin-bottom:clamp(28px,5vh,48px)}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);color:var(--ink);letter-spacing:-.01em}
+.sh .aside{font-size:13px;color:var(--grey)}
+section{padding:clamp(56px,9vh,104px) 0}
 
-section{position:relative;padding:clamp(64px,10vh,120px) var(--pad)}
-.wrap{max-width:1280px;margin:0 auto}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:clamp(36px,6vh,64px)}
-.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.01em;color:var(--silver-hi)}
-.head .label{white-space:nowrap}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
-.js .rv.on{opacity:1;transform:none}
+/* works */
+.filters{display:flex;gap:22px;font-size:14px}
+.filters button{color:var(--soft);padding:2px 0;border-bottom:1px solid transparent;transition:color .2s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{color:var(--ink);border-color:var(--ink)}
+.rail{--h:clamp(300px,56vh,520px);display:flex;gap:clamp(28px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 var(--pad);margin:0 calc(var(--pad) * -1);scroll-padding:0 var(--pad)}
+.rail::-webkit-scrollbar{display:none}
+.piece{flex:0 0 auto;width:min(calc(var(--h) * var(--r)),86vw);scroll-snap-align:start;text-align:left;cursor:zoom-in}
+.piece .img{aspect-ratio:var(--r);background:#efede8;overflow:hidden}
+.piece img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.piece:hover img{opacity:.9}
+.piece .label{margin-top:14px}
+.railbar{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font-size:13px;color:var(--grey)}
+.railbar .ctl{display:flex;gap:4px}
+.railbar .ctl button{width:40px;height:40px;border:1px solid var(--rule);display:grid;place-items:center;color:var(--ink);transition:border-color .2s,opacity .2s}
+.railbar .ctl button:hover{border-color:var(--ink)}
+.railbar .ctl button[disabled]{opacity:.3;pointer-events:none}
+.railbar svg{width:16px;height:16px}
+.count{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 
-/* gallery */
-.rail{position:relative;--h:clamp(280px,48vh,440px)}
-.grid{display:flex;flex-wrap:nowrap;gap:clamp(18px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
-.grid::-webkit-scrollbar{display:none}
-.art{flex:0 0 auto;width:min(calc(var(--h) * var(--r)),84vw);scroll-snap-align:start;text-align:left;display:block;min-width:0}
-.rail-btn{position:absolute;top:calc(var(--h,440px) / 2);transform:translateY(-50%);width:46px;height:46px;border:1px solid #d3ccbf;background:rgba(255,253,249,.92);color:var(--silver-hi);font-size:20px;line-height:1;z-index:3;transition:background .3s,color .3s,opacity .3s}
-.rail-btn:hover{background:var(--silver-hi);color:var(--on)}
-.rail-btn.l{left:-12px}.rail-btn.r{right:-12px}
-.rail-btn[disabled]{opacity:0;pointer-events:none}
-.rail-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:11px;letter-spacing:.18em;color:var(--dim)}
-.rail-bar{flex:1;max-width:180px;height:1px;background:var(--line);position:relative;margin-left:16px}
-.rail-bar i{position:absolute;left:0;top:-.5px;height:2px;background:var(--silver-hi);width:20%;transition:left .2s}
-.art .frame{aspect-ratio:var(--r);overflow:hidden;background:var(--bg2)}
-.art img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.9)}
-.art:hover img{transform:scale(1.03);filter:none}
-.art .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
-.art .cap b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--silver-hi);line-height:1.25}
-.art .cap i{font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--dim);white-space:nowrap}
-.art .award{margin-top:8px}
-
-/* how */
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.steps li{padding:30px clamp(14px,2vw,28px) 30px 0;border-right:1px solid var(--line)}
-.steps li+li{padding-left:clamp(14px,2vw,28px)}
-.steps li:last-child{border-right:0}
-.steps .n{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:18px}
-.steps h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,30px);color:var(--silver-hi);line-height:1.2}
-.steps p{margin-top:10px;font-size:15px;color:var(--silver)}
-.options{margin-top:clamp(36px,6vh,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
-.opt{border:1px solid var(--line);padding:26px}
-.opt .label{display:block}
-.opt h4{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--silver-hi)}
-.opt p{margin-top:8px;font-size:14px;color:var(--silver)}
-.note{margin-top:18px;font-size:13px;color:var(--muted)}
+/* commission */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,6vw,96px)}
+.two .side h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.9vw,24px);line-height:1.5;color:var(--ink);position:sticky;top:96px}
+.lede{font-size:clamp(16px,1.3vw,18px);line-height:1.85;color:var(--ink);max-width:640px}
+.block{margin-top:clamp(44px,7vh,72px)}
+.block h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:16px;letter-spacing:.02em}
+.process{list-style:none;counter-reset:s;border-top:1px solid var(--rule)}
+.process li{counter-increment:s;display:grid;grid-template-columns:48px 160px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.process li::before{content:counter(s,decimal-leading-zero);color:var(--soft);font-variant-numeric:tabular-nums}
+.process b{font-weight:500;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:16px 12px 16px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+thead th{font-size:12px;font-weight:500;color:var(--grey);border-bottom:1px solid var(--ink);padding-top:0}
+td.p{text-align:right;color:var(--ink);white-space:nowrap}
+th.p{text-align:right}
+td.n{color:var(--ink);font-weight:500;white-space:nowrap}
+td.o{text-align:right;width:1%;white-space:nowrap;padding-right:0}
+td.o a{font-size:13px}
+td.u{color:var(--grey)}
+.fine{margin-top:14px;font-size:13px;color:var(--grey)}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.incl div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.incl dt{color:var(--ink);font-weight:500}
+.incl dd{font-size:14px;color:var(--grey)}
 
 /* order */
-.order .wrap{max-width:980px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
-.f{display:flex;flex-direction:column;gap:8px}
-.f.full{grid-column:1/-1}
-.f label,.f legend{font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.f label em,.f legend em{font-style:normal;color:var(--silver-hi)}
-input,select,textarea{font:inherit;font-size:16px;color:var(--silver-hi);background:var(--bg2);border:1px solid #ddd6ca;padding:14px 16px;border-radius:0;width:100%;transition:border-color .3s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--silver)}
-textarea{min-height:150px;resize:vertical;line-height:1.7}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23999' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
-fieldset{border:0;display:flex;flex-direction:column;gap:8px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills input{position:absolute;opacity:0;width:1px;height:1px}
-.pills label{font-size:14px;letter-spacing:0;color:var(--silver);border:1px solid #ddd6ca;padding:10px 16px;cursor:pointer;transition:all .25s}
-.pills input:checked+label{background:var(--silver-hi);color:var(--on);border-color:var(--silver-hi)}
-.pills input:focus-visible+label{outline:1px solid var(--silver-hi);outline-offset:3px}
-.agree{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--silver)}
-.agree input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:#f2f2f2}
-.submit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
-.submit button.visit{cursor:pointer}
-.group+.group{margin-top:clamp(70px,11vh,120px)}
-.g-head{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:clamp(20px,4vw,60px);margin-bottom:clamp(28px,5vh,48px);align-items:baseline}
-.g-k{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--muted);grid-row:span 2}
-.g-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--silver-hi);line-height:1.2}
-.g-head p:last-child{margin-top:8px;color:var(--silver);max-width:640px}
-.more{margin-top:clamp(36px,5vh,52px);display:flex;justify-content:center}
-.art .kind{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
-.pricing{margin-top:clamp(40px,6vh,64px);display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
-.pc{position:relative;padding:28px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;transition:background .3s}
-.pc:last-child{border-right:0}
-.pc:hover{background:var(--bg2)}
-.pc.best{background:#fffdf9}
-.pc .flag{position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:var(--silver-hi)}
-.pc .label{display:block}
-.pc h4{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--silver-hi);line-height:1.2}
-.pc .sz{margin-top:4px;font-size:13px;color:var(--muted)}
-.pc .pr{margin-top:22px;font-family:var(--serif);font-size:30px;color:var(--silver-hi);letter-spacing:-.01em}
-.pc .pr small{font-family:var(--sans);font-size:13px;color:var(--muted);margin-left:2px}
-.pc .nt{margin-top:6px;font-size:13px;color:var(--silver);flex:1}
-.pc a{margin-top:20px;font-size:12px;letter-spacing:.18em;color:var(--silver-hi);border-bottom:1px solid #cfc7b9;align-self:flex-start;padding-bottom:2px}
-.pills.prod{display:grid;grid-template-columns:repeat(5,1fr)}
-.prod label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px!important}
-.prod label b{font-weight:500;font-size:15px}
-.prod label small{font-size:12px;opacity:.75}
-.total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
-.total span{font-size:13px;letter-spacing:.14em;color:var(--muted)}
-.total b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--silver-hi)}
-.incl{margin-top:22px;border:1px solid var(--line);padding:24px 26px}
-.incl ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.incl b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;color:var(--silver-hi)}
-.incl span{font-size:13px;color:var(--muted)}
-.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.styles input{position:absolute;opacity:0;width:1px;height:1px}
-.styles label{display:flex;flex-direction:column;border:1px solid #ddd6ca;cursor:pointer;transition:border-color .25s,background .25s;letter-spacing:0;height:100%}
-.styles .th{aspect-ratio:4/3;background:#eee9e0 center 30%/cover no-repeat;filter:grayscale(.5) brightness(.8);transition:filter .3s;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--dim)}
-.styles .tx{padding:12px 14px 14px}
-.styles b{display:block;font-weight:500;font-size:15px;color:var(--silver-hi)}
-.styles small{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--muted)}
-.styles label:hover{border-color:#b5ac9d}
-.styles label:hover .th{filter:none}
-.styles input:checked+label{border-color:var(--silver-hi);background:#fffdf9}
-.styles input:checked+label .th{filter:none}
-.styles input:focus-visible+label{outline:1px solid var(--silver-hi);outline-offset:3px}
-.paybox{margin-top:10px;border:1px solid var(--silver-hi);padding:clamp(24px,4vw,44px);background:#fffdf9;outline:none}
-.paybox h3{margin-top:10px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--silver-hi)}
-.paybox .oid{margin-top:6px;color:var(--muted);font-size:14px}.paybox .oid b{color:var(--silver-hi);font-weight:500;letter-spacing:.06em}
-.paybox dl{margin:26px 0;border-top:1px solid var(--line)}
-.paybox dl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.paybox dt{font-size:13px;letter-spacing:.12em;color:var(--muted)}
-.paybox dd{text-align:right;color:var(--silver-hi);font-size:17px}
-.paybox #payAmt{font-family:var(--serif);font-size:28px}
-.paybox .pnote{font-size:14px;color:var(--silver);margin-bottom:20px}
-.choose{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
-.ch{display:flex;flex-direction:column;border:1px solid var(--line);padding:clamp(26px,3.4vw,44px);transition:border-color .3s,background .3s}
-.ch:hover{border-color:var(--silver-hi);background:#fffdf9}
-.ch h3{margin-top:12px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,42px);color:var(--silver-hi);line-height:1.15}
-.ch p{margin-top:14px;color:var(--silver);font-size:15px}
-.ch ul{list-style:none;margin:20px 0 28px;border-top:1px solid var(--line);flex:1}
-.ch li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
-.ch .go{align-self:flex-start;font-size:12px;letter-spacing:.2em;color:var(--on);background:var(--silver-hi);padding:13px 20px}
-.intro{font-size:17px;color:var(--silver);margin:-20px 0 40px;max-width:720px}
-.intro b{color:var(--silver-hi);font-weight:500}
-.step-t{grid-column:1/-1;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:22px;color:var(--silver-hi)}
-.step-t:first-child{margin-top:0;border-top:0;padding-top:0}
-.full{grid-column:1/-1}
+.paths{border-top:1px solid var(--rule)}
+.path{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--rule);transition:padding .3s}
+.path:hover{padding-left:12px}
+.path h5{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.7vw,22px);color:var(--ink)}
+.path h5 small{font-family:var(--sans);font-size:13px;color:var(--grey);margin-left:12px}
+.path p{margin-top:6px;font-size:14px;color:var(--text);max-width:560px}
+.path .go{font-size:14px;color:var(--ink);white-space:nowrap}
+.pay{margin-top:24px;font-size:14px;color:var(--grey)}
 
-.preview{grid-column:1/-1;border:1px solid var(--line);background:var(--bg2);padding:22px}
-.preview pre{margin-top:12px;white-space:pre-wrap;font-family:var(--sans);font-size:14px;line-height:1.75;color:var(--silver-hi)}
-.msg{grid-column:1/-1;font-size:14px;color:var(--silver-hi);border-left:2px solid var(--silver-hi);padding:4px 0 4px 14px;display:none}
-.msg.show{display:block}
-.msg.err{color:#b5483d;border-color:#b5483d}
+/* faq */
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--grey);font-size:18px;line-height:1.4}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px;font-size:14px;color:var(--text);max-width:640px}
 
-footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pad) calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer{border-top:1px solid var(--rule);padding:40px 0 56px;font-size:13px;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--ink);font-weight:600;letter-spacing:.16em;font-size:13px}
 
-/* lightbox */
-.lb{position:fixed;inset:0;z-index:200;display:none;background:#f6f4ef;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.lb.open{display:block;animation:fade .35s ease}
-.lb-inner{min-height:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(70px,9vh,90px) var(--pad) 50px;max-width:1500px;margin:0 auto}
-.lb-img img{max-height:82vh;width:auto;max-width:100%;margin:0 auto}
-.lb-text h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.1;color:var(--silver-hi)}
-.lb-text .en{font-family:var(--serif);font-style:italic;color:var(--muted);margin-top:4px}
-.lb-text .meta{margin-top:10px;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-.lb-text .lead{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-size:17px;font-weight:500;color:var(--silver-hi);line-height:1.7}
-.lb-text .desc{margin-top:14px;font-size:15px;color:var(--silver)}
-.lb-close{position:fixed;top:16px;right:calc(var(--pad) - 10px);z-index:210;width:44px;height:44px;font-size:26px;line-height:1;color:var(--silver-hi)}
-.lb-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.lb-nav button,.lb-nav a{border:1px solid #d3ccbf;padding:10px 16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
-.lb-nav button:hover{border-color:var(--silver-hi);color:var(--silver-hi)}
-.lb-nav a{background:var(--silver-hi);color:var(--on);border-color:var(--silver-hi)}
+/* viewer */
+.lb{position:fixed;inset:0;z-index:100;background:var(--wall);display:none;overflow-y:auto}
+.lb.open{display:block}
+.lb-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 var(--pad);background:var(--wall);font-size:13px;color:var(--grey);z-index:2}
+.lb-top button{font-size:14px;color:var(--ink)}
+.lb-body{max-width:var(--max);margin:0 auto;padding:8px var(--pad) 64px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lb-img img{width:100%;max-height:calc(100vh - 120px);object-fit:contain;object-position:left top}
+.lb-txt h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,28px);color:var(--ink);line-height:1.4}
+.lb-txt .en{font-family:var(--serif);color:var(--grey);margin-top:2px}
+.lb-txt dl{margin-top:20px;border-top:1px solid var(--rule)}
+.lb-txt dl div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.lb-txt dt{color:var(--grey)}
+.lb-txt dd{color:var(--ink)}
+.lb-txt .lead{margin-top:24px;color:var(--ink);font-family:var(--serif);line-height:1.85}
+.lb-txt .desc{margin-top:14px;font-size:14px;color:var(--text)}
+.lb-nav{margin-top:32px;display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink)}
+.lb-txt .ask{display:inline-block;margin-top:28px;font-size:14px;color:var(--ink)}
 
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-art{max-width:520px}
-  .steps{grid-template-columns:1fr 1fr}
-  .steps li:nth-child(2){border-right:0}
-  .steps li:nth-child(3){padding-left:0}
-  .steps li:nth-child(n+3){border-top:1px solid var(--line)}
-  .pricing{grid-template-columns:1fr 1fr}
-  .incl ul{grid-template-columns:1fr 1fr}
-  .styles{grid-template-columns:repeat(3,1fr)}
-  .pills.prod{grid-template-columns:repeat(3,1fr)}
-  .pc{border-bottom:1px solid var(--line)}
-  .g-head{grid-template-columns:1fr}
-  .g-k{grid-row:auto;margin-bottom:6px}
-  .lb-inner{grid-template-columns:1fr}
-  .lb-img img{max-height:62vh}
+/* motion */
+.js .rv{opacity:0;transition:opacity .9s ease}
+.js .rv.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1}}
+
+@media (max-width:900px){
+  .intro .wrap,.two,.lb-body{grid-template-columns:1fr}
+  .two .side h3{position:static}
+  .process li{grid-template-columns:36px 1fr}
+  .process li span{grid-column:2}
+  .incl{grid-template-columns:1fr}
 }
-@media (max-width:720px){
-  .nav ul li.hide-m{display:none}
-  .nav ul a{font-size:11px;letter-spacing:.14em}
-  .head{flex-direction:column;align-items:flex-start;gap:8px}
-  .rail{--h:clamp(260px,95vw,420px)}
-  .rail-btn{display:none}
-  .steps{grid-template-columns:1fr}
-  .steps li,.steps li+li{padding:24px 0;border-right:0;border-top:1px solid var(--line)}
-  .steps li:first-child{border-top:0}
-  form{grid-template-columns:1fr}
-  .pricing{grid-template-columns:1fr}
-  .choose{grid-template-columns:1fr}
-  .pc{border-right:0}
-  .pills.prod{grid-template-columns:1fr 1fr}
-  .styles{grid-template-columns:1fr 1fr}
-  footer{flex-direction:column;align-items:center;gap:6px}
+@media (max-width:640px){
+  .nav ul li.m-hide{display:none}
+  .sh{flex-direction:column;gap:12px}
+  .rail{--h:clamp(260px,100vw,440px)}
+  .railbar .ctl{display:none}
+  thead .u,td.u{display:none}
+  .path{grid-template-columns:1fr}
+  .lb-img img{max-height:70vh}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
-
-/* exhibition theme */
-body{background:var(--bg)}
-.silver{background:none!important;color:var(--silver-hi)!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
-.art .frame,.hero-art img,.lb-img img{background:#fff;padding:clamp(8px,1.1vw,14px);box-shadow:0 1px 2px rgba(60,45,20,.08),0 14px 34px -10px rgba(60,45,20,.28)}
-.art img{filter:none}
-.art .frame{box-sizing:border-box}
-::selection{background:#1d1b18;color:#fffdf9}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<nav class="nav">
-  <a class="mark" href="#top">Sara Kim <span style="font-style:italic;color:var(--muted)">Gallery</span></a>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="mark" href="#top">SARA KIM</a>
   <ul>
-    <li class="hide-m"><a href="#works">Works</a></li>
-    <li class="hide-m"><a href="#how">Price</a></li>
-    <li><a class="cta" href="#order">그림 주문하기</a></li>
+    <li class="m-hide"><a href="#works">작품</a></li>
+    <li class="m-hide"><a href="#commission">주문 제작</a></li>
+    <li><a href="#order">주문하기</a></li>
   </ul>
-</nav>
+</div></nav>
 
-<header class="hero" id="top">
-  <div>
-    <span class="award">2026 AI 이미지 콘테스트 입선 · 사단법인 한국사진작가협회</span>
-    <h1><span class="silver">Only <i>for</i> you.</span></h1>
-    <p class="ko">당신만을 위한 단 하나의 그림을,<br>수상 경력의 AI 아티스트가 1:1로 그립니다.</p>
-    <p class="sub">당신의 이야기, 소중한 사람, 기억하고 싶은 장면을 들려주세요.</p>
-    <div class="btns">
-      <a class="visit solid" href="#order">1:1 그림 주문하기 →</a>
-      <a class="visit" href="#works">작품 구경하기</a>
-    </div>
-    <div class="creds">
-      <span><b>입선</b> 2026 AI 이미지 콘테스트</span>
-    </div>
+<header class="intro" id="top"><div class="wrap">
+  <div class="text">
+    <h1>한 사람의 이야기로<br>한 점의 그림을 만듭니다.</h1>
+    <p>김사라는 이야기를 듣고, 그 사람만을 위한 그림을 제작합니다. 완성된 작품은 캔버스 액자와 작품 캡션으로 전해집니다.</p>
+    <div class="links"><a class="tl" href="#works">작품 보기</a><a class="tl" href="#commission">주문 제작 안내</a></div>
   </div>
-  <figure class="hero-art">
-    <img src="../a/g-seoul-hq.webp" alt="서울은 나를 기억할까 — 2026 AI 이미지 콘테스트 입선작" width="1100" height="1375">
-    <figcaption><b>서울은 나를 기억할까</b><span>2026 입선작</span></figcaption>
+  <figure class="feature">
+    <img src="../a/g-seoul-hq.webp" alt="서울은 나를 기억할까" width="1100" height="1375">
+    <figcaption class="label"><b>서울은 나를 기억할까</b>2026 · AI-generated image<br>2026 AI 이미지 콘테스트 입선 · 사단법인 한국사진작가협회</figcaption>
   </figure>
-</header>
+</div></header>
 
-<section id="works">
-  <div class="wrap">
-    <div class="head rv"><h2>Works</h2><span class="label">AI-generated works · 2026</span></div>
-    <div class="group rv">
-      <div class="g-head"><p class="g-k">Competition</p><h3>공모전 출품작</h3><p>공식 공모전에 출품한 작품입니다. 「서울은 나를 기억할까」는 2026 AI 이미지 콘테스트(사단법인 한국사진작가협회)에서 입선했습니다.</p></div>
-      <div class="rail"><button class="rail-btn l" type="button" aria-label="이전 작품">‹</button><div class="grid" id="gridContest"></div><button class="rail-btn r" type="button" aria-label="다음 작품">›</button></div>
-      <div class="rail-foot"><span>옆으로 넘겨 보세요 →</span><span class="rail-bar"><i></i></span></div>
-    </div>
-    <div class="group rv">
-      <div class="g-head"><p class="g-k">Commissioned</p><h3>1:1 주문 제작</h3><p>한 사람의 이야기를 듣고 그 사람만을 위해 만든 그림입니다. 당신의 그림도 이렇게 시작됩니다.</p></div>
-      <div class="rail"><button class="rail-btn l" type="button" aria-label="이전 작품">‹</button><div class="grid" id="gridCommission"></div><button class="rail-btn r" type="button" aria-label="다음 작품">›</button></div>
-      <div class="rail-foot"><span>옆으로 넘겨 보세요 →</span><span class="rail-bar"><i></i></span></div>
-      <div class="more"><a class="visit solid" href="#order">나도 주문하기 →</a></div>
+<section id="works"><div class="wrap">
+  <div class="sh rv">
+    <h2>작품</h2>
+    <div class="filters" role="tablist" aria-label="작품 분류">
+      <button class="on" data-f="all" role="tab" aria-selected="true">전체</button>
+      <button data-f="commission" role="tab" aria-selected="false">주문 제작</button>
+      <button data-f="contest" role="tab" aria-selected="false">공모전</button>
     </div>
   </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="head rv"><h2>Commission</h2><span class="label">주문 과정 · 크기별 가격</span></div>
-    <ol class="steps rv">
-      <li><span class="n">01</span><h3>질문에 답하기</h3><p>당신이 어떤 사람인지, 어떻게 소개되고 싶은지 몇 가지 질문에 답해 주세요.</p></li>
-      <li><span class="n">02</span><h3>나만의 프롬프트</h3><p>답변이 한 장의 AI 그림 프롬프트로 정리되어 작가에게 전달되고, 결제 안내를 드립니다.</p></li>
-      <li><span class="n">03</span><h3>1:1 제작</h3><p>수상 작가가 프롬프트를 바탕으로 직접 그림을 만들고, 시안을 보여드려 함께 다듬습니다.</p></li>
-      <li><span class="n">04</span><h3>완성 &amp; 배송</h3><p>캔버스 액자와 작품 캡션 2장을 함께 집까지 배송해 드립니다.</p></li>
-    </ol>
-    <div class="pricing rv" id="pricing"></div>
-    <div class="incl rv"><p class="label">기본 구성</p><ul><li><b>캔버스 액자</b><span>원목 프레임 · 옆면 3cm</span></li><li><b>작품 캡션 2장</b><span>11 × 15 cm · 제목과 작품 이야기</span></li><li><b>시안 수정 2회</b><span>마음에 들 때까지 함께</span></li><li><b>배송</b><span>배송비 포함 · 접수 후 1주 내 (주문이 많을 땐 최대 2주)</span></li></ul></div>
-  </div>
-</section>
-
-<section class="order" id="order">
-  <div class="wrap">
-    <div class="head rv"><h2>Order</h2><span class="label">두 가지 방법으로 주문할 수 있어요</span></div>
-    <div class="choose rv">
-      <a class="ch" href="/gallery/order/quick/">
-        <span class="label">Quick · 약 2분</span>
-        <h3>빠른 주문</h3>
-        <p>누구를 위한 그림인지, 원하는 그림을 한두 줄로. 스타일과 크기만 고르면 끝. 나머지는 작가가 직접 연락드려 함께 채워갑니다.</p>
-        <ul><li>누구를 위한 그림</li><li>원하는 그림 한두 줄</li><li>스타일 · 크기</li></ul>
-        <span class="go">빠른 주문 →</span>
-      </a>
-      <a class="ch" href="/gallery/order/">
-        <span class="label">Detailed · 약 5분</span>
-        <h3>세밀하게 주문</h3>
-        <p>그 사람이 어떤 사람인지, 어떻게 소개되고 싶은지까지. 답변이 한 장의 AI 그림 프롬프트로 정리되어 작가에게 전달됩니다.</p>
-        <ul><li>인물 이야기 · 소개 한 문장</li><li>장소 · 상징 · 분위기</li><li>참고 작품 · 캡션 제목</li></ul>
-        <span class="go">세밀하게 주문 →</span>
-      </a>
+  <div class="rail" id="rail" aria-label="작품 목록"></div>
+  <div class="railbar">
+    <span class="count" id="count"></span>
+    <div class="ctl">
+      <button id="prev" aria-label="이전 작품"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button id="next" aria-label="다음 작품"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m6 3 5 5-5 5"/></svg></button>
     </div>
-    <p class="note rv">결제는 계좌이체로 받고 있어요. 주문하면 바로 금액과 입금 계좌가 안내되고, 입금이 확인되면 제작을 시작합니다. 문의: <a href="mailto:ceo@raraland-ai.com" style="color:var(--silver-hi);border-bottom:1px solid #cfc7b9">ceo@raraland-ai.com</a></p>
   </div>
-</section>
+</div></section>
 
-<footer><span>© 2026 Sara Kim Gallery</span><span>1:1 AI Art Commission</span></footer>
+<section id="commission"><div class="wrap">
+  <div class="sh rv"><h2>주문 제작</h2><span class="aside">Commission</span></div>
+  <div class="two">
+    <div class="side"><h3>당신의 이야기에서<br>시작하는 그림</h3></div>
+    <div>
+      <p class="lede rv">어떤 사람인지, 어떤 장면을 기억하고 싶은지 들려주세요. 이야기를 바탕으로 작품의 방향을 정하고, 시안을 함께 확인한 뒤 완성합니다. 나를 위한 그림도, 소중한 사람에게 건네는 선물도 좋습니다.</p>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="작품 자세히 보기">
-  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
-  <div class="lb-inner" id="lbInner"></div>
+      <div class="block rv">
+        <h4>진행 과정</h4>
+        <ol class="process">
+          <li><b>주문서 작성</b><span>그림의 주인공과 원하는 분위기, 크기를 알려주세요.</span></li>
+          <li><b>입금 확인</b><span>안내드린 계좌로 입금이 확인되면 제작을 시작합니다.</span></li>
+          <li><b>시안 확인</b><span>시안을 보내드리고, 두 번까지 함께 다듬습니다.</span></li>
+          <li><b>제작 · 배송</b><span>캔버스 액자와 작품 캡션 2장을 포장해 보내드립니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="block rv">
+        <h4>크기와 가격</h4>
+        <table>
+          <thead><tr><th>크기</th><th>규격</th><th class="u">어울리는 곳</th><th class="p">가격</th><th></th></tr></thead>
+          <tbody id="pricing"></tbody>
+        </table>
+        <p class="fine">가격은 액자, 작품 캡션 2장, 배송비를 모두 포함합니다.</p>
+      </div>
+
+      <div class="block rv">
+        <h4>구성</h4>
+        <dl class="incl">
+          <div><dt>캔버스 액자</dt><dd>원목 프레임, 옆면 3cm</dd></div>
+          <div><dt>작품 캡션 2장</dt><dd>11 × 15 cm, 제목과 작품 설명</dd></div>
+          <div><dt>시안 수정</dt><dd>2회</dd></div>
+          <div><dt>제작 기간</dt><dd>입금 확인 후 1주 이내, 주문이 많을 때는 최대 2주</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <div class="sh rv"><h2>주문하기</h2><span class="aside">두 가지 방법 중 편한 쪽을 골라주세요</span></div>
+  <div class="paths rv">
+    <a class="path" href="/gallery/order/quick/">
+      <div><h5>간단히 주문<small>약 2분</small></h5><p>누구를 위한 그림인지, 원하는 그림을 한두 줄로 적고 스타일과 크기를 고릅니다. 나머지는 작가가 연락드려 함께 정합니다.</p></div>
+      <span class="go tl">주문서 작성</span>
+    </a>
+    <a class="path" href="/gallery/order/">
+      <div><h5>자세히 주문<small>약 5분</small></h5><p>그 사람이 어떤 사람인지, 어떤 장소와 상징을 담고 싶은지까지 적습니다. 처음부터 원하는 방향이 분명할 때 좋습니다.</p></div>
+      <span class="go tl">주문서 작성</span>
+    </a>
+  </div>
+  <p class="pay">결제는 계좌이체로 받습니다. 주문서를 보내면 금액과 입금 계좌가 바로 안내됩니다.</p>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><h2>자주 묻는 질문</h2></div>
+  <div class="two"><div class="side"></div><div>
+    <details><summary>사진을 보내도 되나요?</summary><p>네. 주문서에서 사진을 함께 올릴 수 있습니다. 얼굴이나 장소를 그대로 옮기기보다, 분위기와 특징을 참고해 작품으로 풀어냅니다.</p></details>
+    <details><summary>시안이 마음에 들지 않으면요?</summary><p>시안은 두 번까지 수정해 드립니다. 방향을 크게 바꾸고 싶으시면 먼저 말씀해 주세요. 함께 방법을 찾겠습니다.</p></details>
+    <details><summary>선물 날짜에 맞출 수 있나요?</summary><p>입금 확인 후 보통 1주 안에 보내드립니다. 기념일이 정해져 있다면 주문서 요청 사항에 날짜를 적어 주세요.</p></details>
+    <details><summary>주문 후 취소할 수 있나요?</summary><p>한 사람을 위해 제작하는 작품이라, 제작을 시작한 뒤에는 취소와 환불이 어렵습니다. 고민되는 부분이 있다면 주문 전에 편하게 문의해 주세요.</p></details>
+  </div></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>SARA KIM</b>
+  <span>문의 <a class="tl" href="mailto:ceo@raraland-ai.com">ceo@raraland-ai.com</a></span>
+  <span>© 2026 Sara Kim</span>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="작품 보기">
+  <div class="lb-top"><span id="lbCount"></span><button id="lbClose">닫기</button></div>
+  <div class="lb-body" id="lbBody"></div>
 </div>
 
 <script src="../a/works-gallery.js?v=20261121a"></script>
 <script>
 (()=>{
   const $=s=>document.querySelector(s);
-  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const MAIL='ceo@raraland-ai.com';
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const won=n=>n.toLocaleString('ko-KR')+'원';
+  const pad=n=>String(n).padStart(2,'0');
+  const parts=w=>{const m=w.meta.split(' · ');return{year:m[0],size:m.length>2?m[1]:'',medium:m[m.length-1]}};
+  const source=w=>w.award||(w.type==='contest'?w.contest:w.client);
 
-  /* gallery */
-  const won=n=>n.toLocaleString('ko-KR');
-  const card=(w,i)=>{const [W,H]=SIZES[w.k];return `
-    <button class="art rv" style="--r:${(W/H).toFixed(3)}" data-i="${i}" aria-label="${esc(w.t)} 자세히 보기">
-      <div class="frame"><img src="../a/g-${w.k}-t.webp" alt="${esc(w.t)}" loading="lazy" width="${W}" height="${H}"></div>
-      <div class="cap"><b>${esc(w.t)}</b><i>${String(i+1).padStart(2,'0')}</i></div>
-      ${w.award?`<span class="award">${esc(w.award.split(' · ')[0])}</span>`:`<span class="kind">${esc(w.type==='contest'?w.contest:w.client)}</span>`}
-    </button>`};
-  $('#gridContest').innerHTML=WORKS.map((w,i)=>w.type==='contest'?card(w,i):'').join('');
-  $('#gridCommission').innerHTML=WORKS.map((w,i)=>w.type==='commission'?card(w,i):'').join('');
-  document.querySelectorAll('.rail').forEach(r=>{
-    const g=r.querySelector('.grid'),L=r.querySelector('.l'),R=r.querySelector('.r'),bar=r.parentNode.querySelector('.rail-foot .rail-bar i');
-    const upd=()=>{const max=g.scrollWidth-g.clientWidth;L.disabled=g.scrollLeft<4;R.disabled=g.scrollLeft>max-4;
-      const vis=g.clientWidth/g.scrollWidth;if(bar){bar.style.width=Math.min(100,vis*100)+'%';bar.style.left=(max>0?g.scrollLeft/max*(100-vis*100):0)+'%'}};
-    const by=d=>g.scrollBy({left:d*g.clientWidth*.8});
-    L.onclick=()=>by(-1);R.onclick=()=>by(1);
-    g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-    g.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd));
-  });
+  /* nav border */
+  const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+  /* works rail */
+  const rail=$('#rail');let list=[];
+  function render(f){
+    list=WORKS.map((w,i)=>({w,i})).filter(o=>f==='all'||o.w.type===f);
+    rail.innerHTML=list.map(({w,i})=>{const [W,H]=SIZES[w.k],p=parts(w);return `
+      <button class="piece" style="--r:${(W/H).toFixed(3)}" data-i="${i}" aria-label="${esc(w.t)} 크게 보기">
+        <div class="img"><img src="../a/g-${w.k}-t.webp" alt="${esc(w.t)}" loading="lazy" width="${W}" height="${H}"></div>
+        <div class="label"><b>${esc(w.t)}</b>${esc(p.year)}${p.size?' · '+esc(p.size):''}<br>${esc(source(w))}</div>
+      </button>`}).join('');
+    rail.scrollLeft=0;upd();
+    rail.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd));
+  }
+  function upd(){
+    const items=[...rail.children];if(!items.length)return;
+    const x=rail.scrollLeft;let idx=0;
+    items.forEach((el,k)=>{if(el.offsetLeft-rail.offsetLeft-8<=x+parseFloat(getComputedStyle(rail).paddingLeft))idx=k});
+    const max=rail.scrollWidth-rail.clientWidth;
+    if(x>=max-4)idx=items.length-1;
+    $('#count').textContent=`${pad(idx+1)} / ${pad(items.length)}`;
+    $('#prev').disabled=x<4;$('#next').disabled=x>=max-4;
+  }
+  const step=d=>{const el=rail.children[0];rail.scrollBy({left:d*(el?el.offsetWidth+48:400)})};
+  $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+  rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filters button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    render(b.dataset.f)});
+  render('all');
 
   /* pricing */
-  $('#pricing').innerHTML=PRICES.map(p=>`
-    <div class="pc${p.best?' best':''}">${p.best?'<span class="flag"></span>':''}
-      <span class="label">Canvas${p.best?' · 추천':''}</span>
-      <h4>${esc(p.name)}</h4><p class="sz">${esc(p.size)}</p>
-      <p class="pr">${won(p.price)}<small>원</small></p><p class="nt">${esc(p.note)}</p>
-      <a href="/gallery/order/quick/?size=${p.id}">이 크기로 주문 →</a>
-    </div>`).join('');
+  $('#pricing').innerHTML=PRICES.map(p=>`<tr>
+    <td class="n">${esc(p.name.replace('캔버스 ',''))}</td><td>${esc(p.size)}</td><td class="u">${esc(p.note)}</td>
+    <td class="p">${won(p.price)}</td><td class="o"><a class="tl" href="/gallery/order/quick/?size=${p.id}">주문</a></td></tr>`).join('');
 
-  /* lightbox */
-  const lb=$('#lb'),inner=$('#lbInner');let cur=0,lastFocus=null;
-  function show(i){cur=(i+WORKS.length)%WORKS.length;const w=WORKS[cur];
-    inner.innerHTML=`<div class="lb-img"><img src="../a/g-${w.k}-hq.webp" alt="${esc(w.t)}"></div>
-      <div class="lb-text"><h3>${esc(w.t)}</h3>${w.en?`<p class="en">${esc(w.en)}</p>`:''}
-        <p class="meta">${esc(w.meta)}</p><p class="meta" style="color:#6f685e">${esc(w.award||(w.type==='contest'?'공모전 출품작 · '+w.contest:'1:1 주문 제작 · '+w.client))}</p>
+  /* viewer */
+  const lb=$('#lb'),body=$('#lbBody');let pos=0,lastFocus=null;
+  function show(k){pos=(k+list.length)%list.length;const {w}=list[pos],p=parts(w);
+    $('#lbCount').textContent=`${pad(pos+1)} / ${pad(list.length)}`;
+    body.innerHTML=`<div class="lb-img"><img src="../a/g-${w.k}-hq.webp" alt="${esc(w.t)}"></div>
+      <div class="lb-txt"><h3>${esc(w.t)}</h3>${w.en?`<p class="en">${esc(w.en)}</p>`:''}
+        <dl><div><dt>연도</dt><dd>${esc(p.year)}</dd></div>${p.size?`<div><dt>크기</dt><dd>${esc(p.size)}</dd></div>`:''}
+        <div><dt>재료</dt><dd>${esc(p.medium)}</dd></div><div><dt>${w.type==='contest'?'출품':'제작'}</dt><dd>${esc(source(w))}</dd></div></dl>
         <p class="lead">${w.lead}</p><p class="desc">${esc(w.desc)}</p>
-        <div class="lb-nav"><button data-go="-1">← Prev</button><button data-go="1">Next →</button><a href="/gallery/order/?ref=${encodeURIComponent(w.t)}">이런 느낌으로 주문 →</a></div></div>`;
+        <div class="lb-nav"><button data-go="-1">이전</button><button data-go="1">다음</button></div>
+        <a class="ask tl" href="/gallery/order/?ref=${encodeURIComponent(w.t)}">이 작품을 참고해 주문하기</a></div>`;
     lb.scrollTop=0}
-  function open(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
-  function close(){lb.classList.remove('open');inner.innerHTML='';document.body.style.overflow='';lastFocus&&lastFocus.focus()}
-  $('#works').addEventListener('click',e=>{const b=e.target.closest('.art');b&&open(+b.dataset.i)});
-  $('#lbClose').addEventListener('click',close);
-  lb.addEventListener('click',e=>{
-    const g=e.target.closest('[data-go]');if(g){show(cur+ +g.dataset.go);return}
-    if(e.target===lb||e.target===inner)close()});
+  function open(k){lastFocus=document.activeElement;show(k);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbClose').focus()}
+  function close(){lb.classList.remove('open');body.innerHTML='';document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+  rail.addEventListener('click',e=>{const b=e.target.closest('.piece');if(!b)return;open(list.findIndex(o=>o.i===+b.dataset.i))});
+  $('#lbClose').onclick=close;
+  lb.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(pos+ +g.dataset.go)});
   addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+    if(e.key==='Escape')close();if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)});
 
   /* reveal */
   const els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(el=>io.observe(el))}
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el))}
   else els.forEach(el=>el.classList.add('on'));
 })();
 </script>

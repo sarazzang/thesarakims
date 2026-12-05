@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>세밀하게 주문 · Sara Kim Gallery</title>
+<title>자세히 주문 — Sara Kim</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="AI 이미지 콘테스트 입선 작가 김사라가 당신의 이야기로 단 하나의 그림을 1:1로 제작합니다.">
 <meta property="og:title" content="당신만을 위한 단 하나의 그림 · Sara Kim">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#f6f4ef">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--bg:#f6f4ef;--bg2:#fffdf9;--line:#e1dbd0;--silver:#4d4943;--silver-hi:#1d1b18;--muted:#867f74;--dim:#a39b8e;--on:#fffdf9;
@@ -252,19 +252,20 @@ body{background:var(--bg)}
 .art .frame{box-sizing:border-box}
 ::selection{background:#1d1b18;color:#fffdf9}
 </style>
+<link rel="stylesheet" href="/gallery/g.css?v=20261205">
 </head>
 <body>
 <nav class="nav">
-  <a class="mark" href="/gallery/">Sara Kim <span style="font-style:italic;color:var(--muted)">Gallery</span></a>
-  <ul><li><a href="/gallery/#works">← 작품 구경하기</a></li></ul>
+  <a class="mark" href="/gallery/">SARA KIM</a>
+  <ul><li><a href="/gallery/">갤러리로 돌아가기</a></li></ul>
 </nav>
 
 <section class="order" id="order" style="padding-top:clamp(110px,15vh,150px)">
   <div class="wrap">
-    <div class="head rv"><h2>Detailed <i style="font-style:italic">order</i></h2><span class="label">세밀하게 주문 · 약 5분</span></div>
-    <p class="intro rv">몇 가지 질문에 답해 주세요. 답변이 <b>한 장의 AI 그림 프롬프트</b>로 정리되어 작가에게 전달되고, 작가가 그 프롬프트로 그림을 제작해 완성품을 보내드립니다. 짧게 쓰고 싶다면 <a href="/gallery/order/quick/" style="color:var(--silver-hi);border-bottom:1px solid #b5ac9d">빠른 주문</a>로 가세요.</p>
+    <div class="head rv"><h2>자세히 주문</h2><span class="label">약 5분</span></div>
+    <p class="intro rv">그림의 주인공과 담고 싶은 장면을 들려주세요. 적어주신 내용을 바탕으로 작품의 방향을 정하고, 시안을 보내드립니다. 짧게 적고 싶다면 <a class="tl" href="/gallery/order/quick/" style="color:var(--silver-hi);border-bottom:1px solid currentColor">간단히 주문</a>을 이용해 주세요.</p>
     <form id="orderForm" class="rv" novalidate>
-      <p class="step-t full">01 · 그림 속 주인공</p>
+      <p class="step-t full">그림 속 주인공</p>
       <fieldset class="f full"><legend>누구를 위한 그림인가요? <em>*</em></legend>
         <div class="pills">
           <input type="radio" name="who" id="w1" value="나"><label for="w1">나</label>
@@ -281,12 +282,12 @@ body{background:var(--bg)}
       <div class="f full"><label for="q-intro">그림을 보는 사람에게 어떤 사람으로 소개되고 싶나요? <em>*</em></label>
         <input id="q-intro" name="intro" required placeholder="한 문장으로. 예) 조용하지만 단단하게 자기 길을 걷는 사람"></div>
 
-      <p class="step-t full">02 · 그림 스타일</p>
+      <p class="step-t full">그림 스타일</p>
       <fieldset class="f full"><legend>어떤 느낌의 그림을 원하세요? <em>*</em> <span style="letter-spacing:0">— 하나를 골라주세요</span></legend>
         <div class="styles" id="styleCards"></div>
       </fieldset>
 
-      <p class="step-t full">03 · 그림 속 세계</p>
+      <p class="step-t full">그림 속 세계</p>
       <div class="f"><label for="q-place">이 사람을 떠올리게 하는 장소·장면</label><input id="q-place" name="place" placeholder="예) 처음 만난 한강 다리, 할머니 댁 마당"></div>
       <div class="f"><label for="q-symbol">상징하는 물건·색·계절</label><input id="q-symbol" name="symbol" placeholder="예) 낡은 필름카메라, 초록색, 늦가을"></div>
       <fieldset class="f full"><legend>원하는 분위기 (여러 개 선택 가능) <em>*</em></legend>
@@ -309,7 +310,7 @@ body{background:var(--bg)}
         <label class="drop" for="o-photos"><input type="file" id="o-photos" accept="image/*" multiple><span>사진을 눌러서 고르거나 여기로 끌어다 놓으세요</span></label>
         <div class="thumbs" id="thumbs"></div></div>
 
-      <p class="step-t full">04 · 받으실 방법</p>
+      <p class="step-t full">받으실 방법</p>
       <fieldset class="f full"><legend>캔버스 크기 <em>*</em> <span style="letter-spacing:0">— 모든 크기에 작품 캡션 2장(11×15cm) 포함</span></legend>
         <div class="pills prod" id="prodPills"></div>
       </fieldset>
@@ -323,17 +324,17 @@ body{background:var(--bg)}
       <label class="agree"><input type="checkbox" id="o-agree" required><span>주문 제작과 배송을 위해 성함·연락처·주소를 수집·이용하는 데 동의합니다.</span></label>
 
       <div class="preview full" id="preview" hidden>
-        <p class="label">완성된 AI 프롬프트 미리보기</p>
+        <p class="label">작가에게 전달될 내용</p>
         <pre id="promptOut"></pre>
       </div>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
       <div class="submit">
-        <button class="visit solid" type="submit" id="submitBtn">주문하고 결제 안내 받기 →</button>
-        <button class="visit" type="button" id="previewBtn">프롬프트 미리보기</button>
+        <button class="visit solid" type="submit" id="submitBtn">주문하고 결제 안내 받기</button>
+        <button class="visit" type="button" id="previewBtn">보낼 내용 미리보기</button>
       </div>
     </form>
     <div class="paybox" id="paybox" hidden tabindex="-1">
-      <p class="label">Order received · 주문 접수 완료</p>
+      <p class="label">주문이 접수되었습니다</p>
       <h3>주문이 접수되었어요.</h3>
       <p class="oid">주문번호 <b id="payOid"></b></p>
       <dl>
@@ -348,7 +349,7 @@ body{background:var(--bg)}
   </div>
 </section>
 
-<footer><span>© 2026 Sara Kim Gallery</span><span>1:1 AI Art Commission</span></footer>
+<footer><span>© 2026 Sara Kim</span><span>문의 ceo@raraland-ai.com</span></footer>
 
 <script src="/a/works-gallery.js?v=20261121a"></script>
 <script>
@@ -444,7 +445,7 @@ body{background:var(--bg)}
         주문번호:oid,주문자:v('name'),연락처:v('contact'),상품:`${prod.name} (${prod.size}) + 작품 캡션 2장`,금액:won(prod.price)+'원',
         배송안내:'접수 후 1주 내 (주문 많을 시 최대 2주)',배송지:v('addr'),주문방식:'세밀 주문',첨부사진:PHOTOS.length?PHOTOS.length+'장 (메일 첨부 불가 — 손님께 따로 요청)':'없음',결제:'계좌이체 (입금 대기)',AI프롬프트:o.prompt})});
       ok=r.ok}catch(_){ok=false}
-    btn.disabled=false;btn.textContent='주문하고 결제 안내 받기 →';
+    btn.disabled=false;btn.textContent='주문하고 결제 안내 받기';
     if(!ok){say('접수 중 문제가 생겼어요. 메일 앱으로 주문서를 열게요 — 보내기를 눌러주세요.',true);
       location.href=`mailto:${MAIL}?subject=${encodeURIComponent('[그림 주문 '+oid+'] '+v('name'))}&body=${encodeURIComponent(o.body)}`;return}
     msg.className='msg';
