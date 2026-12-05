@@ -127,6 +127,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .creds li{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,56px);padding:clamp(26px,4.4vh,44px) 0;border-bottom:1px solid var(--line);align-items:baseline}
 .creds h3{font-size:clamp(16px,1.25vw,19px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--mint)}
 .creds .names{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.6vw,44px);font-size:clamp(26px,3.1vw,46px);font-weight:700;line-height:1.22;letter-spacing:-.04em;color:var(--white)}
+.creds .names small{font-size:clamp(14px,.42em,19px);font-weight:500;letter-spacing:-.01em;color:var(--silver);margin-left:.25em}
+.creds .names.many{font-size:clamp(20px,2.05vw,30px);gap:6px clamp(16px,2vw,32px);letter-spacing:-.03em;line-height:1.35}
 .creds .note{margin-top:12px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--silver)}
 .creds-foot{margin-top:clamp(22px,3.4vh,34px);font-size:clamp(16px,1.3vw,19px);color:var(--silver)}
 @media (max-width:860px){.creds li{grid-template-columns:1fr;gap:10px}}
@@ -135,9 +137,9 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
   <div class="wrap">
     <ul class="creds">
       <li class="rv"><h3>AI 실무</h3><div><p class="names"><span>SK텔레콤</span><span>NAVER</span><span>NCSOFT</span><span>카카오</span></p><p class="note">대화형 AI와 음성 AI를 만드는 팀에서 모델 평가와 학습 데이터 품질을 맡았습니다.</p></div></li>
-      <li class="rv"><h3>직접 운영</h3><div><p class="names"><span>롯데몰 은평 AI 매장</span><span>RARALAND.AI</span></p><p class="note">롯데 청년창업 공모에 선정되어 1년 동안 매장을 직접 운영했습니다.</p></div></li>
-      <li class="rv"><h3>자문과 강의</h3><div><p class="names"><span>GLG</span><span>명지전문대</span><span>한국항공대</span><span>고양여성인력개발센터</span></p><p class="note">글로벌 전문가 네트워크 GLG에서 AI 분야를 자문하고, 대학과 교육기관에서 AI를 강의했습니다.</p></div></li>
-      <li class="rv"><h3>직접 만든 것</h3><div><p class="names"><span>홈페이지</span><span>3D 메타버스</span><span>AI 챗봇</span><span>주문 키오스크</span><span>웹게임</span></p><p class="note">기획부터 개발, 운영까지 직접 했습니다.</p></div></li>
+      <li class="rv"><h3>직접 운영</h3><div><p class="names"><span>롯데몰 은평 AI 셀렉트샵</span><span>RARALAND.AI</span></p><p class="note">롯데 청년창업 공모에 선정되어 1년 동안 매장을 직접 운영했습니다.</p></div></li>
+      <li class="rv"><h3>자문과 강의</h3><div><p class="names"><span>GLG <small>Gerson Lehrman Group, 뉴욕 본사</small></span><span>명지전문대</span><span>한국항공대</span><span>고양여성인력개발센터</span></p><p class="note">뉴욕에 본사를 둔 글로벌 전문가 네트워크 GLG(Gerson Lehrman Group)에서 AI 분야를 자문하고, 대학과 교육기관에서 AI를 강의했습니다.</p></div></li>
+      <li class="rv"><h3>직접 만든 것</h3><div><p class="names many"><span>홈페이지</span><span>3D 메타버스 상가</span><span>매장 AI 챗봇</span><span>주문 키오스크</span><span>결제 연동</span><span>사장님 리포트</span><span>관리자 페이지</span><span>멤버십 관리</span><span>AI 3자 토론 프로그램</span><span>모션 인식 게임</span><span>웹게임</span><span>AI 홍보 영상</span><span>AI 음악과 뮤직비디오</span><span>AI 그림</span><span>전자책</span></p><p class="note">기획부터 개발, 운영까지 직접 했습니다. 영상과 음악, 그림, 전자책도 AI로 만들어 발표했습니다.</p></div></li>
     </ul>
     <p class="creds-foot rv">첫 상담과 진단은 무료입니다. 무엇이 막혔는지부터 듣습니다.</p>
   </div>
@@ -285,7 +287,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
     <ul class="cases">
       <li class="rv">
         <h3>RARALAND.AI</h3>
-        <p>서울시·롯데 청년창업 공모로 연 AI 매장. 생성형 AI로 커스텀 제품을 만들고 AI 수업을 열었습니다.</p>
+        <p>서울시·롯데 청년창업 공모로 연 AI 셀렉트샵. 생성형 AI로 커스텀 제품을 만들고 AI 수업을 열었습니다.</p>
         <a href="https://www.themosttimes.co.kr/53089" target="_blank" rel="noopener">더모스트타임즈 기사</a>
       </li>
       <li class="rv">
@@ -311,7 +313,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
     </ul>
     <div class="lead-by rv">
       <h3>AI를 만드는 현장과<br>AI가 필요한 현장을<br>모두 겪었습니다</h3>
-      <p>대표 김사라는 SK텔레콤, NAVER, NCSOFT, 카카오에서 AI 실무를 했고, 롯데몰 은평에서 AI 매장을 직접 운영했습니다. 지금은 글로벌 전문가 네트워크 GLG에서 AI 분야 자문을 하고 있습니다.</p>
+      <p>대표 김사라는 SK텔레콤, NAVER, NCSOFT, 카카오에서 AI 실무를 했고, 롯데몰 은평에서 AI 셀렉트샵을 직접 운영했습니다. 지금은 뉴욕에 본사를 둔 글로벌 전문가 네트워크 GLG(Gerson Lehrman Group)에서 AI 분야 자문을 하고 있습니다.</p>
     </div>
     <p class="more rv"><a class="btn ghost" href="ceo/">대표 소개 보기</a></p>
   </div>
