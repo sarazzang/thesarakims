@@ -69,8 +69,17 @@ section{position:relative;padding:clamp(64px,10vh,120px) var(--pad)}
 .js .rv.on{opacity:1;transform:none}
 
 /* gallery */
-.grid{display:flex;flex-wrap:wrap;gap:clamp(36px,5vh,56px) clamp(18px,2.4vw,32px)}
-.art{flex-grow:var(--r);flex-basis:calc(var(--r) * 250px);text-align:left;display:block;min-width:0}
+.rail{position:relative;--h:clamp(280px,48vh,440px)}
+.grid{display:flex;flex-wrap:nowrap;gap:clamp(18px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+.grid::-webkit-scrollbar{display:none}
+.art{flex:0 0 auto;width:min(calc(var(--h) * var(--r)),84vw);scroll-snap-align:start;text-align:left;display:block;min-width:0}
+.rail-btn{position:absolute;top:calc(var(--h,440px) / 2);transform:translateY(-50%);width:46px;height:46px;border:1px solid #3a3a3a;background:rgba(10,10,10,.78);color:var(--silver-hi);font-size:20px;line-height:1;z-index:3;transition:background .3s,color .3s,opacity .3s}
+.rail-btn:hover{background:var(--silver-hi);color:#0a0a0a}
+.rail-btn.l{left:-12px}.rail-btn.r{right:-12px}
+.rail-btn[disabled]{opacity:0;pointer-events:none}
+.rail-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:11px;letter-spacing:.18em;color:var(--dim)}
+.rail-bar{flex:1;max-width:180px;height:1px;background:var(--line);position:relative;margin-left:16px}
+.rail-bar i{position:absolute;left:0;top:-.5px;height:2px;background:var(--silver-hi);width:20%;transition:left .2s}
 .art .frame{aspect-ratio:var(--r);overflow:hidden;background:var(--bg2)}
 .art img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.9)}
 .art:hover img{transform:scale(1.03);filter:none}
@@ -226,10 +235,8 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pa
   .nav ul li.hide-m{display:none}
   .nav ul a{font-size:11px;letter-spacing:.14em}
   .head{flex-direction:column;align-items:flex-start;gap:8px}
-  .grid{display:block}
-  .art{margin-bottom:44px}
-  .art .frame{aspect-ratio:auto}
-  .art .frame img{height:auto}
+  .rail{--h:clamp(260px,95vw,420px)}
+  .rail-btn{display:none}
   .steps{grid-template-columns:1fr}
   .steps li,.steps li+li{padding:24px 0;border-right:0;border-top:1px solid var(--line)}
   .steps li:first-child{border-top:0}
@@ -264,7 +271,7 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pa
     <p class="sub">당신의 이야기, 소중한 사람, 기억하고 싶은 장면을 들려주세요.<br>SK텔레콤·카카오·NAVER·NCSOFT 등 다양한 IT기업에서 AI 모델을 다뤄온 AI 전문가 김사라가 직접 상담하고, 구상하고, 완성까지 함께합니다. 세상에 단 한 점뿐인 작품이 됩니다.</p>
     <div class="btns">
       <a class="visit solid" href="#order">1:1 그림 주문하기 →</a>
-      <a class="visit" href="#works">작품 먼저 보기</a>
+      <a class="visit" href="#works">작품 구경하기</a>
     </div>
     <div class="creds">
       <span><b>입선</b> 2026 AI 이미지 콘테스트</span>
@@ -283,11 +290,13 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pa
     <div class="head rv"><h2>Works</h2><span class="label">AI-generated works · 2026</span></div>
     <div class="group rv">
       <div class="g-head"><p class="g-k">Competition</p><h3>공모전 출품작</h3><p>공식 공모전에 출품한 작품입니다. 「서울은 나를 기억할까」는 2026 AI 이미지 콘테스트(사단법인 한국사진작가협회)에서 입선했습니다.</p></div>
-      <div class="grid" id="gridContest"></div>
+      <div class="rail"><button class="rail-btn l" type="button" aria-label="이전 작품">‹</button><div class="grid" id="gridContest"></div><button class="rail-btn r" type="button" aria-label="다음 작품">›</button></div>
+      <div class="rail-foot"><span>옆으로 넘겨 보세요 →</span><span class="rail-bar"><i></i></span></div>
     </div>
     <div class="group rv">
       <div class="g-head"><p class="g-k">Commissioned</p><h3>1:1 주문 제작</h3><p>한 사람의 이야기를 듣고 그 사람만을 위해 만든 그림입니다. 당신의 그림도 이렇게 시작됩니다.</p></div>
-      <div class="grid" id="gridCommission"></div>
+      <div class="rail"><button class="rail-btn l" type="button" aria-label="이전 작품">‹</button><div class="grid" id="gridCommission"></div><button class="rail-btn r" type="button" aria-label="다음 작품">›</button></div>
+      <div class="rail-foot"><span>옆으로 넘겨 보세요 →</span><span class="rail-bar"><i></i></span></div>
       <div class="more"><a class="visit solid" href="#order">나도 주문하기 →</a></div>
     </div>
   </div>
@@ -354,6 +363,15 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:26px var(--pa
     </button>`};
   $('#gridContest').innerHTML=WORKS.map((w,i)=>w.type==='contest'?card(w,i):'').join('');
   $('#gridCommission').innerHTML=WORKS.map((w,i)=>w.type==='commission'?card(w,i):'').join('');
+  document.querySelectorAll('.rail').forEach(r=>{
+    const g=r.querySelector('.grid'),L=r.querySelector('.l'),R=r.querySelector('.r'),bar=r.parentNode.querySelector('.rail-foot .rail-bar i');
+    const upd=()=>{const max=g.scrollWidth-g.clientWidth;L.disabled=g.scrollLeft<4;R.disabled=g.scrollLeft>max-4;
+      const vis=g.clientWidth/g.scrollWidth;if(bar){bar.style.width=Math.min(100,vis*100)+'%';bar.style.left=(max>0?g.scrollLeft/max*(100-vis*100):0)+'%'}};
+    const by=d=>g.scrollBy({left:d*g.clientWidth*.8});
+    L.onclick=()=>by(-1);R.onclick=()=>by(1);
+    g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+    g.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd));
+  });
 
   /* pricing */
   $('#pricing').innerHTML=PRICES.map(p=>`
