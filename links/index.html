@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SARA KIM — Links</title>
+<meta name="description" content="SARA KIM · AI 컨설팅 · DX 솔루션 · AI 교육">
+<meta property="og:title" content="SARA KIM">
+<meta property="og:description" content="비즈니스의 AI 전환을 설계합니다">
+<meta property="og:url" content="https://thesarakims.com/links">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/ZEN-SERIF.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{
+    font-family:'ZEN SERIF';
+    src:url('/fonts/ZEN-SERIF.woff2') format('woff2');
+    font-display:swap;
+  }
+  :root{
+    --bg:#f6f3ec; --card:#ffffff; --ink:#1a1a1a; --muted:#8a8780;
+    --mint:#85CED1; --mint-soft:#e3f3f3; --line:#ece7dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{
+    font-family:'ZEN SERIF','Noto Sans KR',serif;
+    min-height:100svh;display:flex;justify-content:center;
+    padding:56px 20px 48px;
+    background:
+      radial-gradient(70% 40% at 15% 0%, rgba(133,206,209,.35), transparent 70%),
+      radial-gradient(60% 35% at 100% 10%, rgba(133,206,209,.18), transparent 70%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  main{width:100%;max-width:420px}
+
+  header{text-align:center;margin-bottom:34px;opacity:0;animation:pop .7s .05s ease forwards}
+  .avatar{
+    width:92px;height:92px;margin:0 auto 18px;border-radius:50%;
+    display:grid;place-items:center;background:var(--ink);
+    box-shadow:0 0 0 5px #fff, 0 10px 30px rgba(133,206,209,.55);
+  }
+  .avatar span{font-family:'Aboreto',serif;color:#fff;font-size:15px;letter-spacing:.18em;padding-left:.18em;line-height:1.3;text-align:center}
+  .logo{font-family:'Aboreto',serif;font-weight:400;font-size:24px;letter-spacing:.38em;padding-left:.38em}
+  .role{margin-top:10px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  .tag{
+    display:inline-block;margin-top:14px;padding:7px 16px;border-radius:999px;
+    background:var(--mint-soft);color:#2f7e82;font-size:13px;
+  }
+
+  nav{display:flex;flex-direction:column;gap:14px}
+  .item{opacity:0;animation:pop .6s ease forwards}
+  .item:nth-child(1){animation-delay:.15s}.item:nth-child(2){animation-delay:.22s}
+  .item:nth-child(3){animation-delay:.29s}.item:nth-child(4){animation-delay:.36s}
+  .item:nth-child(5){animation-delay:.43s}
+  .btn{
+    width:100%;display:flex;align-items:center;gap:14px;
+    padding:14px 18px 14px 14px;border:none;border-radius:22px;
+    background:var(--card);color:inherit;text-decoration:none;
+    font:inherit;text-align:left;cursor:pointer;
+    box-shadow:0 2px 0 var(--line), 0 6px 18px rgba(26,26,26,.05);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 2px 0 var(--line),0 10px 24px rgba(133,206,209,.35);outline:none}
+  .btn:active{transform:scale(.98)}
+  .em{
+    flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+    background:var(--mint-soft);font-size:22px;
+  }
+  .txt{flex:1;min-width:0}
+  .t{display:block;font-size:17px;line-height:1.25}
+  .s{display:block;margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .arrow{
+    flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:var(--bg);color:var(--muted);font-family:'Noto Sans KR',sans-serif;font-size:13px;
+    transition:transform .3s, background .3s, color .3s;
+  }
+  .btn:hover .arrow{background:var(--mint);color:#fff}
+  .btn[aria-expanded="true"] .arrow{transform:rotate(90deg);background:var(--mint);color:#fff}
+
+  .drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+  .drawer.open{grid-template-rows:1fr}
+  .drawer>div{overflow:hidden}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 4px 2px}
+  .p{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;
+    background:rgba(255,255,255,.75);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:13.5px;transition:transform .2s,border-color .2s;
+  }
+  .p:hover{transform:translateY(-1px);border-color:var(--mint)}
+  .ico{width:24px;height:24px;flex:none;border-radius:7px;object-fit:contain;background:#fff}
+
+  footer{margin-top:40px;text-align:center;font-family:'Aboreto',serif;font-size:10px;letter-spacing:.3em;color:#b3aea3}
+  footer a{color:inherit;text-decoration:none}
+
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="avatar"><span>SARA<br>KIM</span></div>
+    <h1 class="logo">SARA KIM</h1>
+    <p class="role">Founder &amp; CEO · AI Director</p>
+    <p class="tag">비즈니스의 AI 전환을 설계합니다</p>
+  </header>
+
+  <nav>
+    <div class="item">
+      <a class="btn" href="https://thesarakims.com">
+        <span class="em">💡</span>
+        <span class="txt"><span class="t">AI DX Solution</span><span class="s">비즈니스를 위한 AI 솔루션</span></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="item">
+      <a class="btn" href="https://raraland-ai.com" target="_blank" rel="noopener">
+        <span class="em">🏬</span>
+        <span class="txt"><span class="t">100 Flower Store</span><span class="s">Metaverse Project</span></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="item">
+      <a class="btn" href="https://thesarakims.com/gallery">
+        <span class="em">🎨</span>
+        <span class="txt"><span class="t">Private Commission</span><span class="s">1:1 맞춤 AI 아트</span></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="item">
+      <button class="btn toggle" aria-expanded="false" aria-controls="ebook">
+        <span class="em">📖</span>
+        <span class="txt"><span class="t">E-Book</span><span class="s">사장님이라면 필수! AI로 제작하는 SNS 마케팅과 메타버스</span></span>
+        <span class="arrow">→</span>
+      </button>
+      <div class="drawer" id="ebook">
+        <div>
+          <div class="grid">
+            <a class="p" href="https://search.kyobobook.co.kr/search?keyword=9791139073201&gbCode=EBK&target=ebook" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=kyobobook.co.kr&sz=64" alt="" loading="lazy">교보문고</a>
+            <a class="p" href="https://www.yes24.com/product/goods/203271942" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=yes24.com&sz=64" alt="" loading="lazy">YES24</a>
+            <a class="p" href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=EBook&SearchWord=9791139073201" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=aladin.co.kr&sz=64" alt="" loading="lazy">알라딘</a>
+            <a class="p" href="https://ridibooks.com/books/1745012807" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=ridibooks.com&sz=64" alt="" loading="lazy">리디</a>
+            <a class="p" href="https://www.welaaa.com/search-result?search=%EC%82%AC%EC%9E%A5%EB%8B%98%EC%9D%B4%EB%9D%BC%EB%A9%B4%20%ED%95%84%EC%88%98!%20AI%EB%A1%9C%20%EC%A0%9C%EC%9E%91%ED%95%98%EB%8A%94%20SNS%20%EB%A7%88%EC%BC%80%ED%8C%85%EA%B3%BC%20%EB%A9%94%ED%83%80%EB%B2%84%EC%8A%A4" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=welaaa.com&sz=64" alt="" loading="lazy">윌라</a>
+            <a class="p" href="https://play.google.com/store/search?q=9791139073201&c=books&hl=ko" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=play.google.com&sz=64" alt="" loading="lazy">Google Play 북</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <button class="btn toggle" aria-expanded="false" aria-controls="music">
+        <span class="em">🎧</span>
+        <span class="txt"><span class="t">Discography</span><span class="s">saraislove 발매곡</span></span>
+        <span class="arrow">→</span>
+      </button>
+      <div class="drawer" id="music">
+        <div>
+          <div class="grid">
+            <a class="p" href="https://open.spotify.com/artist/6KUZZDyVWTdHWIDrIVqM87" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=open.spotify.com&sz=64" alt="" loading="lazy">Spotify</a>
+            <a class="p" href="https://music.apple.com/kr/artist/saraislove/6791897365" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=music.apple.com&sz=64" alt="" loading="lazy">Apple Music</a>
+            <a class="p" href="https://www.youtube.com/@saraislove-AI" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="" loading="lazy">YouTube</a>
+            <a class="p" href="https://www.music-flo.com/detail/artist/414310344" target="_blank" rel="noopener">
+              <img class="ico" src="https://www.google.com/s2/favicons?domain=music-flo.com&sz=64" alt="" loading="lazy">FLO</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <footer><a href="https://thesarakims.com">thesarakims.com</a></footer>
+</main>
+<script>
+  document.querySelectorAll('.toggle').forEach(b=>{
+    const d=document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click',()=>{
+      const open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',open); d.classList.toggle('open',open);
+    });
+  });
+</script>
+</body>
+</html>
