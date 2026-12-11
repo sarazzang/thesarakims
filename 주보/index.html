@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>반석교회 주보</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --olive:#404119; --text:#4a4b25; --accent:#d9a55b;
+    --bg:#f4f2ea; --panel:#fff; --line:#ddd8c8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:#2b2b20}
+
+  /* ---------- 입장 화면 ---------- */
+  #gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:10}
+  #gate form{background:#fff;padding:40px 36px;border-radius:16px;box-shadow:0 10px 40px rgba(64,65,25,.12);width:min(360px,90vw);text-align:center}
+  #gate h1{margin:0 0 6px;font-size:22px;color:var(--olive)}
+  #gate p{margin:0 0 22px;color:#777;font-size:14px}
+  #gate label{display:block;text-align:left;font-size:15px;margin-bottom:8px;color:var(--olive);font-weight:600}
+  #gate input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;outline:none}
+  #gate input:focus{border-color:var(--olive)}
+  #gate button{margin-top:14px;width:100%;font:inherit;font-size:17px;font-weight:600;padding:12px;border:0;border-radius:10px;background:var(--olive);color:#fff;cursor:pointer}
+  #gate .err{color:#b3412e;font-size:14px;min-height:20px;margin-top:10px}
+  body.locked #app{display:none}
+  body:not(.locked) #gate{display:none}
+
+  /* ---------- 편집 화면 ---------- */
+  #app{display:grid;grid-template-columns:minmax(360px,460px) 1fr;height:100vh}
+  #editor{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 20px 60px}
+  #editor h1{font-size:20px;margin:0 0 4px;color:var(--olive)}
+  #editor .hint{font-size:13px;color:#888;margin:0 0 16px}
+  .toolbar{display:flex;gap:8px;position:sticky;top:-20px;background:#fff;padding:10px 0;z-index:2;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .toolbar button{font:inherit;font-size:14px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .toolbar .primary{background:var(--olive);color:#fff;border-color:var(--olive);font-weight:600;flex:1}
+  fieldset{border:0;padding:0;margin:22px 0 0}
+  legend{font-weight:700;font-size:16px;color:var(--olive);padding:0;margin-bottom:10px}
+  .field{margin-bottom:10px}
+  .field>span{display:block;font-size:13px;color:#666;margin-bottom:4px}
+  input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  input:focus,textarea:focus{outline:2px solid #c9c39f;border-color:#a9a37a}
+  textarea{resize:vertical;line-height:1.5}
+  .order{display:grid;grid-template-columns:78px 1fr 104px;gap:5px 6px;align-items:center}
+  .order .h{font-size:12px;color:#888}
+  .order .lab{font-size:14px;color:var(--olive);font-weight:600;white-space:nowrap}
+  .order .lab.blank{color:#aaa;font-weight:400;font-size:12px}
+  .order input{padding:6px 8px;font-size:14px}
+  .saved{font-size:12px;color:#8a8a70;margin-left:auto;align-self:center;white-space:nowrap}
+
+  #previewWrap{overflow:auto;padding:24px}
+  #preview{transform-origin:top left}
+  .sheet-label{font-size:13px;color:#777;margin:0 0 6px}
+
+  /* ---------- 주보 (실제 크기: mm) ---------- */
+  .page{position:relative;width:297mm;height:210mm;background:#fff;overflow:hidden;margin-bottom:12mm;box-shadow:0 4px 24px rgba(0,0,0,.12);
+        color:var(--text);font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .abs{position:absolute}
+  .fit{white-space:nowrap;overflow:hidden}
+
+  .date{left:218.3mm;top:152.6mm;width:60mm;height:6mm;font-size:5mm;line-height:6mm;letter-spacing:.35mm;color:var(--olive);font-weight:500}
+
+  .row{position:absolute;left:44.5mm;width:92mm;height:5.8mm;display:flex;align-items:center;gap:3mm;line-height:1}
+  .row .main{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
+  .row .who{flex:0 0 auto;white-space:nowrap;text-align:right}
+  .row .main.bold{font-weight:700;color:var(--olive)}
+
+  .hymns{left:13mm;width:124mm;top:168.6mm;height:5.6mm;text-align:center;line-height:5.6mm}
+  .hymns b{color:var(--olive);margin-right:2mm}
+
+  .prayer{left:163mm;top:35mm;width:118mm;height:50mm;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-wrap;line-height:1.65;overflow:hidden;word-break:keep-all}
+  .prayer .ref{display:block;margin-top:1.5mm;font-weight:700;color:var(--olive)}
+
+  .newsCover{left:157.5mm;top:116.2mm;width:131mm;height:33.4mm;background:#fff}
+  .news{left:158.6mm;top:116.6mm;width:128mm;height:32.4mm;display:flex;flex-direction:column}
+  .news .item{flex:1 1 0;display:flex;align-items:center;border-bottom:.25mm solid #d6d6d6;min-height:0;overflow:hidden}
+  .news .item span{white-space:nowrap;overflow:hidden;padding-left:1mm}
+
+  @media (max-width:900px){
+    #app{grid-template-columns:1fr;height:auto}
+    #editor{border-right:0;border-bottom:1px solid var(--line)}
+    #previewWrap{padding:12px}
+  }
+
+  @page{size:A4 landscape;margin:0}
+  @media print{
+    body{background:#fff}
+    #gate,#editor,.sheet-label{display:none!important}
+    #app{display:block;height:auto}
+    #previewWrap{padding:0;overflow:visible}
+    #preview{transform:none!important;width:auto!important;height:auto!important}
+    .page{margin:0;box-shadow:none;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <h1>반석교회 주보</h1>
+    <p>주보 작성 페이지입니다.</p>
+    <label for="gateName">이름을 입력하세요</label>
+    <input id="gateName" type="text" autofocus>
+    <button type="submit">들어가기</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div id="app">
+  <section id="editor">
+    <h1>이번 주 주보 작성</h1>
+    <p class="hint">빈칸에 쓰면 오른쪽 주보에 바로 들어갑니다. 글이 길면 글씨가 칸에 맞게 자동으로 줄어듭니다.</p>
+    <div class="toolbar">
+      <button class="primary" type="button" id="printBtn">인쇄 / PDF 저장</button>
+      <button type="button" id="resetBtn" title="예시 내용으로 되돌리기">예시로 되돌리기</button>
+      <span class="saved" id="saved"></span>
+    </div>
+
+    <fieldset>
+      <legend>표지</legend>
+      <label class="field"><span>주일 날짜</span><input type="date" data-k="date"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>주일 오전 예배</legend>
+      <div class="order" id="morningForm">
+        <span class="h">순서</span><span class="h">내용 (찬송·본문 등)</span><span class="h">맡은 분</span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>오후 찬양 예배</legend>
+      <label class="field"><span>찬양곡</span><input type="text" data-k="hymns"></label>
+      <div class="order" id="afternoonForm">
+        <span class="h">순서</span><span class="h">내용</span><span class="h">맡은 분</span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>말씀 묵상 (성경구절 칸)</legend>
+      <label class="field"><span>본문 · 기도문 (줄바꿈 그대로 들어갑니다)</span><textarea rows="9" data-k="prayer"></textarea></label>
+      <label class="field"><span>출처 (선택, 예: 렘 29:11)</span><input type="text" data-k="prayerRef"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>교회소식</legend>
+      <label class="field"><span>한 줄에 한 소식씩 적어주세요. 번호는 자동으로 붙습니다.</span><textarea rows="7" data-k="news"></textarea></label>
+    </fieldset>
+  </section>
+
+  <section id="previewWrap">
+    <div id="preview">
+      <p class="sheet-label">앞면 (바깥)</p>
+      <div class="page" id="outer">
+        <img class="bg" src="img/outer.jpg" alt="">
+        <div class="abs date fit" data-fit="5" data-min="3"></div>
+      </div>
+      <p class="sheet-label">뒷면 (안쪽)</p>
+      <div class="page" id="inner">
+        <img class="bg" src="img/inner.jpg" alt="">
+        <div id="morningRows"></div>
+        <div class="abs hymns fit" data-fit="4" data-min="2.4"></div>
+        <div id="afternoonRows"></div>
+        <div class="abs prayer"></div>
+        <div class="abs newsCover"></div>
+        <div class="abs news"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  /* ===== 입장 확인 ===== */
+  var NAME_HASH = '7fed7d7869c7dc4eb9be254a064c99a1f049fc7aadb0c0284e77d45e7a2ba38f';
+  var KEY_OK = 'jubo-ok';
+  async function sha256(s){
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  }
+  function unlock(){ document.body.classList.remove('locked'); sessionStorage.setItem(KEY_OK,'1'); layout(); }
+  if (sessionStorage.getItem(KEY_OK)==='1') document.body.classList.remove('locked');
+  document.getElementById('gateForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var v = document.getElementById('gateName').value.normalize('NFC').replace(/\s+/g,'');
+    var err = document.getElementById('gateErr');
+    try {
+      if (await sha256(v) === NAME_HASH) { err.textContent=''; unlock(); }
+      else { err.textContent = '이름이 맞지 않습니다.'; }
+    } catch(_) { err.textContent = '이 브라우저에서는 열 수 없습니다. 크롬이나 사파리로 열어주세요.'; }
+  });
+
+  /* ===== 주보 구조 (배경 이미지 위 좌표, mm) ===== */
+  var MORNING = [
+    ['예배로의 부름',52.9], ['신앙고백',58.9], ['찬송',64.8], ['교독문',70.8], ['고백찬송',76.7],
+    ['합심기도',82.7], ['대표기도',88.7], ['새가족환영',94.6], ['예물봉헌',100.6], ['교회소식',106.5],
+    ['성경',112.5], ['말씀선포',118.5], ['',124.5], ['찬송',130.4], ['축도',136.4]
+  ];
+  var AFTERNOON = [['성경',177.7], ['제목',183.7], ['설교',189.7], ['나눔',195.6]];
+
+  var EXAMPLE = {
+    date:'2026-12-06',
+    morning:[
+      ['','다같이'],['','다같이'],['27장 빛나고 높은 보좌와','다같이'],['116. 구주강림 2','다같이'],['122장 참 반가운 성도여','다같이'],
+      ['','김창영 목사'],['','한만수 장로'],['','담임목사'],['','다같이'],['','담임목사'],
+      ['렘 29:4-14',''],['희망, 우리가 부를 노래','김창영 목사'],['',''],['455장 주님의 마음을 본 받는자','다같이'],['','김창영 목사']
+    ],
+    hymns:'80장 · 93장 · 123장',
+    afternoon:[['수 1:9',''],['그리스도인의 성품 3. – 용기',''],['','김창영 목사'],['','다같이']],
+    prayer:'오, 평화의 왕이시여!\n우리의 기다림이 헛된 시간이 되지 않게 하시고,\n우리의 믿음이 말에 머물지 않게 하소서.\n어둠 속에서도 빛을 선택하고,\n갈등 속에서도 사랑을 선택하며,\n절망 속에서도 소망을 놓지 않는\n그리스도의 사람으로 살게 하소서.\n두 번째 촛불이 밝혀지는 오늘,\n우리의 가슴에도 평화의 불꽃이 타오르게 하소서.\n부끄럽지 않은 믿음으로 서도록.',
+    prayerRef:'',
+    news:'1부예배후 공동의회로 모입니다.\n반석문화교실-기타교실 위해 기도부탁드립니다.\n이순대집사님 서울대병원(안과)통원치료 중이십니다.\n김하나 청년이 12월25일 워싱턴으로 떠납니다.\n새해를 위해 기도로 준비하시기 바랍니다.'
+  };
+  var BOLD_ROWS = {11:true}; // 말씀선포 제목은 굵게
+  var STORE = 'jubo-data-v1';
+
+  var data;
+  try { data = JSON.parse(localStorage.getItem(STORE)) || null; } catch(_) { data = null; }
+  if (!data) data = JSON.parse(JSON.stringify(EXAMPLE));
+
+  /* ===== 입력 폼 만들기 ===== */
+  function buildOrderForm(container, defs, key){
+    defs.forEach(function(d,i){
+      var lab = document.createElement('span');
+      lab.className = 'lab' + (d[0] ? '' : ' blank');
+      lab.textContent = d[0] || '(이름 없는 줄)';
+      var a = document.createElement('input'); a.type='text'; a.dataset.arr=key; a.dataset.i=i; a.dataset.j=0;
+      var b = document.createElement('input'); b.type='text'; b.dataset.arr=key; b.dataset.i=i; b.dataset.j=1;
+      container.append(lab,a,b);
+    });
+  }
+  buildOrderForm(document.getElementById('morningForm'), MORNING, 'morning');
+  buildOrderForm(document.getElementById('afternoonForm'), AFTERNOON, 'afternoon');
+
+  function fillForm(){
+    document.querySelectorAll('[data-k]').forEach(function(el){ el.value = data[el.dataset.k] || ''; });
+    document.querySelectorAll('[data-arr]').forEach(function(el){
+      el.value = (data[el.dataset.arr][el.dataset.i] || ['',''])[el.dataset.j] || '';
+    });
+  }
+
+  /* ===== 주보 미리보기 행 만들기 ===== */
+  function buildRows(container, defs, key){
+    defs.forEach(function(d,i){
+      var r = document.createElement('div'); r.className='row'; r.style.top=(d[1]-2.9)+'mm';
+      var m = document.createElement('span'); m.className='main' + (key==='morning' && BOLD_ROWS[i] ? ' bold' : '');
+      var w = document.createElement('span'); w.className='who';
+      r.append(m,w); r.dataset.arr=key; r.dataset.i=i;
+      container.appendChild(r);
+    });
+  }
+  buildRows(document.getElementById('morningRows'), MORNING, 'morning');
+  buildRows(document.getElementById('afternoonRows'), AFTERNOON, 'afternoon');
+
+  function fmtDate(s){
+    if (!s) return '';
+    var p = s.split('-'); return p[0]+'. '+(+p[1])+'. '+(+p[2]);
+  }
+
+  /* ===== 글자 크기 자동 맞춤 ===== */
+  function overflows(el){ return el.scrollWidth > el.clientWidth + 0.5 || el.scrollHeight > el.clientHeight + 0.5; }
+  function overflowsX(el){ return el.scrollWidth > el.clientWidth + 0.5; }
+  // 여러 요소를 같은 크기로 맞춤 (균형): 모두 들어가는 가장 큰 크기
+  function fitGroup(els, max, min){
+    var size = max;
+    function setAll(s){ els.forEach(function(e){ e.style.fontSize = s+'mm'; }); }
+    setAll(size);
+    while (size > min && els.some(overflows)) { size = Math.round((size-0.1)*100)/100; setAll(size); }
+    return size;
+  }
+
+  function render(){
+    var outer = document.querySelector('#outer .date');
+    outer.textContent = fmtDate(data.date);
+    fitGroup([outer], 5, 3);
+
+    var mains=[], whos=[];
+    document.querySelectorAll('.row').forEach(function(r){
+      var v = data[r.dataset.arr][r.dataset.i] || ['',''];
+      r.children[0].textContent = v[0] || '';
+      r.children[1].textContent = v[1] || '';
+      mains.push(r.children[0]); whos.push(r.children[1]);
+    });
+    // 오전/오후 순서 내용을 한 크기로 맞춰 균형 있게
+    var rows = Array.from(document.querySelectorAll('.row'));
+    var size = 4.1;
+    function setRows(s){ rows.forEach(function(r){ r.style.fontSize = s+'mm'; }); }
+    setRows(size);
+    while (size > 2.6 && rows.some(function(r){ return overflowsX(r.children[0]) || r.scrollWidth > r.clientWidth + 0.5; })) {
+      size = Math.round((size-0.1)*100)/100; setRows(size);
+    }
+
+    var hy = document.querySelector('.hymns');
+    hy.innerHTML = '';
+    if (data.hymns) { var b=document.createElement('b'); b.textContent='찬양'; hy.append(b, document.createTextNode(data.hymns)); }
+    fitGroup([hy], 4, 2.4);
+
+    var pr = document.querySelector('.prayer');
+    pr.innerHTML = '';
+    var inner = document.createElement('div');
+    inner.textContent = data.prayer || '';
+    if (data.prayerRef) { var ref=document.createElement('span'); ref.className='ref'; ref.textContent=data.prayerRef; inner.appendChild(ref); }
+    pr.appendChild(inner);
+    fitGroup([pr], 4.2, 2.2);
+
+    var news = document.querySelector('.news');
+    news.innerHTML = '';
+    var lines = (data.news||'').split('\n').map(function(s){return s.trim().replace(/^\d+\s*[.)]\s*/,'');}).filter(Boolean);
+    var n = Math.max(lines.length, 4);
+    for (var i=0;i<n;i++){
+      var it=document.createElement('div'); it.className='item';
+      var sp=document.createElement('span'); sp.textContent = lines[i] ? (i+1)+'. '+lines[i] : '';
+      it.appendChild(sp); news.appendChild(it);
+    }
+    var spans = Array.from(news.querySelectorAll('.item span'));
+    var size = Math.min(3.5, 32.4/n*0.6), items = Array.from(news.querySelectorAll('.item'));
+    function setNews(s){ spans.forEach(function(e){ e.style.fontSize = s+'mm'; }); }
+    setNews(size);
+    while (size > 2.2 && (spans.some(overflowsX) || items.some(function(it){ return it.firstChild.offsetHeight > it.clientHeight + 0.5; }))) { size = Math.round((size-0.1)*100)/100; setNews(size); }
+  }
+
+  /* ===== 저장 ===== */
+  var savedEl = document.getElementById('saved'), saveT;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      localStorage.setItem(STORE, JSON.stringify(data));
+      var d=new Date(); savedEl.textContent = '자동 저장됨 '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+    }, 300);
+  }
+
+  document.getElementById('editor').addEventListener('input', function(e){
+    var el = e.target;
+    if (el.dataset.k) data[el.dataset.k] = el.value;
+    else if (el.dataset.arr) {
+      var arr = data[el.dataset.arr]; var i=+el.dataset.i;
+      arr[i] = arr[i] || ['',''];
+      arr[i][+el.dataset.j] = el.value;
+    } else return;
+    render(); save();
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (!confirm('지금 적은 내용을 지우고 예시(12월 6일) 내용으로 되돌릴까요?')) return;
+    data = JSON.parse(JSON.stringify(EXAMPLE)); fillForm(); render(); save();
+  });
+
+  /* ===== 미리보기 크기 맞춤 ===== */
+  var preview = document.getElementById('preview'), wrap = document.getElementById('previewWrap');
+  function layout(){
+    var mm = 96/25.4, pageW = 297*mm;
+    var avail = wrap.clientWidth - (window.innerWidth<=900 ? 24 : 48);
+    var s = Math.min(1, avail/pageW);
+    preview.style.transform = 'scale('+s+')';
+    preview.style.width = pageW+'px';
+    preview.style.height = (preview.scrollHeight*s)+'px';
+  }
+  window.addEventListener('resize', layout);
+
+  fillForm();
+  function start(){ render(); layout(); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>
