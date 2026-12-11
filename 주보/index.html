@@ -87,9 +87,11 @@
   .row .who{flex:0 0 auto;white-space:nowrap;text-align:right}
   .row .main.title{font-weight:700;color:var(--olive)}
   .row.sermon{height:11.8mm;align-items:flex-start}
-  .row.sermon .main{white-space:normal;line-height:6mm;max-height:12mm;word-break:keep-all;padding-top:.1mm}
+  .row.sermon{overflow:visible}
+  .row.sermon .main{white-space:nowrap;line-height:5.9mm;word-break:keep-all;overflow:visible}
+  .row.sermon .main.wrap{white-space:normal}
   .row.sermon .lead{margin-top:3.6mm}
-  .row.sermon .who{line-height:6mm}
+  .row.sermon .who{line-height:5.9mm}
   .hymns{left:13mm;width:124mm;height:5.6mm;text-align:center;line-height:5.6mm;white-space:nowrap;overflow:hidden}
   .hymns b{color:var(--olive);font-weight:600;margin-right:2.2mm}
   .hymnsAM{top:43.4mm}
@@ -433,7 +435,15 @@
     var plain = rows.filter(function(r){ return !r.classList.contains('sermon'); });
     fit(plain, 4.4, 2.6, function(){ return plain.some(function(r){ return overflowsX(r.children[0]) || r.scrollWidth > r.clientWidth + 0.5; }); });
     var sermon = document.querySelector('.row.sermon');
-    fit([sermon], 4.9, 3.2, function(){ var m=sermon.children[0]; return m.scrollHeight > 12.2*3.78 || overflowsX(m); });
+    // 설교 제목: 먼저 한 줄로 줄여보고, 그래도 길면 두 줄로 (잘리지 않게)
+    var sm = sermon.children[0], lineH = 5.9*96/25.4;
+    sm.classList.remove('wrap');
+    function oneLineTooWide(){ return sm.scrollWidth > sm.clientWidth + 0.5 || sermon.scrollWidth > sermon.clientWidth + 0.5; }
+    var sz = fit([sermon], 4.9, 3.9, oneLineTooWide);
+    if (oneLineTooWide()) {
+      sm.classList.add('wrap');
+      fit([sermon], 4.6, 2.2, function(){ return sm.scrollHeight > lineH*2 + 1 || sm.scrollWidth > sm.clientWidth + 0.5; });
+    }
 
     // 찬송 / 찬양 줄
     function hymnLine(el, label, text){
