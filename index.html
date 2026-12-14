@@ -344,6 +344,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;color:var(--white);letter-spaci
 .sent p{margin-top:16px;font-size:clamp(18px,1.5vw,22px);color:var(--white)}
 footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+footer .fl{display:inline-block;margin-left:16px;padding:6px 0;color:var(--silver);border-bottom:1px solid var(--line)}
+footer .fl:hover,footer .fl:focus-visible{color:var(--white);border-bottom-color:var(--white)}
 @media (max-width:860px){.contact .cols{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact">
@@ -373,7 +375,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 
 </main>
 
-<footer><div class="wrap"><span>© 2026 Sara Kim 사라킴</span><span>thesarakims.com</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sara Kim 사라킴<a class="fl" href="ceo/">대표 소개</a></span><span>thesarakims.com</span></div></footer>
 
 <style>
 .bot-open{position:fixed;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);z-index:60;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--white);box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.5),0 0 0 7px rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
