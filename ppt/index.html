@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>당근 모임 강의 PPT — SARA KIM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0E1A2B;--ink:#111418;--mut:#6B7380;--line:#E3E7EE;--bg:#F4F6F9;--card:#fff;--acc:#E8590C;--soft:#FDEBDD;--blue:#5c9fe4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* gate */
+#gate{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#0E1A2B 0%,#1B2B45 100%)}
+#gate form{width:100%;max-width:380px;background:#fff;border-radius:18px;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#gate .k{margin:0;color:var(--acc);font-weight:700;font-size:13px}
+#gate h1{margin:6px 0 4px;font-size:24px;line-height:1.3}
+#gate p.s{margin:0 0 22px;color:var(--mut);font-size:14px}
+#gate input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#FAFBFC}
+#gate button{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:16px}
+#gate button:disabled{opacity:.6}
+#err{min-height:22px;margin:10px 0 0;color:#C92A2A;font-size:14px}
+
+/* page */
+header{background:var(--navy);color:#F3F1EC;padding:40px 20px 34px}
+.wrap{max-width:760px;margin:0 auto}
+header .d{margin:0;color:#FF9A57;font-weight:700;font-size:15px}
+header h1{margin:6px 0 6px;font-size:30px;line-height:1.25}
+header p.m{margin:0;color:#AEB7C4;font-size:14px}
+main{padding:28px 20px 60px}
+section.course{margin-bottom:34px}
+section.course h2{margin:0;font-size:20px;line-height:1.35}
+section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weight:500;margin-top:2px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-top:12px}
+.item .t{margin:0;font-weight:700;font-size:17px;line-height:1.45}
+.item .t b{color:var(--acc)}
+.item .w{margin:2px 0 14px;color:var(--mut);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+.btns button.p{background:var(--navy);color:#fff}
+.btns button:disabled{border-color:var(--line);background:#F1F3F6;color:#9AA2AD;cursor:default}
+.item.soon{background:#FAFBFC}
+.foot{color:var(--mut);font-size:13px;text-align:center;margin-top:40px}
+
+/* viewer */
+.ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#0A121E;color:#fff}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;flex:none}
+.bar .ti{flex:1;font-size:14px;color:#C3CAD5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#1B2A40;color:#fff;font-size:15px;font-weight:700;padding:0 14px}
+.stage{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px 8px;position:relative;touch-action:pan-y}
+.stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#16223A;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.stage .ld{position:absolute;color:#8F9AAB;font-size:14px}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 12px 16px;flex:none}
+.nav button{min-width:96px;min-height:48px;border:0;border-radius:12px;background:#1B2A40;color:#fff;font-size:16px;font-weight:700}
+.nav button:disabled{opacity:.35}
+.nav .c{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;color:#C3CAD5}
+
+/* prompts */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,18,30,.55);display:flex;justify-content:center;align-items:flex-end}
+.sheet .in{width:100%;max-width:760px;max-height:92svh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:18px 18px 32px}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet h3{margin:0;font-size:19px}
+.sheet .hd button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#E4E8EE;font-weight:700}
+.sheet .how{margin:0 0 12px;color:var(--mut);font-size:14px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.pc .l{margin:0 0 8px;color:var(--acc);font-weight:700;font-size:13px}
+.pc textarea{width:100%;font:inherit;font-size:16px;line-height:1.65;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#FAFBFC;resize:vertical;overflow:hidden;color:var(--ink)}
+.pc button{margin-top:8px;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+.pc button.ok{background:#2F8F5B}
+@media (min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:18px;max-height:86vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <p class="k">[구파발] 실전 AI 소규모 수업</p>
+    <h1>당근 모임 강의 자료</h1>
+    <p class="s">수업에서 안내받은 비밀번호를 입력하세요.</p>
+    <input id="pw" type="password" inputmode="text" placeholder="비밀번호" aria-label="비밀번호" required>
+    <button id="go" type="submit">입장하기</button>
+    <p id="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><div class="wrap">
+    <p class="d">26/12/16 오전 10시 30분</p>
+    <h1>[당근 모임 강의 PPT]</h1>
+    <p class="m">[구파발] 실전 AI 소규모 수업 · 구파발역 3번 출구 플라이크 은평 3층 회의실</p>
+  </div></header>
+
+  <main class="wrap">
+    <section class="course">
+      <h2>AI 에이전트 활용 과정<small>블로그, 인스타 등 SNS 중점</small></h2>
+      <div class="item">
+        <p class="t"><b>[1회차]</b> AI 에이전트로 글 쓰고 예약까지, 자동화 기초</p>
+        <p class="w">12월 16일(수) 오전 10시 30분 (70분)</p>
+        <div class="btns">
+          <button class="p" data-act="ppt" data-k="a1">PPT 보기</button>
+          <button data-act="pdf" data-k="a1">유인물 PDF</button>
+          <button data-act="prompts" data-k="a1">복사해서 쓰는 문장</button>
+        </div>
+      </div>
+      <div class="item soon">
+        <p class="t"><b>[2회차]</b> 분석하고 고치고, 자동화 루틴 만들기</p>
+        <p class="w">12월 23일(수) 오전 10시 30분 (70분)</p>
+        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+      </div>
+    </section>
+
+    <section class="course">
+      <h2>AI 콘텐츠 제작 과정<small>영상 및 음악 중점</small></h2>
+      <div class="item soon">
+        <p class="t"><b>[AI 영상]</b> 각종 AI 영상 제작과 유튜브 업로드까지!</p>
+        <p class="w">12월 18일(금) 오후 7시 (70분)</p>
+        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+      </div>
+      <div class="item soon">
+        <p class="t"><b>[AI 음악]</b> '꿈꾸던 어른이 되었나요' 같은 음원 만들고, 발매하는 법!</p>
+        <p class="w">12월 28일(월) 오후 7시 (70분)</p>
+        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+      </div>
+    </section>
+
+    <p class="foot">수강생 전용 자료예요. 비밀번호와 자료는 다른 곳에 올리지 말아 주세요.</p>
+  </main>
+</div>
+
+<div id="viewer" class="ov" hidden role="dialog" aria-label="PPT 보기">
+  <div class="bar">
+    <span class="ti">[1회차] AI 에이전트로 글 쓰고 예약까지</span>
+    <button id="fs" type="button" aria-label="전체 화면">전체 화면</button>
+    <button id="close" type="button" aria-label="닫기">닫기</button>
+  </div>
+  <div class="stage" id="stage"><span class="ld" id="ld">불러오는 중…</span><img id="slide" alt=""></div>
+  <div class="nav">
+    <button id="prev" type="button">이전</button>
+    <span class="c" id="count">1 / 1</span>
+    <button id="next" type="button">다음</button>
+  </div>
+</div>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-label="복사해서 쓰는 문장">
+  <div class="in">
+    <div class="hd"><h3>복사해서 쓰는 문장</h3><button id="sheetClose" type="button">닫기</button></div>
+    <p class="how">[ ] 안을 내 이야기로 바꾸고 복사를 누른 뒤, GPT나 뮤즈에 붙여넣으세요.</p>
+    <div id="plist"></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const SKEY = 'ppt-key';
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const tob64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+let key = null, data = null;
+const cache = {};
+
+async function dec(buf){
+  const u = new Uint8Array(buf);
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, key, u.slice(12));
+}
+async function getBin(name){
+  const r = await fetch('files/' + name, {cache:'force-cache'});
+  if(!r.ok) throw new Error('fetch ' + name);
+  return dec(await r.arrayBuffer());
+}
+async function loadData(){
+  data = JSON.parse(new TextDecoder().decode(await getBin('data.bin')));
+}
+async function derive(pw){
+  const meta = await (await fetch('files/meta.json', {cache:'no-cache'})).json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(meta.salt), iterations:meta.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+}
+function open(){ $('gate').hidden = true; $('app').hidden = false; }
+
+(async () => {
+  let saved = null;
+  try { saved = sessionStorage.getItem(SKEY); } catch(e){}
+  if(!saved) return;
+  try {
+    key = await crypto.subtle.importKey('raw', b64(saved), {name:'AES-GCM'}, true, ['decrypt']);
+    await loadData(); open();
+  } catch(e){ key = null; try{ sessionStorage.removeItem(SKEY); }catch(x){} }
+})();
+
+$('gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('pw').value.trim(), err = $('err'), go = $('go');
+  if(!pw) return;
+  go.disabled = true; go.textContent = '확인하는 중…'; err.textContent = '';
+  try {
+    if(!window.crypto || !crypto.subtle) throw new Error('nocrypto');
+    key = await derive(pw);
+    await loadData();
+    try { sessionStorage.setItem(SKEY, tob64(await crypto.subtle.exportKey('raw', key))); } catch(x){}
+    open();
+  } catch(x){
+    key = null;
+    err.textContent = x.message === 'nocrypto' ? '이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어주세요.' : '비밀번호가 맞지 않아요.';
+  } finally { go.disabled = false; go.textContent = '입장하기'; }
+});
+
+/* PPT viewer */
+let cur = 0, total = 0, course = 'a1', lastFocus = null;
+async function slideUrl(i){
+  const name = `${course}-${String(i+1).padStart(2,'0')}.bin`;
+  if(!cache[name]) cache[name] = getBin(name).then(b => URL.createObjectURL(new Blob([b], {type:'image/webp'})));
+  return cache[name];
+}
+async function show(i){
+  cur = Math.max(0, Math.min(total-1, i));
+  $('count').textContent = `${cur+1} / ${total}`;
+  $('prev').disabled = cur === 0; $('next').disabled = cur === total-1;
+  $('ld').hidden = false;
+  const want = cur;
+  try {
+    const url = await slideUrl(cur);
+    if(want !== cur) return;
+    $('slide').src = url; $('slide').alt = `${cur+1}번째 슬라이드`;
+    $('ld').hidden = true;
+  } catch(e){ $('ld').textContent = '불러오지 못했어요. 다시 시도해 주세요.'; }
+  if(cur+1 < total) slideUrl(cur+1).catch(()=>{});
+  if(cur+2 < total) slideUrl(cur+2).catch(()=>{});
+}
+function openViewer(k){
+  course = k; total = data[k].slides; lastFocus = document.activeElement;
+  $('viewer').hidden = false; document.body.style.overflow = 'hidden';
+  show(0); $('next').focus();
+}
+function closeViewer(){
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  $('viewer').hidden = true; document.body.style.overflow = '';
+  lastFocus && lastFocus.focus();
+}
+$('prev').addEventListener('click', () => show(cur-1));
+$('next').addEventListener('click', () => show(cur+1));
+$('close').addEventListener('click', closeViewer);
+$('fs').addEventListener('click', () => {
+  const v = $('viewer');
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  else if(v.requestFullscreen) v.requestFullscreen().catch(()=>{});
+});
+if(!document.fullscreenEnabled) $('fs').hidden = true;
+document.addEventListener('keydown', e => {
+  if(!$('viewer').hidden){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); show(cur+1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(cur-1); }
+    else if(e.key === 'Escape' && !document.fullscreenElement) closeViewer();
+  } else if(!$('sheet').hidden && e.key === 'Escape') closeSheet();
+});
+let sx = null, sy = null;
+$('stage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$('stage').addEventListener('touchend', e => {
+  if(sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  sx = null;
+}, {passive:true});
+$('stage').addEventListener('click', e => {
+  const r = $('stage').getBoundingClientRect();
+  show(cur + (e.clientX - r.left > r.width/2 ? 1 : -1));
+});
+
+/* PDF */
+let pdfUrl = {};
+async function openPdf(k, btn){
+  const label = btn.textContent;
+  const w = window.open('', '_blank');
+  if(w){ try{ w.document.write('<p style="font:16px sans-serif;padding:24px">유인물을 여는 중이에요…</p>'); }catch(x){} }
+  btn.disabled = true; btn.textContent = '여는 중…';
+  try {
+    if(!pdfUrl[k]){
+      const b = await getBin(data[k].pdf);
+      pdfUrl[k] = URL.createObjectURL(new Blob([b], {type:'application/pdf'}));
+    }
+    if(w && !w.closed) w.location.href = pdfUrl[k];
+    else {
+      const a = document.createElement('a');
+      a.href = pdfUrl[k]; a.download = data[k].pdfName; document.body.appendChild(a); a.click(); a.remove();
+    }
+  } catch(e){ if(w) w.close(); alertMsg(btn, '열지 못했어요'); return; }
+  finally { btn.disabled = false; }
+  btn.textContent = label;
+}
+function alertMsg(btn, msg){ const l = btn.textContent; btn.textContent = msg; setTimeout(() => btn.textContent = '유인물 PDF', 2000); }
+
+/* prompts */
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fit = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+function openSheet(k){
+  lastFocus = document.activeElement;
+  $('plist').innerHTML = data[k].prompts.map((p,i) => `<div class="pc"><p class="l">${esc(p[0])}</p><textarea rows="3" aria-label="${esc(p[0])}">${esc(p[1])}</textarea><button type="button" data-copy="${i}">복사</button></div>`).join('');
+  $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+  $('plist').querySelectorAll('textarea').forEach(t => { fit(t); t.addEventListener('input', () => fit(t)); });
+  $('sheetClose').focus();
+}
+function closeSheet(){ $('sheet').hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+$('sheetClose').addEventListener('click', closeSheet);
+$('sheet').addEventListener('click', e => { if(e.target === $('sheet')) closeSheet(); });
+$('plist').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-copy]'); if(!b) return;
+  const t = b.previousElementSibling; let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; }
+  catch(x){ t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch(y){} }
+  b.textContent = ok ? '복사됐어요' : '글자를 길게 눌러 복사하세요'; b.classList.toggle('ok', ok);
+  setTimeout(() => { b.textContent = '복사'; b.classList.remove('ok'); }, 1800);
+});
+
+document.querySelector('main').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if(!b || !data) return;
+  const k = b.dataset.k;
+  if(b.dataset.act === 'ppt') openViewer(k);
+  else if(b.dataset.act === 'pdf') openPdf(k, b);
+  else if(b.dataset.act === 'prompts') openSheet(k);
+});
+}
+</script>
+</body>
+</html>
