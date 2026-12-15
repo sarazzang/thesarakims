@@ -172,7 +172,7 @@ async function dec(buf){
   return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, key, u.slice(12));
 }
 async function getBin(name){
-  const r = await fetch('files/' + name, {cache:'force-cache'});
+  const r = await fetch('/ppt/files/' + name, {cache:'force-cache'});
   if(!r.ok) throw new Error('fetch ' + name);
   return dec(await r.arrayBuffer());
 }
@@ -180,7 +180,7 @@ async function loadData(){
   data = JSON.parse(new TextDecoder().decode(await getBin('data.bin')));
 }
 async function derive(pw){
-  const meta = await (await fetch('files/meta.json', {cache:'no-cache'})).json();
+  const meta = await (await fetch('/ppt/files/meta.json', {cache:'no-cache'})).json();
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(meta.salt), iterations:meta.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
 }
