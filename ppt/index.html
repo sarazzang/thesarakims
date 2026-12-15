@@ -46,6 +46,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns button{min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
 .btns button.p{background:var(--navy);color:#fff}
+.btns button.sm{border:0;background:none;color:var(--mut);font-size:13px;font-weight:500;padding:0 6px;margin-left:auto}
 .btns button:disabled{border-color:var(--line);background:#F1F3F6;color:#9AA2AD;cursor:default}
 .item.soon{background:#FAFBFC}
 .foot{color:var(--mut);font-size:13px;text-align:center;margin-top:40px}
@@ -107,9 +108,9 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
         <p class="w">12월 16일(수) 오전 10시 30분 (70분)</p>
         <div class="btns">
           <button class="p" data-act="ppt" data-k="a1">PPT 보기</button>
-          <button data-act="script" data-k="a1">대본 PDF</button>
           <button data-act="pdf" data-k="a1">유인물 PDF</button>
           <button data-act="prompts" data-k="a1">복사해서 쓰는 문장</button>
+          <button class="sm" data-act="script" data-k="a1">Script</button>
         </div>
       </div>
       <div class="item soon">
@@ -278,7 +279,7 @@ $('stage').addEventListener('click', e => {
 /* PDF */
 let pdfUrl = {};
 async function openPdf(k, btn, kind){
-  const file = kind === 'script' ? data[k].script : data[k].pdf, fname = kind === 'script' ? data[k].scriptName : data[k].pdfName, ck = k + kind;
+  const file = kind === 'script' ? data[k].script : data[k].pdf, fname = kind === 'script' ? 'script.pdf' : data[k].pdfName, ck = k + kind;
   const label = btn.textContent;
   const w = window.open('', '_blank');
   if(w){ try{ w.document.write('<p style="font:16px sans-serif;padding:24px">PDF를 여는 중이에요…</p>'); }catch(x){} }
