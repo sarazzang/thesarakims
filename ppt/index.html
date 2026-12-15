@@ -84,8 +84,8 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 <div id="gate">
   <form id="gateForm" autocomplete="off">
     <p class="k">[구파발] 실전 AI 소규모 수업</p>
-    <h1>당근 모임 강의 자료</h1>
-    <p class="s">수업에서 안내받은 비밀번호를 입력하세요.</p>
+    <h1>당근 모임 강의 PPT</h1>
+    <p class="s">비밀번호를 입력하세요.</p>
     <input id="pw" type="password" inputmode="text" placeholder="비밀번호" aria-label="비밀번호" required>
     <button id="go" type="submit">입장하기</button>
     <p id="err" role="alert"></p>
@@ -107,6 +107,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
         <p class="w">12월 16일(수) 오전 10시 30분 (70분)</p>
         <div class="btns">
           <button class="p" data-act="ppt" data-k="a1">PPT 보기</button>
+          <button data-act="script" data-k="a1">대본 PDF</button>
           <button data-act="pdf" data-k="a1">유인물 PDF</button>
           <button data-act="prompts" data-k="a1">복사해서 쓰는 문장</button>
         </div>
@@ -114,7 +115,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
       <div class="item soon">
         <p class="t"><b>[2회차]</b> 분석하고 고치고, 자동화 루틴 만들기</p>
         <p class="w">12월 23일(수) 오전 10시 30분 (70분)</p>
-        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+        <div class="btns"><button disabled>PPT 준비 중</button><button disabled>유인물 준비 중</button></div>
       </div>
     </section>
 
@@ -123,16 +124,16 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
       <div class="item soon">
         <p class="t"><b>[AI 영상]</b> 각종 AI 영상 제작과 유튜브 업로드까지!</p>
         <p class="w">12월 18일(금) 오후 7시 (70분)</p>
-        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+        <div class="btns"><button disabled>PPT 준비 중</button><button disabled>유인물 준비 중</button></div>
       </div>
       <div class="item soon">
         <p class="t"><b>[AI 음악]</b> '꿈꾸던 어른이 되었나요' 같은 음원 만들고, 발매하는 법!</p>
         <p class="w">12월 28일(월) 오후 7시 (70분)</p>
-        <div class="btns"><button disabled>PPT 공개 예정</button><button disabled>유인물 공개 예정</button></div>
+        <div class="btns"><button disabled>PPT 준비 중</button><button disabled>유인물 준비 중</button></div>
       </div>
     </section>
 
-    <p class="foot">수강생 전용 자료예요. 비밀번호와 자료는 다른 곳에 올리지 말아 주세요.</p>
+    <p class="foot">유인물 PDF는 열 때 PDF 비밀번호를 한 번 더 물어요.</p>
   </main>
 </div>
 
@@ -276,26 +277,27 @@ $('stage').addEventListener('click', e => {
 
 /* PDF */
 let pdfUrl = {};
-async function openPdf(k, btn){
+async function openPdf(k, btn, kind){
+  const file = kind === 'script' ? data[k].script : data[k].pdf, fname = kind === 'script' ? data[k].scriptName : data[k].pdfName, ck = k + kind;
   const label = btn.textContent;
   const w = window.open('', '_blank');
-  if(w){ try{ w.document.write('<p style="font:16px sans-serif;padding:24px">유인물을 여는 중이에요…</p>'); }catch(x){} }
+  if(w){ try{ w.document.write('<p style="font:16px sans-serif;padding:24px">PDF를 여는 중이에요…</p>'); }catch(x){} }
   btn.disabled = true; btn.textContent = '여는 중…';
   try {
-    if(!pdfUrl[k]){
-      const b = await getBin(data[k].pdf);
-      pdfUrl[k] = URL.createObjectURL(new Blob([b], {type:'application/pdf'}));
+    if(!pdfUrl[ck]){
+      const b = await getBin(file);
+      pdfUrl[ck] = URL.createObjectURL(new Blob([b], {type:'application/pdf'}));
     }
-    if(w && !w.closed) w.location.href = pdfUrl[k];
+    if(w && !w.closed) w.location.href = pdfUrl[ck];
     else {
       const a = document.createElement('a');
-      a.href = pdfUrl[k]; a.download = data[k].pdfName; document.body.appendChild(a); a.click(); a.remove();
+      a.href = pdfUrl[ck]; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
     }
-  } catch(e){ if(w) w.close(); alertMsg(btn, '열지 못했어요'); return; }
+  } catch(e){ if(w) w.close(); alertMsg(btn, '열지 못했어요', label); return; }
   finally { btn.disabled = false; }
   btn.textContent = label;
 }
-function alertMsg(btn, msg){ const l = btn.textContent; btn.textContent = msg; setTimeout(() => btn.textContent = '유인물 PDF', 2000); }
+function alertMsg(btn, msg, label){ btn.textContent = msg; setTimeout(() => btn.textContent = label, 2000); }
 
 /* prompts */
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -323,7 +325,8 @@ document.querySelector('main').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if(!b || !data) return;
   const k = b.dataset.k;
   if(b.dataset.act === 'ppt') openViewer(k);
-  else if(b.dataset.act === 'pdf') openPdf(k, b);
+  else if(b.dataset.act === 'pdf') openPdf(k, b, 'pdf');
+  else if(b.dataset.act === 'script') openPdf(k, b, 'script');
   else if(b.dataset.act === 'prompts') openSheet(k);
 });
 }
