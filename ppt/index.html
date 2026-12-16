@@ -95,7 +95,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 
 <div id="app" hidden>
   <header><div class="wrap">
-    <p class="d">26/12/16 오전 10시 30분</p>
+    <p class="d">26/12/18 오후 7시</p>
     <h1>[당근 모임 강의 PPT]</h1>
     <p class="m">[구파발] 실전 AI 소규모 수업 · 구파발역 3번 출구 플라이크 은평 3층 회의실</p>
   </div></header>
@@ -122,10 +122,15 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 
     <section class="course">
       <h2>AI 콘텐츠 제작 과정<small>영상 및 음악 중점</small></h2>
-      <div class="item soon">
+      <div class="item">
         <p class="t"><b>[AI 영상]</b> 각종 AI 영상 제작과 유튜브 업로드까지!</p>
         <p class="w">12월 18일(금) 오후 7시 (70분)</p>
-        <div class="btns"><button disabled>PPT 준비 중</button><button disabled>유인물 준비 중</button></div>
+        <div class="btns">
+          <button class="p" data-act="ppt" data-k="c1">PPT 보기</button>
+          <button disabled>유인물 준비 중</button>
+          <button data-act="prompts" data-k="c1">복사해서 쓰는 문장</button>
+          <button class="sm" data-act="script" data-k="c1">Script</button>
+        </div>
       </div>
       <div class="item soon">
         <p class="t"><b>[AI 음악]</b> '꿈꾸던 어른이 되었나요' 같은 음원 만들고, 발매하는 법!</p>
@@ -140,7 +145,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 
 <div id="viewer" class="ov" hidden role="dialog" aria-label="PPT 보기">
   <div class="bar">
-    <span class="ti">[1회차] AI 에이전트로 글 쓰고 예약까지</span>
+    <span class="ti" id="vti">[1회차] AI 에이전트로 글 쓰고 예약까지</span>
     <button id="fs" type="button" aria-label="전체 화면">전체 화면</button>
     <button id="close" type="button" aria-label="닫기">닫기</button>
   </div>
@@ -155,7 +160,7 @@ section.course h2 small{display:block;color:var(--mut);font-size:14px;font-weigh
 <div id="sheet" class="sheet" hidden role="dialog" aria-label="복사해서 쓰는 문장">
   <div class="in">
     <div class="hd"><h3>복사해서 쓰는 문장</h3><button id="sheetClose" type="button">닫기</button></div>
-    <p class="how">[ ] 안을 내 이야기로 바꾸고 복사를 누른 뒤, GPT나 뮤즈에 붙여넣으세요.</p>
+    <p class="how">[ ] 안을 내 이야기로 바꾸고 복사를 누른 뒤, AI 앱에 붙여넣으세요.</p>
     <div id="plist"></div>
   </div>
 </div>
@@ -325,7 +330,7 @@ $('plist').addEventListener('click', async e => {
 document.querySelector('main').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if(!b || !data) return;
   const k = b.dataset.k;
-  if(b.dataset.act === 'ppt') openViewer(k);
+  if(b.dataset.act === 'ppt'){ const t = b.closest('.item').querySelector('.t'); if(t) $('vti').textContent = t.textContent; openViewer(k); }
   else if(b.dataset.act === 'pdf') openPdf(k, b, 'pdf');
   else if(b.dataset.act === 'script') openPdf(k, b, 'script');
   else if(b.dataset.act === 'prompts') openSheet(k);
