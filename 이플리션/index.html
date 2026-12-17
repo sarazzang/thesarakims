@@ -3,318 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이플리션 업무 계획 (초안)</title>
+<title>이플리션 마일스톤</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="이플리션 기획·브랜딩 업무 계획. 시작 전 합의할 조건, 역할 분담, 단계별 일정.">
-<meta property="og:title" content="이플리션 업무 계획 (초안)">
-<meta property="og:description" content="시작 전 합의할 조건, 역할 분담, 단계별 일정. 대표님·이사님 검토용.">
+<meta name="description" content="이플리션 마일스톤과 회의 기록. 대표님·이사님 검토용.">
+<meta property="og:title" content="이플리션 마일스톤">
+<meta property="og:description" content="마일스톤별 결과물, 완료 기준, 필요한 자료와 회의 기록.">
 <meta property="og:url" content="https://thesarakims.com/%EC%9D%B4%ED%94%8C%EB%A6%AC%EC%85%98/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-/* 내부 검토용 문서. 꾸밈보다 읽기 쉬운 것을 우선한다: 흰 바탕, 한 가지 서체, 표 위주 */
 :root{
-  --ink:#1a1a1a;--sub:#555;--muted:#888;--line:#e3e3e3;--line2:#cfcfcf;--bg2:#f6f6f4;
-  --accent:#2c7a7d;--warn:#a44a1f;
+  --ink:#37352f;--sub:#6b6a66;--muted:#9b9a97;--line:#ebebea;--hover:#f7f7f5;
+  --gray-bg:#ebeced;--gray:#5a5a57;--yel-bg:#fbf3db;--yel:#89632a;--blu-bg:#e7f0f8;--blu:#2b6a9b;
   --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-.doc{max-width:820px;margin:0 auto;padding:48px 24px 80px}
+body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.page{max-width:900px;margin:0 auto;padding:72px 40px 96px}
 
-header{padding-bottom:24px;border-bottom:2px solid var(--ink)}
-.status{display:inline-block;font-size:14px;font-weight:600;color:var(--warn);margin-bottom:10px}
-h1{font-size:30px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
-.info{margin-top:14px;font-size:15px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 20px}
-.info b{font-weight:600;color:var(--ink);margin-right:6px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:20px}
+.props{display:grid;grid-template-columns:120px 1fr;font-size:14px;margin-bottom:24px}
+.props dt{color:var(--muted);padding:5px 0}
+.props dd{padding:5px 0}
+.props .who span{margin-right:14px;white-space:nowrap}
+.props .who small{color:var(--muted);font-size:13px;margin-left:4px}
 
-nav{margin:28px 0 8px;font-size:15px;color:var(--sub)}
-nav ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px}
-nav a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line2)}
+.pill{display:inline-block;font-size:13px;line-height:1.5;padding:0 7px;border-radius:3px;white-space:nowrap;font-weight:500}
+.p-gray{background:var(--gray-bg);color:var(--gray)}
+.p-yel{background:var(--yel-bg);color:var(--yel)}
+.p-blu{background:var(--blu-bg);color:var(--blu)}
 
-.summary{margin:28px 0 0;background:var(--bg2);padding:20px 22px;border-radius:4px}
-.summary p{font-weight:600;margin-bottom:8px}
-.summary ol{padding-left:20px}
-.summary li{margin:2px 0}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:44px 0 10px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.tools button{font:inherit;color:var(--sub);background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:3px;white-space:nowrap}
+.tools button:hover{background:var(--hover)}
 
-section{margin-top:56px}
-h2{font-size:22px;letter-spacing:-.02em;line-height:1.4;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:16px}
-h2 .n{color:var(--muted);font-weight:500;margin-right:8px}
-h3{font-size:18px;margin:28px 0 8px}
-section>p{color:var(--sub);margin-bottom:14px}
-.note{font-size:15px;color:var(--sub);margin-top:12px}
-.note b{color:var(--ink)}
+/* 마일스톤 목록: 줄을 누르면 펼쳐진다 */
+.list{border-top:1px solid var(--line)}
+.row-head,.list>details>summary{display:grid;grid-template-columns:28px 48px 1fr 110px 120px 90px;align-items:center}
+.row-head{font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+.list>details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.list>details>summary{padding:10px 0;font-size:15px}
+summary:hover{background:var(--hover)}
+summary .tg{color:var(--muted);font-size:10px;transition:transform .12s;justify-self:center;display:inline-block}
+details[open]>summary .tg{transform:rotate(90deg)}
+summary .id{color:var(--muted);font-variant-numeric:tabular-nums}
+summary .nm{font-weight:600}
+summary .br,summary .ow{color:var(--sub);font-size:14px}
+.body{padding:6px 0 22px 76px;font-size:15px}
+.body .desc{color:var(--sub);margin-bottom:6px}
+.body h4{font-size:13px;font-weight:600;color:var(--muted);margin:16px 0 6px}
+.body ul{list-style:none}
+.body li{padding:2px 0 2px 26px;position:relative}
+.body .todo li::before{content:"";position:absolute;left:2px;top:7px;width:13px;height:13px;border:1.5px solid #b9b8b5;border-radius:2px}
+.body .dot li::before{content:"";position:absolute;left:8px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.need{width:100%;border-collapse:collapse;font-size:14px}
+.need td{padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.need tr:last-child td{border-bottom:1px solid var(--line)}
+.need td:last-child{width:130px;color:var(--sub)}
+.callout{background:#f7f6f3;border-radius:4px;padding:12px 14px;font-size:14px;color:var(--sub);margin-top:16px}
+.callout b{color:var(--ink);font-weight:600}
 
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--line)}
-th{font-size:14px;font-weight:600;color:var(--sub);background:var(--bg2);border-bottom:1px solid var(--line2);white-space:nowrap}
-td:first-child,th:first-child{padding-left:4px}
-td.k{font-weight:600;white-space:nowrap}
-td small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
-td ul{list-style:none}
-td ul li{position:relative;padding-left:12px}
-td ul li::before{content:"·";position:absolute;left:0;color:var(--muted)}
-.st{font-size:14px;font-weight:600;white-space:nowrap}
-.st.todo{color:var(--warn)}
-.st.ok{color:var(--accent)}
-.st.later{color:var(--muted)}
-tr.first td{background:#fbf7f3}
-@media (min-width:641px){#plan table td:first-child{width:96px}#plan table td:nth-child(2){width:48%}}
+/* 작은 토글 (역할, 운영 방식, 회의 기록) */
+.tg-block>summary{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:15px}
+.tg-block>summary .tg{width:16px}
+.tg-block .inner{padding:4px 0 10px 24px;font-size:15px}
+.roles{width:100%;border-collapse:collapse;font-size:14px}
+.roles td{padding:6px 12px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.roles td:first-child{width:90px;font-weight:600}
+.roles tr:last-child td{border-bottom:1px solid var(--line)}
+.inner ul{list-style:none}
+.inner li{padding:2px 0 2px 18px;position:relative}
+.inner li::before{content:"";position:absolute;left:5px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.inner h4{font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 4px}
+.inner h4:first-child{margin-top:4px}
 
-ul.plain{padding-left:20px}
-ul.plain li{margin:4px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.note{margin-top:40px;font-size:13px;color:var(--muted)}
 
-.sign td{height:64px}
-
-footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line2);font-size:14px;color:var(--muted)}
-
-@media (max-width:640px){
-  body{font-size:16px}
-  .doc{padding:32px 18px 64px}
-  h1{font-size:25px}
-  .two{grid-template-columns:1fr;gap:0}
-  /* 좁은 화면에서는 표를 항목별 카드처럼 세로로 쌓는다 */
-  table.stack thead{display:none}
-  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
-  table.stack tr{border-bottom:1px solid var(--line2);padding:12px 0}
-  table.stack td{border:0;padding:3px 4px}
-  table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:500}
-  table.stack td.k{font-size:17px;white-space:normal}
-  tr.first td{background:none}
-  table.stack tr.first{background:#fbf7f3;padding:12px 8px;margin:0 -8px}
+@media (max-width:720px){
+  .page{padding:40px 18px 72px}
+  h1{font-size:27px}
+  .props{grid-template-columns:84px 1fr}
+  .row-head{display:none}
+  .list>details>summary{grid-template-columns:22px 1fr auto}
+  summary .id,summary .br,summary .ow{display:none}
+  .body{padding:4px 0 18px 22px}
+  .need td:last-child{width:96px}
+  .tools span{display:none}
+  .tools{justify-content:flex-end}
 }
 @media print{
-  body{font-size:11pt}
-  .doc{padding:0;max-width:none}
-  nav{display:none}
-  section{margin-top:28px;break-inside:auto}
-  tr{break-inside:avoid}
-  a{color:inherit;text-decoration:none}
+  .tools button{display:none}
+  .page{padding:0;max-width:none}
+  details{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<main class="doc">
+<main class="page">
 
-<header>
-  <span class="status">초안 · 검토 중</span>
-  <h1>이플리션 업무 계획</h1>
-  <div class="info">
-    <span><b>작성</b>김사라 (기획·브랜딩)</span>
-    <span><b>검토</b>대표님, 이사님</span>
-    <span><b>작성일</b>2026년 12월 17일</span>
+<h1>이플리션 마일스톤</h1>
+<dl class="props">
+  <dt>상태</dt><dd><span class="pill p-yel">검토 중</span></dd>
+  <dt>작성</dt><dd>김사라</dd>
+  <dt>검토</dt><dd class="who"><span>대표님<small>확인 전</small></span><span>이사님<small>확인 전</small></span></dd>
+  <dt>최종 수정</dt><dd>2026. 12. 18</dd>
+</dl>
+
+<details class="tg-block">
+  <summary><span class="tg">▶</span>역할 분담</summary>
+  <div class="inner">
+    <table class="roles">
+      <tr><td>대표님</td><td>방향과 시안 최종 결정, 마일스톤별 승인</td></tr>
+      <tr><td>이사님</td><td>직영 매장 운영, 가맹점 소통, 현장 연결</td></tr>
+      <tr><td>김사라</td><td>기획, 결과물 제작, 일정 관리, 매장 전달, 보고</td></tr>
+    </table>
   </div>
-</header>
+</details>
 
-<nav aria-label="목차">
-  <ol>
-    <li><a href="#rules">1. 시작 전 합의</a></li>
-    <li><a href="#roles">2. 역할 분담</a></li>
-    <li><a href="#plan">3. 단계별 로드맵</a></li>
-    <li><a href="#way">4. 운영 방식</a></li>
-    <li><a href="#need">5. 필요한 자료</a></li>
-    <li><a href="#sign">6. 확인</a></li>
-    <li><a href="#idea">7. 추가 구상</a></li>
-  </ol>
-</nav>
+<details class="tg-block">
+  <summary><span class="tg">▶</span>운영 방식 <span class="pill p-gray">가안 · 미확정</span></summary>
+  <div class="inner">
+    <ul>
+      <li>주 1회 정기 미팅</li>
+      <li>마일스톤마다 결과 보고 후 승인받고 다음으로 진행</li>
+      <li>일정 기간마다 결과를 보고 범위와 조건 재논의</li>
+    </ul>
+  </div>
+</details>
 
-<div class="summary">
-  <p>한 줄 요약</p>
-  <ol>
-    <li>일을 시작하기 전에 역할, 권한, 근무 방식, 정산 같은 조건을 먼저 모두 정합니다.</li>
-    <li>1년차에는 전주가 직영에서 눈에 보이는 결과를 만들고 이플리션 에이전시를 엽니다.</li>
-    <li>2년차부터 그 결과를 근거로 가맹점과 외부 고객으로 넓히고, 오래 이어갈 수 있는 체계를 만듭니다.</li>
-  </ol>
+<h2>마일스톤</h2>
+<div class="tools"><span>줄을 누르면 결과물, 완료 기준, 필요한 자료가 열립니다.</span><button type="button" id="toggleAll">모두 펼치기</button></div>
+
+<div class="list" id="ms">
+  <div class="row-head"><span></span><span>번호</span><span>마일스톤</span><span>브랜드</span><span>담당</span><span>상태</span></div>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M0</span><span class="nm">업무 협약 확정</span><span class="br">공통</span><span class="ow">전원</span><span class="st"><span class="pill p-yel">협의 중</span></span></summary>
+    <div class="body">
+      <p class="desc">일을 시작하기 전에 조건을 모두 정합니다. 협약이 확정된 날이 시작일입니다.</p>
+      <h4>정할 항목</h4>
+      <ul class="todo">
+        <li>역할과 결정권 (시안 확정, 예산 집행, 매장 지시 권한)</li>
+        <li>근무 방식 (출근 요일, 원격 범위, 연락 시간)</li>
+        <li>보수와 정산 방식</li>
+        <li>가맹점 대행·외부 고객 수익 배분</li>
+        <li>결과물 소유권과 포트폴리오 사용 범위</li>
+        <li>SNS 계정, 도메인, 원본 파일 명의와 관리</li>
+        <li>평가 기준과 재논의 시점</li>
+        <li>계약 기간, 갱신, 종료 시 정리 방법</li>
+        <li>비밀 유지</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>세 사람 모두 협약서에 서명</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need"><tr><td>협약 미팅 일정</td><td>함께</td></tr></table>
+      <p class="callout"><b>금액과 비율은 이 페이지에 적지 않습니다.</b> 공개 주소라서 협약서에만 기재합니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M1</span><span class="nm">전주가 리뉴얼 런칭</span><span class="br">전주가</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
+    <div class="body">
+      <p class="desc">신메뉴 6종을 한 번에 내고, 전단지·배너·SNS를 한 톤으로 맞춥니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo">
+        <li>신메뉴 6종 전단지</li>
+        <li>매장 앞 배너 3종</li>
+        <li>인스타그램 런칭 이미지</li>
+        <li>직영 SNS 매일 게시 시작 (이후 계속 운영)</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>대표님 디자인 승인</li><li>30일 연속 게시</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need">
+        <tr><td>신메뉴 6종 사진, 메뉴명, 가격</td><td>대표님</td></tr>
+        <tr><td>매장 SNS 계정과 로그인 권한</td><td>대표님, 이사님</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M2</span><span class="nm">월간 이벤트 체계</span><span class="br">전주가</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
+    <div class="body">
+      <p class="desc">분기마다 한 번이던 시즌메뉴를 매달 하나씩 내고, 명절·기념일 이벤트를 미리 잡아 둡니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo">
+        <li>12개월 이벤트·시즌메뉴 캘린더</li>
+        <li>첫 월간 이벤트 실행 (배너, SNS)</li>
+        <li>첫 월간 성과 리포트</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>리포트에 팔로워, 유입, 이벤트 반응 수치 포함</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need"><tr><td>연간 시즌메뉴 후보</td><td>대표님</td></tr></table>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M3</span><span class="nm">전주집 브랜딩 1차</span><span class="br">전주집</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
+    <div class="body">
+      <p class="desc">본가전주·전주가와 겹치지 않는 전주집만의 컬러와 문양을 만듭니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo">
+        <li>컬러, 문양, 간판 시안</li>
+        <li>브랜드 스토리</li>
+        <li>상권분석 영업자료 양식</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>대표님 시안 확정</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need"><tr><td>기준 매장(안테나숍) 결정</td><td>대표님</td></tr></table>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M4</span><span class="nm">가맹점 대행 시범 운영</span><span class="br">본가전주</span><span class="ow">김사라, 이사님</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
+    <div class="body">
+      <p class="desc">직영에서 나온 수치를 근거로 가맹점에 SNS·배너 관리를 제안하고, 소수 매장에서 먼저 운영해 봅니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo">
+        <li>직영 리포트 기반 가맹점 제안서</li>
+        <li>5~10개 매장 시범 운영</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>유료 참여 매장 수 확인</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need"><tr><td>참여 후보 가맹점 연결</td><td>이사님</td></tr></table>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M5</span><span class="nm">이플리션 에이전시 오픈</span><span class="br">이플리션</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
+    <div class="body">
+      <p class="desc">이플리션 과거 작업과 세 브랜드 작업을 사례로 묶어, 신생 프랜차이즈와 소상공인 대상으로 엽니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo">
+        <li>포트폴리오 사이트 (사례 10~20건)</li>
+        <li>홍보용 랜딩 페이지</li>
+        <li>첫 외부 고객</li>
+      </ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>외부 계약 1건 이상</li></ul>
+      <h4>필요한 것</h4>
+      <table class="need"><tr><td>이플리션 기존 홈페이지와 과거 작업 자료</td><td>대표님</td></tr></table>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M6</span><span class="nm">매니저 업무보고 AI</span><span class="br">세 브랜드</span><span class="ow">김사라</span><span class="st"><span class="pill p-blu">아이디어</span></span></summary>
+    <div class="body">
+      <p class="desc">매장 매니저가 업무보고를 올릴 때 매출과 비용 정리를 AI가 대신 해 주는 도구.</p>
+      <h4>들어갈 기능</h4>
+      <ul class="dot">
+        <li>매장별 POS, 카드, 현금, 배달앱 매출 자동 집계</li>
+        <li>평소와 다른 매출, 마진이 떨어진 메뉴·매장 알림</li>
+        <li>세무사에게 넘길 신고 자료 정리 (신고와 판단은 세무사)</li>
+        <li>매장별 전기요금 월별 평균 추이, 매장 간·전년 같은 달 비교</li>
+        <li>위 내용으로 업무보고 자동 작성</li>
+      </ul>
+      <h4>정할 것</h4>
+      <ul class="dot"><li>시험해 볼 직영 매장, 연결할 POS·배달앱 범위</li></ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tg">▶</span><span class="id">M7</span><span class="nm">통합 앱 · 전주가몰</span><span class="br">세 브랜드</span><span class="ow">김사라</span><span class="st"><span class="pill p-blu">아이디어</span></span></summary>
+    <div class="body">
+      <p class="desc">세 브랜드 공용 고객 앱(쿠폰, 커뮤니티)과 냉동 콩나물국밥 온라인몰. 앞선 마일스톤 결과를 보고 진행 여부를 정합니다.</p>
+      <h4>결과물</h4>
+      <ul class="todo"><li>통합 앱 실행 계획</li><li>전주가몰 실행 계획</li></ul>
+      <h4>완료 기준</h4>
+      <ul class="dot"><li>대표님 투자 결정</li></ul>
+    </div>
+  </details>
 </div>
 
-<section id="rules">
-  <h2><span class="n">1</span>시작 전에 합의할 것 (정관)</h2>
-  <p>아래 항목을 모두 정하고 서로 확인한 날을 시작일로 봅니다. 이후 일정은 모두 이 날짜를 기준으로 셉니다.</p>
-  <table class="stack">
-    <thead><tr><th>항목</th><th>정할 내용</th><th>상태</th></tr></thead>
-    <tbody>
-      <tr><td class="k">역할과 결정권</td><td data-l="정할 내용">누가 무엇을 최종 결정하는지. 시안 확정, 예산 집행, 매장 지시 권한의 범위</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">근무 방식</td><td data-l="정할 내용">출근 요일과 횟수, 원격 근무 범위, 연락 가능한 시간</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">보수와 정산</td><td data-l="정할 내용">지급 방식과 지급일, 비용 처리 방법</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">외부 수익 배분</td><td data-l="정할 내용">가맹점 대행, 외부 고객 계약에서 나는 수익을 어떻게 나눌지</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">결과물 권리</td><td data-l="정할 내용">만든 디자인, 사이트, 콘텐츠의 소유와 포트폴리오 사용 범위</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">계정과 자료 관리</td><td data-l="정할 내용">SNS 계정, 도메인, 디자인 원본 파일을 누구 명의로 두고 어떻게 넘길지</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">평가 기준과 시점</td><td data-l="정할 내용">어떤 결과를 기준으로 평가할지, 분기 점검과 연간 재합의 방식</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">기간과 종료 조건</td><td data-l="정할 내용">계약 기간, 갱신, 중간에 그만둘 때의 정리 방법</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-      <tr><td class="k">비밀 유지</td><td data-l="정할 내용">매장 매출, 가맹 조건 등 내부 정보를 다루는 원칙</td><td data-l="상태"><span class="st todo">미정</span></td></tr>
-    </tbody>
-  </table>
-  <p class="note"><b>금액과 비율은 이 페이지에 적지 않습니다.</b> 공개된 주소에 있는 문서이므로 보수, 배분 비율, 가맹 조건은 별도 계약서에만 정리합니다.</p>
-</section>
-
-<section id="roles">
-  <h2><span class="n">2</span>역할 분담</h2>
-  <table class="stack">
-    <thead><tr><th>누가</th><th>하는 일</th></tr></thead>
-    <tbody>
-      <tr><td class="k">대표님</td><td data-l="하는 일">기획 방향, 메뉴와 이벤트 주제, 브랜드 시안 최종 결정. 단계별 진행 승인</td></tr>
-      <tr><td class="k">이사님</td><td data-l="하는 일">직영 매장 운영과 가맹점 소통. 매장 실행이 필요할 때 현장 연결</td></tr>
-      <tr><td class="k">김사라</td><td data-l="하는 일">기획안과 결과물 제작, 일정 관리, 매장 전달, 결과 확인과 보고</td></tr>
-    </tbody>
-  </table>
-
-  <div class="two">
-    <div>
-      <h3>맡을 일</h3>
-      <ul class="plain">
-        <li>세 브랜드 마케팅 기획 (이벤트·시즌메뉴 캘린더, 전단지·배너·SNS 디자인)</li>
-        <li>매장 SNS 매일 게시 체계와 월간 리포트</li>
-        <li>전주집 브랜딩 (아이덴티티, 브랜드 스토리, 홈페이지, 영업자료)</li>
-        <li>이플리션 에이전시 운영 (포트폴리오, 외부 영업)</li>
-        <li>정해진 일을 기한과 함께 매장에 전달하고 결과 확인</li>
-      </ul>
-    </div>
-    <div>
-      <h3>맡지 않을 일</h3>
-      <ul class="plain">
-        <li>직영 매장 운영 (이사님)</li>
-        <li>가맹점 일상 소통 (이사님)</li>
-        <li>재무 (기존 담당자)</li>
-      </ul>
-    </div>
+<h2>회의 기록</h2>
+<details class="tg-block" open>
+  <summary><span class="tg">▶</span>2026. 12. 17 간담회 <span class="pill p-gray">대표님, 이사님, 김사라</span></summary>
+  <div class="inner">
+    <h4>정한 것</h4>
+    <ul>
+      <li>김사라가 이플리션 기획·브랜딩을 맡아 이끄는 방향으로 진행</li>
+      <li>일 시작 전에 조건을 모두 먼저 정한다 (M0 업무 협약)</li>
+    </ul>
+    <h4>나온 아이디어</h4>
+    <ul>
+      <li>세 브랜드 통합 고객 앱 (M7)</li>
+      <li>매니저 업무보고용 매출·비용 관리 AI, 전기요금 추이 포함 (M6)</li>
+    </ul>
+    <h4>다음 할 일</h4>
+    <ul>
+      <li>김사라: 업무 범위와 마일스톤 초안 공유 (이 페이지)</li>
+      <li>대표님, 이사님: M0 협약 항목 검토</li>
+    </ul>
   </div>
-</section>
+</details>
 
-<section id="plan">
-  <h2><span class="n">3</span>단계별 로드맵</h2>
-  <p>짧게 끝내는 프로젝트가 아니라 해마다 쌓아 가는 계획입니다. 1년차는 분기 단위로, 그 이후는 해 단위로 잡고, 단계마다 결과를 보고드리고 승인을 받은 뒤 다음으로 넘어갑니다. 시기는 시작일(1번 합의 완료일) 기준입니다.</p>
-
-  <h3>시작 전</h3>
-  <table class="stack">
-    <thead><tr><th>시기</th><th>할 일</th><th>완료 기준</th><th>먼저 필요한 것</th></tr></thead>
-    <tbody>
-      <tr class="first">
-        <td class="k">시작 전</td>
-        <td data-l="할 일"><b>정관·조건 합의</b><small>1번 표의 항목을 모두 정하고 서명</small></td>
-        <td data-l="완료 기준">세 사람 모두 확인</td>
-        <td data-l="먼저 필요한 것">합의 미팅 일정</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>1년차 · 직영에서 결과 만들기</h3>
-  <table class="stack">
-    <thead><tr><th>시기</th><th>할 일</th><th>완료 기준</th><th>먼저 필요한 것</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="k">1분기</td>
-        <td data-l="할 일"><b>전주가 리뉴얼과 월간 이벤트 체계</b>
-          <ul><li>신메뉴 6종 전단지, 매장 앞 배너 3종, 인스타그램 런칭 이미지</li><li>직영 SNS 매일 게시 시작</li><li>12개월 이벤트·시즌메뉴 캘린더와 첫 월간 리포트</li></ul></td>
-        <td data-l="완료 기준">대표님 디자인 승인, 매일 게시 유지, 리포트에 팔로워·유입·반응 수치 포함</td>
-        <td data-l="먼저 필요한 것">신메뉴 사진·이름·가격, SNS 계정 권한</td>
-      </tr>
-      <tr>
-        <td class="k">2분기</td>
-        <td data-l="할 일"><b>전주집 브랜딩과 가맹점 대행 시범 운영</b>
-          <ul><li>전주집 컬러·문양·간판 시안, 브랜드 스토리, 상권분석 영업자료</li><li>본가전주 5~10개 매장 SNS·배너 대행 시범 운영</li></ul></td>
-        <td data-l="완료 기준">대표님 시안 확정, 유료 참여 매장 수 확인</td>
-        <td data-l="먼저 필요한 것">기준 매장(안테나숍) 결정, 이사님과 가맹점 연결</td>
-      </tr>
-      <tr>
-        <td class="k">3분기</td>
-        <td data-l="할 일"><b>이플리션 에이전시 오픈</b>
-          <ul><li>포트폴리오 사이트 (사례 10~20건)와 홍보용 랜딩 페이지</li><li>첫 외부 고객</li></ul></td>
-        <td data-l="완료 기준">외부 계약 건수 확인</td>
-        <td data-l="먼저 필요한 것">이플리션 기존 홈페이지와 과거 작업 자료</td>
-      </tr>
-      <tr>
-        <td class="k">4분기</td>
-        <td data-l="할 일"><b>1년 결산과 2년차 계획</b>
-          <ul><li>세 브랜드 1년 성과 정리</li><li>통합 앱·전주가몰 실행 계획안</li></ul></td>
-        <td data-l="완료 기준">2년차 계획과 조건 재합의</td>
-        <td data-l="먼저 필요한 것">—</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>2년차 · 넓히기</h3>
-  <table class="stack">
-    <thead><tr><th>시기</th><th>할 일</th><th>완료 기준</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="k">2년차</td>
-        <td data-l="할 일"><ul><li>본가전주 가맹점 대행을 전체 매장으로 확대</li><li>전주집 가맹 영업에 브랜딩·영업자료 적용</li><li>에이전시 외부 고객 늘리기, 소상공인 구독 서비스</li><li>통합 앱·전주가몰 중 승인된 것부터 실행</li></ul></td>
-        <td data-l="완료 기준">연초에 함께 정한 목표 대비 결과</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h3>3년차 이후 · 오래 이어가는 체계</h3>
-  <table class="stack">
-    <thead><tr><th>시기</th><th>할 일</th><th>완료 기준</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="k">3년차 이후</td>
-        <td data-l="할 일"><ul><li>이플리션이 자체 수익으로 운영되는 구조</li><li>사람이 바뀌어도 이어지도록 업무 방식, 브랜드 기준, 자료를 문서로 정리</li><li>필요한 만큼 팀을 꾸리고 역할을 나눔</li></ul></td>
-        <td data-l="완료 기준">해마다 연간 계획과 조건을 다시 합의</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="note">매장 SNS 매일 게시는 1년차 1분기부터 계속 이어집니다. 2년차 이후 내용은 1년차 결과를 보고 구체적으로 다시 정합니다.</p>
-</section>
-
-<section id="way">
-  <h2><span class="n">4</span>운영 방식</h2>
-  <ul class="plain">
-    <li><b>매주 1회 정기 미팅.</b> 지난주 결과와 이번 주 계획을 공유합니다.</li>
-    <li><b>단계마다 보고와 승인.</b> 완료 기준을 채우면 보고드리고 다음 단계 진행 여부를 정합니다.</li>
-    <li><b>분기마다 점검.</b> 석 달의 결과를 보고 계획을 조정합니다.</li>
-    <li><b>해마다 재합의.</b> 1년 결과를 보고 역할 범위, 조건, 다음 해 계획을 다시 정합니다.</li>
-  </ul>
-</section>
-
-<section id="need">
-  <h2><span class="n">5</span>시작에 필요한 자료</h2>
-  <table class="stack">
-    <thead><tr><th>자료</th><th>쓰이는 곳</th><th>누가</th></tr></thead>
-    <tbody>
-      <tr><td class="k">신메뉴 6종 사진·이름·가격</td><td data-l="쓰이는 곳">1분기 전단지·배너·SNS</td><td data-l="누가">대표님</td></tr>
-      <tr><td class="k">매장 SNS 계정과 권한</td><td data-l="쓰이는 곳">매일 게시 운영</td><td data-l="누가">대표님, 이사님</td></tr>
-      <tr><td class="k">이플리션 기존 홈페이지·작업 자료</td><td data-l="쓰이는 곳">포트폴리오 사이트</td><td data-l="누가">대표님</td></tr>
-      <tr><td class="k">합의 미팅과 정기 미팅 요일</td><td data-l="쓰이는 곳">시작일 확정</td><td data-l="누가">함께</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section id="sign">
-  <h2><span class="n">6</span>확인</h2>
-  <p>내용을 보시고 의견이나 수정할 부분을 알려 주시면 반영해서 다시 올리겠습니다.</p>
-  <table class="sign">
-    <thead><tr><th>이름</th><th>역할</th><th>확인</th></tr></thead>
-    <tbody>
-      <tr><td class="k">대표님</td><td>대표</td><td><span class="st later">확인 전</span></td></tr>
-      <tr><td class="k">이사님</td><td>이사</td><td><span class="st later">확인 전</span></td></tr>
-      <tr><td class="k">김사라</td><td>기획·브랜딩</td><td><span class="st ok">작성 완료</span></td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section id="idea">
-  <h2><span class="n">7</span>추가 구상: 매니저 업무보고 AI</h2>
-  <p>간담회에서 나온 아이디어입니다. 매장 매니저가 업무보고를 할 때, 매출과 비용 정리를 AI가 대신 해 주는 도구를 만드는 방향입니다. 아직 구상 단계이며, 일정과 범위는 따로 논의합니다.</p>
-  <table class="stack">
-    <thead><tr><th>기능</th><th>내용</th></tr></thead>
-    <tbody>
-      <tr><td class="k">매출 자동 집계</td><td data-l="내용">매장별 POS, 카드, 현금, 배달앱 매출을 한곳에 모아 일·주·월 단위로 정리</td></tr>
-      <tr><td class="k">이상 알림</td><td data-l="내용">평소와 다른 매출, 마진이 떨어진 메뉴나 매장을 미리 알려 줌</td></tr>
-      <tr><td class="k">세무 자료 준비</td><td data-l="내용">세무사에게 넘길 신고 자료를 미리 정리. 실제 신고와 판단은 세무사가 맡음</td></tr>
-      <tr><td class="k">전기요금 추이</td><td data-l="내용">매장별 전기요금 월별 평균 추이를 보여 주고 매장끼리, 작년 같은 달과 비교</td></tr>
-      <tr><td class="k">업무보고 양식</td><td data-l="내용">위 내용을 매니저가 그대로 업무보고로 올릴 수 있는 형태로 자동 작성</td></tr>
-    </tbody>
-  </table>
-  <p class="note">로드맵상으로는 1년차 결산 때 함께 검토하고, 직영 한두 곳에서 먼저 시험해 보는 것을 제안합니다.</p>
-</section>
-
-<footer>이플리션 내부 검토용 초안입니다. 일정은 예상치이며 합의에 따라 바뀔 수 있습니다.</footer>
+<p class="note">마일스톤 순서와 내용은 협의에 따라 바뀔 수 있습니다.</p>
 
 </main>
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll'),items=document.querySelectorAll('#ms details');
+  btn.addEventListener('click',function(){
+    var open=[].some.call(items,function(d){return !d.open});
+    items.forEach(function(d){d.open=open});
+    btn.textContent=open?'모두 접기':'모두 펼치기';
+  });
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
+</script>
 </body>
 </html>
