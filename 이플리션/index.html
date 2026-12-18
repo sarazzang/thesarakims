@@ -22,7 +22,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 .page{max-width:900px;margin:0 auto;padding:72px 40px 96px}
 
-h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:20px}
+h1{font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:20px}
 .props{display:grid;grid-template-columns:120px 1fr;font-size:14px;margin-bottom:24px}
 .props dt{color:var(--muted);padding:5px 0}
 .props dd{padding:5px 0}
@@ -83,6 +83,34 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
 
 .note{margin-top:40px;font-size:13px;color:var(--muted)}
 
+.crumb{font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:600;margin-bottom:14px}
+.crumb span{margin:0 6px;letter-spacing:0;font-weight:400}
+.road{margin:8px 0 30px;padding:22px 24px 18px;border:1px solid var(--line);border-radius:6px}
+.road-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.road h2{margin:0;font-size:18px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:1px}
+.lg-a{background:#d9a441}.lg-b{background:#37352f}.lg-c{border:1px dashed #8aa9c4;background:#eef4f9}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rm{display:grid;grid-template-columns:72px repeat(8,minmax(76px,1fr));row-gap:8px;min-width:700px;position:relative;
+  }
+.rm::before{content:"";position:absolute;inset:0 0 0 72px;pointer-events:none;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 100%}
+.ph-head{font-size:13px;font-weight:600;padding:0 0 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.ph-head b{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+.ln{grid-column:1;font-size:13px;color:var(--sub);align-self:center}
+.bar{position:relative;z-index:1;display:flex;align-items:center;gap:6px;height:30px;margin:0 4px;padding:0 10px;border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden}
+.bar b{font-weight:500;font-size:11px;opacity:.7}
+.bar.a{background:#d9a441;color:#2b2108}
+.bar.b{background:#37352f;color:#fff}
+.bar.c{background:#eef4f9;border:1px dashed #8aa9c4;color:#2b5a80}
+.bar:hover{filter:brightness(1.08)}
+.thin{align-self:center;margin:0 4px;height:18px;border-top:2px dotted #b9b8b5;margin-top:9px;position:relative}
+.thin span{z-index:1;position:absolute;top:-11px;left:8px;background:#fff;padding:0 6px;font-size:11px;color:var(--muted)}
+.road-note{font-size:12px;color:var(--muted);margin-top:12px}
+.swipe{display:none}
+.meta-toggles{margin-bottom:4px}
+details:target>summary{background:#fbf3db}
+
 @media (max-width:720px){
   .page{padding:40px 18px 72px}
   h1{font-size:27px}
@@ -94,6 +122,9 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
   .need td:last-child{width:96px}
   .tools span{display:none}
   .tools{justify-content:flex-end}
+  .road{padding:16px 14px 12px;margin-left:-4px;margin-right:-4px}
+  .legend{display:none}
+  .swipe{display:inline}
 }
 @media print{
   .tools button{display:none}
@@ -105,6 +136,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
 <body>
 <main class="page">
 
+<p class="crumb">EPLITION <span>/</span> 프로젝트</p>
 <h1>이플리션 마일스톤</h1>
 <dl class="props">
   <dt>상태</dt><dd><span class="pill p-yel">검토 중</span></dd>
@@ -113,13 +145,38 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
   <dt>최종 수정</dt><dd>2026. 12. 18</dd>
 </dl>
 
+
+<section class="road" aria-label="장기 로드맵">
+  <div class="road-top">
+    <h2>로드맵</h2>
+    <div class="legend"><span><i class="lg-a"></i>협의 중</span><span><i class="lg-b"></i>예정</span><span><i class="lg-c"></i>아이디어</span></div>
+  </div>
+  <div class="scroll"><div class="rm">
+    <div class="ph-head" style="grid-column:2 / span 2"><b>01</b>준비</div>
+    <div class="ph-head" style="grid-column:4 / span 2"><b>02</b>직영에서 검증</div>
+    <div class="ph-head" style="grid-column:6 / span 2"><b>03</b>가맹점·외부로 확장</div>
+    <div class="ph-head" style="grid-column:8 / span 2"><b>04</b>플랫폼</div>
+
+    <div class="ln">공통</div><a class="bar a" href="#m0" style="grid-column:2 / span 2"><b>M0</b>업무 협약</a>
+    <div class="ln">전주가</div><a class="bar b" href="#m1" style="grid-column:4 / span 1"><b>M1</b>리뉴얼</a><a class="bar b" href="#m2" style="grid-column:5 / span 1"><b>M2</b>이벤트</a>
+    <div class="ln sub"></div><div class="thin" style="grid-column:4 / span 6"><span>SNS 매일 게시 · 계속</span></div>
+    <div class="ln">전주집</div><a class="bar b" href="#m3" style="grid-column:5 / span 2"><b>M3</b>브랜딩 1차</a>
+    <div class="ln">본가전주</div><a class="bar b" href="#m4" style="grid-column:6 / span 2"><b>M4</b>가맹점 대행</a>
+    <div class="ln">이플리션</div><a class="bar b" href="#m5" style="grid-column:7 / span 2"><b>M5</b>에이전시 오픈</a>
+    <div class="ln">세 브랜드</div><a class="bar c" href="#m6" style="grid-column:7 / span 2"><b>M6</b>업무보고 AI</a>
+    <div class="ln sub"></div><a class="bar c" href="#m7" style="grid-column:8 / span 2"><b>M7</b>통합 앱·몰</a>
+  </div></div>
+  <p class="road-note">단계는 기간이 아니라 순서입니다. 앞 단계 결과를 보고 다음으로 넘어갑니다. 막대를 누르면 아래 상세로 이동합니다.<span class="swipe"> 휴대폰에서는 옆으로 밀어서 보세요.</span></p>
+</section>
+
+<div class="meta-toggles">
 <details class="tg-block">
   <summary><span class="tg">▶</span>역할 분담</summary>
   <div class="inner">
     <table class="roles">
-      <tr><td>대표님</td><td>방향과 시안 최종 결정, 마일스톤별 승인</td></tr>
+      <tr><td>대표님</td><td>방향과 주요 사항 결정, 마일스톤별 승인</td></tr>
       <tr><td>이사님</td><td>직영 매장 운영, 가맹점 소통, 현장 연결</td></tr>
-      <tr><td>김사라</td><td>기획, 결과물 제작, 일정 관리, 매장 전달, 보고</td></tr>
+      <tr><td>김사라</td><td>AI 마케팅·기획 실무, 결과물 제작, 진행 상황 보고</td></tr>
     </table>
   </div>
 </details>
@@ -135,13 +192,15 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
   </div>
 </details>
 
+</div>
+
 <h2>마일스톤</h2>
 <div class="tools"><span>줄을 누르면 결과물, 완료 기준, 필요한 자료가 열립니다.</span><button type="button" id="toggleAll">모두 펼치기</button></div>
 
 <div class="list" id="ms">
   <div class="row-head"><span></span><span>번호</span><span>마일스톤</span><span>브랜드</span><span>담당</span><span>상태</span></div>
 
-  <details>
+  <details id="m0">
     <summary><span class="tg">▶</span><span class="id">M0</span><span class="nm">업무 협약 확정</span><span class="br">공통</span><span class="ow">전원</span><span class="st"><span class="pill p-yel">협의 중</span></span></summary>
     <div class="body">
       <p class="desc">일을 시작하기 전에 조건을 모두 정합니다. 협약이 확정된 날이 시작일입니다.</p>
@@ -165,7 +224,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m1">
     <summary><span class="tg">▶</span><span class="id">M1</span><span class="nm">전주가 리뉴얼 런칭</span><span class="br">전주가</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
     <div class="body">
       <p class="desc">신메뉴 6종을 한 번에 내고, 전단지·배너·SNS를 한 톤으로 맞춥니다.</p>
@@ -186,7 +245,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m2">
     <summary><span class="tg">▶</span><span class="id">M2</span><span class="nm">월간 이벤트 체계</span><span class="br">전주가</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
     <div class="body">
       <p class="desc">분기마다 한 번이던 시즌메뉴를 매달 하나씩 내고, 명절·기념일 이벤트를 미리 잡아 둡니다.</p>
@@ -203,7 +262,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m3">
     <summary><span class="tg">▶</span><span class="id">M3</span><span class="nm">전주집 브랜딩 1차</span><span class="br">전주집</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
     <div class="body">
       <p class="desc">본가전주·전주가와 겹치지 않는 전주집만의 컬러와 문양을 만듭니다.</p>
@@ -220,7 +279,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m4">
     <summary><span class="tg">▶</span><span class="id">M4</span><span class="nm">가맹점 대행 시범 운영</span><span class="br">본가전주</span><span class="ow">김사라, 이사님</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
     <div class="body">
       <p class="desc">직영에서 나온 수치를 근거로 가맹점에 SNS·배너 관리를 제안하고, 소수 매장에서 먼저 운영해 봅니다.</p>
@@ -236,7 +295,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m5">
     <summary><span class="tg">▶</span><span class="id">M5</span><span class="nm">이플리션 에이전시 오픈</span><span class="br">이플리션</span><span class="ow">김사라</span><span class="st"><span class="pill p-gray">예정</span></span></summary>
     <div class="body">
       <p class="desc">이플리션 과거 작업과 세 브랜드 작업을 사례로 묶어, 신생 프랜차이즈와 소상공인 대상으로 엽니다.</p>
@@ -253,7 +312,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
+  <details id="m6">
     <summary><span class="tg">▶</span><span class="id">M6</span><span class="nm">매니저 업무보고 AI</span><span class="br">세 브랜드</span><span class="ow">김사라</span><span class="st"><span class="pill p-blu">아이디어</span></span></summary>
     <div class="body">
       <p class="desc">매장 매니저가 업무보고를 올릴 때 매출과 비용 정리를 AI가 대신 해 주는 도구.</p>
@@ -270,8 +329,8 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     </div>
   </details>
 
-  <details>
-    <summary><span class="tg">▶</span><span class="id">M7</span><span class="nm">통합 앱 · 전주가몰</span><span class="br">세 브랜드</span><span class="ow">김사라</span><span class="st"><span class="pill p-blu">아이디어</span></span></summary>
+  <details id="m7">
+    <summary><span class="tg">▶</span><span class="id">M7</span><span class="nm">통합 앱 · 전주가몰</span><span class="br">세 브랜드</span><span class="ow">대표님</span><span class="st"><span class="pill p-blu">아이디어</span></span></summary>
     <div class="body">
       <p class="desc">세 브랜드 공용 고객 앱(쿠폰, 커뮤니티)과 냉동 콩나물국밥 온라인몰. 앞선 마일스톤 결과를 보고 진행 여부를 정합니다.</p>
       <h4>결과물</h4>
@@ -288,7 +347,7 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
   <div class="inner">
     <h4>정한 것</h4>
     <ul>
-      <li>김사라가 이플리션 기획·브랜딩을 맡아 이끄는 방향으로 진행</li>
+      <li>김사라는 AI 마케팅·기획 실무를 맡고, 주요 결정은 대표님과 함께 정한다</li>
       <li>일 시작 전에 조건을 모두 먼저 정한다 (M0 업무 협약)</li>
     </ul>
     <h4>나온 아이디어</h4>
@@ -315,6 +374,8 @@ summary .br,summary .ow{color:var(--sub);font-size:14px}
     items.forEach(function(d){d.open=open});
     btn.textContent=open?'모두 접기':'모두 펼치기';
   });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;}}
+  window.addEventListener('hashchange',openHash);openHash();
   window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
 })();
 </script>
