@@ -88,6 +88,63 @@ ul.pts b{font-weight:700}
 .viewer .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#8B95A1;font-size:13px;z-index:3}
 .tap-hint{font-size:13px;color:var(--sub);text-align:center;margin:-8px 0 0}
 @media (min-width:900px){.tap-hint{display:none}}
+.chk{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;margin-top:24px;flex:1;min-height:0}
+.chk .col{border-radius:20px;padding:20px 22px;background:var(--bg)}
+.chk .col.todo{background:#fff;border:1.5px solid var(--line)}
+.chk .col.add{background:#FFF8E6}
+.chk h3{font-size:21px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.chk ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.chk li{font-size:17px;line-height:1.45;color:#333D4B}
+.chk .done li::before{content:"✓ ";color:var(--green);font-weight:800}
+.chk .todo li{padding-left:2px}
+.chk .add li::before{content:"+ ";color:#D97706;font-weight:800}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.y{background:#F59E0B}
+.lv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--sub);margin-top:6px}
+.lvb{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.02em;color:#fff;margin-left:6px}
+.lvb:first-child{margin-left:0}
+.lvb.gold{background:linear-gradient(135deg,#F5B700,#D99A00)}.lvb.green{background:#16A34A}.lvb.red{background:var(--red)}
+.lvb.big{font-size:18px;padding:7px 16px}
+.report{flex:none;width:470px;align-self:center;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.rp-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rp-k{font-size:14px;color:var(--sub);font-weight:700}
+.rp-n{font-size:24px;font-weight:800;margin-top:2px}
+.rp-rank{margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rp-rank b{font-size:30px;font-weight:800;color:#16A34A}
+.rp-rank span{font-size:15px;color:var(--sub)}
+.rp-rank .bar{flex-basis:100%;height:8px;border-radius:8px;background:var(--bg);overflow:hidden;margin-top:4px}
+.rp-rank .bar i{display:block;height:100%;background:#16A34A;border-radius:8px}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rp-grid div{background:var(--bg);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column}
+.rp-grid span{font-size:13px;color:var(--sub);font-weight:600}
+.rp-grid b{font-size:21px;font-weight:800}
+.rp-grid em{font-style:normal;font-size:13px;font-weight:700}
+.up{color:#16A34A}.dn{color:var(--red)}.ok{color:var(--sub)}
+.rp-need{margin-top:16px}
+.rp-need ol{margin:8px 0 0 20px;display:flex;flex-direction:column;gap:8px}
+.rp-need li{font-size:16px}
+.rp-need li b{display:block;font-weight:800}
+.rp-need li span{font-size:14px;color:var(--sub)}
+.slip{flex:none;width:440px;align-self:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:0 20px 50px rgba(0,0,0,.08);font-size:16px}
+.sl-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sl-h b{font-size:24px;font-weight:800}.sl-h span{color:var(--sub);font-size:14px}
+.sl-who{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px;margin:14px 0}
+.sl-who span{display:block;font-size:12px;color:var(--sub)}.sl-who b{font-size:15px}
+.slip table{width:100%;border-collapse:collapse}
+.slip td{padding:7px 0;border-bottom:1px solid var(--line)}
+.slip td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.slip tr.sub td{font-weight:700}
+.slip tr.tot td{font-weight:800;font-size:20px;border-bottom:0;padding-top:12px;color:var(--red)}
+.sl-f{font-size:12px;color:#B0B8C1;margin-top:10px;text-align:right}
+.stairs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;align-items:end}
+.st{background:var(--bg);border-radius:20px;padding:22px}
+.st:nth-child(1){min-height:200px}.st:nth-child(2){min-height:240px}.st:nth-child(3){min-height:280px}.st:nth-child(4){min-height:320px}
+.st.hi{background:var(--red);color:#fff}
+.st .sn{font-size:14px;font-weight:800;color:var(--red);margin-bottom:8px}
+.st.hi .sn{color:#FFD7D9}
+.st h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.st p{font-size:16px;line-height:1.55;color:#4E5968}
+.st.hi p{color:#FFE9EA}
 @media print{.viewer,.tap-hint{display:none!important}}
 .slide-wrap{cursor:zoom-in}
 @media print{
@@ -355,17 +412,85 @@ ul.pts b{font-weight:700}
   </div>
 <span class="pg">15</span></div></section>
 
-<!-- 16 다음 -->
+<!-- 16 대조표 -->
 <section class="slide-wrap"><div class="slide">
-  <div class="eyebrow">다음 단계</div>
-  <h2>아직 안 만든 것</h2>
-  <div class="next">
-    <div class="box"><h3>연동 · 자동화</h3><ul><li>POS · 카드 · 배달앱 매출 자동으로 가져오기</li><li>영수증 사진 글자 읽기(OCR)</li><li>은행별 일괄이체 양식</li></ul></div>
-    <div class="box"><h3>메뉴 2~5번</h3><ul><li>물류 (로스율 · 재고 · POS)</li><li>인건비 (시간대별 추천 인원)</li><li>세금 · 거래처 관리</li></ul></div>
-    <div class="box"><h3>소통</h3><ul><li>공지</li><li>점주 월간 리포트 (매출 올리는 AI 제안)</li><li>최종 사용자 페이지 (레시피 · 매뉴얼 · AI 상담)</li></ul></div>
-    <div class="box" style="background:var(--red-l)"><h3>실제 사용 준비</h3><ul><li>실제 서버 연결 · 계정 발급</li><li>시범 매장 2곳 실데이터로 테스트</li><li>대표님 · 이사님 확인 후 진행</li></ul></div>
+  <div class="eyebrow">대표님 기능 목록과 대조</div>
+  <h2>1번 매장관리는 거의 다 들어가 있어요</h2>
+  <div class="chk">
+    <div class="col done"><h3><span class="dot g"></span>만든 것</h3>
+      <ul><li>등급: 본사 · 점장 · 매니저</li><li>매입 합계 · 매출 합계 누적</li><li>직원 등록 · 중간 수정 · 급여 책정</li><li>휴무일 · 휴무 직원 자동 계산</li><li>스케줄 관리 · 수정</li><li>월 인건비 자동 계산 · 확정</li><li>매월 물류비</li><li>공과금 예산 · 확정</li><li>영수증 등록 · 지출 합계 자동</li><li>현금 입금액 (시재 확인)</li><li>재고 파악 · 재고 금액 · 전재고</li><li>매장 사진 등록</li><li>매월 1일 초기화</li></ul></div>
+    <div class="col todo"><h3><span class="dot r"></span>아직 안 만든 것</h3>
+      <ul><li><b>1번 안:</b> AI QSCV 점검, 네이버 리뷰 모아보기</li><li><b>2. 물류:</b> 로스율, 재고 자동 차감, POS 연동</li><li><b>3. 인건비:</b> 시간대별 매출 · 객수로 추천 인원</li><li><b>4. 세금:</b> 부가세 · 원천세 자료, 세무사 전달</li><li><b>5. 거래처:</b> 거래처 · 단가 · 미수 관리</li><li><b>최종 사용자 페이지:</b> 레시피, 주방 · 홀 매뉴얼, 본사 매뉴얼, AI 상담, 세금 · QSCV, 초보 사장 · 직원 기본 상식</li></ul></div>
+    <div class="col add"><h3><span class="dot y"></span>목록에 없어서 더 넣으면 좋을 것</h3>
+      <ul><li>알바 급여명세서 PDF 한 번에</li><li>매장 월간 리포트 (Gold · Green · Red)</li><li>공지 · 본사 전달사항 (읽음 확인)</li><li>배달앱 매출 · 수수료 정리</li><li>근로계약서 · 보건증 만료 알림</li><li>오픈 · 마감 체크리스트</li></ul></div>
   </div>
 <span class="pg">16</span></div></section>
+
+<!-- 17 월간 리포트 -->
+<section class="slide-wrap"><div class="slide">
+  <div class="row" style="margin-top:0;gap:48px">
+    <div class="text" style="justify-content:center">
+      <div class="eyebrow">추가 제안 ① · 매장 월간 리포트</div>
+      <h2>"우리 매장은 지금<br>어느 수준인지" 매달 알려줘요</h2>
+      <ul class="pts" style="margin-top:20px">
+        <li>매달 1일, 점장 · 매니저에게 지난달 리포트가 와요.</li>
+        <li>전체 매장 중 <b>상위 몇 %</b>인지, 상태를 <b>Gold · Green · Red</b>로 보여줘요.</li>
+        <li>매출 · 인건비율 · 물류비율 · 리뷰 · QSCV를 다른 매장과 비교해요.</li>
+        <li><b>"이게 필요해요"</b>를 콕 집어 알려줘요. 고치면 돈을 더 버는 순서대로요.</li>
+      </ul>
+      <div class="lv"><span class="lvb gold">Gold</span>상위 20%<span class="lvb green">Green</span>기준 충족<span class="lvb red">Red</span>기준 미달 · 하위 20%</div>
+    </div>
+    <div class="report">
+      <div class="rp-top"><div><div class="rp-k">11월 리포트 · 예시</div><div class="rp-n">본가전주옥 신정역점</div></div><span class="lvb green big">GREEN</span></div>
+      <div class="rp-rank"><b>상위 34%</b><span>전체 32개 매장 중 11위</span><div class="bar"><i style="width:66%"></i></div></div>
+      <div class="rp-grid">
+        <div><span>매출</span><b>4,128만</b><em class="up">전월 +3.1%</em></div>
+        <div><span>인건비율</span><b>36.2%</b><em class="dn">기준 30%</em></div>
+        <div><span>물류비율</span><b>31.0%</b><em class="ok">평균 수준</em></div>
+        <div><span>네이버 리뷰</span><b>4.3</b><em class="dn">평균 4.6</em></div>
+      </div>
+      <div class="rp-need"><div class="rp-k">이게 필요해요</div>
+        <ol><li><b>화 · 수 15~17시 1명 줄이기</b><span>손님이 적은 시간이에요. 월 약 70만 원 아껴요.</span></li>
+        <li><b>평일 점심 세트 메뉴</b><span>점심 매출이 비슷한 매장보다 12% 낮아요.</span></li>
+        <li><b>리뷰 답글 · 리뷰 이벤트</b><span>4.5를 넘으면 상위 20%(Gold)에 들 수 있어요.</span></li></ol></div>
+    </div>
+  </div>
+<span class="pg">17</span></div></section>
+
+<!-- 18 급여명세서 + 시스템 -->
+<section class="slide-wrap"><div class="slide">
+  <div class="row" style="margin-top:0;gap:48px">
+    <div class="text" style="justify-content:center">
+      <div class="eyebrow">추가 제안 ② · 알바 급여명세서</div>
+      <h2>급여명세서까지<br>버튼 한 번에 끝내요</h2>
+      <ul class="pts" style="margin-top:20px">
+        <li>월 인건비를 확정하면 <b>직원별 급여명세서 PDF</b>가 한 번에 만들어져요.</li>
+        <li>근무일 · 휴무 · 결근 · 대체 근무, 3.3% 또는 4대보험 공제가 그대로 들어가요.</li>
+        <li>묶음 파일로 받거나, 직원이 앱의 내 출근부에서 자기 것만 내려받아요.</li>
+        <li>일괄이체 엑셀과 같은 숫자라 틀릴 일이 없어요.</li>
+      </ul>
+    </div>
+    <div class="slip">
+      <div class="sl-h"><b>급여명세서</b><span>2026년 11월 · 예시</span></div>
+      <div class="sl-who"><div><span>이름</span><b>김알바</b></div><div><span>매장</span><b>전주가 강서구청점</b></div><div><span>근무</span><b>26일 · 휴무 4일</b></div></div>
+      <table><tr><td>책정 급여</td><td>2,400,000</td></tr><tr><td>하루치 (÷30)</td><td>80,000</td></tr><tr><td>대체 근무 +1일</td><td>+80,000</td></tr><tr><td>결근 −1일</td><td>−80,000</td></tr><tr class="sub"><td>세전 합계</td><td>2,400,000</td></tr><tr><td>사업소득세 3.3%</td><td>−79,200</td></tr><tr class="tot"><td>실지급액</td><td>2,320,800원</td></tr></table>
+      <div class="sl-f">이플리션 매장 관리 프로그램에서 자동 작성</div>
+    </div>
+  </div>
+<span class="pg">18</span></div></section>
+
+<!-- 19 다음 단계 -->
+<section class="slide-wrap"><div class="slide">
+  <div class="eyebrow">앞으로</div>
+  <h2>적는 프로그램에서, 돈을 더 벌게 돕는 시스템으로</h2>
+  <div class="stairs">
+    <div class="st"><div class="sn">지금</div><h3>기록 · 정산 자동</h3><p>시제노트 · 출근부 · 월말 정산 · 일괄이체 엑셀</p></div>
+    <div class="st"><div class="sn">다음</div><h3>실제 사용 시작</h3><p>실제 서버 연결 · 계정 발급, 시범 매장 2곳 실데이터, 급여명세서 PDF, 공지</p></div>
+    <div class="st"><div class="sn">그다음</div><h3>자동으로 모으기</h3><p>POS · 카드 · 배달앱 매출, 영수증 글자 읽기, 거래처 · 물류 · 로스율, 세금 자료</p></div>
+    <div class="st hi"><div class="sn">목표</div><h3>매장을 키우는 시스템</h3><p>월간 리포트 Gold · Green · Red, 시간대별 추천 인원, AI QSCV · 리뷰 분석, AI 상담 · 매뉴얼</p></div>
+  </div>
+  <div class="note" style="margin-top:22px">순서와 일정은 대표님 · 이사님과 정해요. 가맹점에는 일부 기능부터 열고, 무료 · 유료 버전은 버전마다 같이 정해요.</div>
+<span class="pg">19</span></div></section>
 
 </main>
 <script>
