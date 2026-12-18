@@ -179,7 +179,7 @@ async function dec(buf){
   return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, key, u.slice(12));
 }
 async function getBin(name){
-  const r = await fetch('/ppt/files/' + name, {cache:'force-cache'});
+  const r = await fetch('/ppt/files/' + name + (name === 'data.bin' ? '?v=' + Date.now() : ''), {cache: name === 'data.bin' ? 'no-store' : 'force-cache'});
   if(!r.ok) throw new Error('fetch ' + name);
   return dec(await r.arrayBuffer());
 }
