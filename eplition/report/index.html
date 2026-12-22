@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>이플리션 12월 작업 보고</title>
+<meta property="og:title" content="이플리션 12월 작업 보고">
+<meta property="og:description" content="12/17 업무 시작 이후 만든 것과 다음 단계 · 김사라 팀장">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+html,body{margin:0;background:#2A2A30}
+body{padding:24px 16px 64px;box-sizing:border-box}
+.deck{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.frame{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.scaler{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.scaler>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+:root{--dark:#17171C;--light:#FAF8F5;--alt:#F1EEEA;--red:#F43940;--redtext:#D0262F;--body:#4A4A52;--mute:#6B6B73;--line:#DDD8D2}
+section{padding:128px;box-sizing:border-box;font-family:'Noto Sans KR',Arial,sans-serif;background:var(--light);color:var(--dark);display:flex;flex-direction:column;word-break:keep-all}
+section.alt{background:var(--alt)}
+section.dark{background:var(--dark);color:#F5F2EE}
+section.redbg{background:#C8102E;color:#FFFDFB}
+.eyebrow{font-size:28px;font-weight:700;color:var(--redtext);margin:0 0 20px;letter-spacing:0.02em}
+section.dark .eyebrow{color:#FF7A80}
+h1{font-size:96px;font-weight:900;line-height:1.15;margin:0}
+h2{font-size:72px;font-weight:700;line-height:1.2;margin:0 0 48px}
+h3{font-size:38px;font-weight:700;margin:0 0 12px;line-height:1.3}
+p{font-size:32px;line-height:1.55;margin:0;color:var(--body)}
+section.dark p{color:#C9C4BE}
+.lead{font-size:36px;line-height:1.5;color:var(--body)}
+.sub{font-size:32px;color:#C9C4BE;margin-top:40px}
+.meta{font-size:26px;color:#9C968F;position:absolute;left:128px;bottom:96px;width:1664px}
+.nums{display:flex;gap:32px;flex:1;align-items:stretch}
+.num{flex:1;background:#FFFFFF;border-radius:28px;padding:48px 40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.num .big{font-size:120px;font-weight:900;color:var(--red);line-height:1;margin:0}
+.num .big span{font-size:44px;color:var(--dark);font-weight:700}
+.num .lbl{font-size:30px;font-weight:700;color:var(--dark);margin:24px 0 8px}
+.num .desc{font-size:26px;color:var(--mute)}
+.tl{display:flex;gap:0;flex:1}
+.day{flex:1;border-top:6px solid var(--line);padding:32px 32px 0 0;box-sizing:border-box}
+.day.on{border-top-color:var(--red)}
+.day .d{font-size:56px;font-weight:900;margin:0 0 8px;color:var(--dark)}
+.day .t{font-size:30px;font-weight:700;color:var(--redtext);margin:0 0 24px}
+.day ul{margin:0;padding-left:28px}
+.day li{font-size:30px;line-height:1.5;color:var(--body);margin-bottom:10px}
+table{border-collapse:collapse;width:100%}
+th{font-size:26px;text-align:left;color:var(--mute);font-weight:700;padding:0 24px 16px 0;border-bottom:2px solid var(--dark)}
+td{font-size:30px;padding:22px 24px 18px 0;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top;line-height:1.45}
+td.k{font-weight:700;color:var(--dark);width:320px;font-size:32px}
+.roles{display:flex;gap:32px}
+.role{flex:1;background:#FFFFFF;border-radius:28px;padding:52px 44px;box-sizing:border-box}
+.role .tag{display:inline-block;font-size:28px;font-weight:700;color:#FFFDFB;background:var(--dark);border-radius:999px;padding:6px 20px;margin:0 0 24px}
+.role.main .tag{background:var(--red)}
+.role ul{margin:0;padding-left:28px}
+.role li{font-size:31px;line-height:1.5;color:var(--body);margin-bottom:16px}
+.shots{display:flex;gap:56px;align-items:flex-start}
+.shot{display:flex;flex-direction:column;gap:20px;width:400px}
+.shot img{width:400px;height:560px;object-fit:cover;object-position:top;border-radius:28px;border:2px solid var(--line);background:#FFFFFF}
+.shot p{font-size:26px;color:var(--mute)}
+.shot h3{font-size:32px;margin:0}
+.split{display:flex;gap:80px;align-items:flex-start}
+.split .text{flex:1}
+.split .text h3{margin-top:40px}
+.split .text h3:first-child{margin-top:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1}
+.card{background:#FFFFFF;border-radius:24px;padding:40px 48px;box-sizing:border-box}
+section.alt .card{background:#FBFAF8}
+.card p{font-size:30px}
+.phase{display:flex;gap:28px}
+.ph{flex:1;border-radius:24px;padding:44px 36px;box-sizing:border-box;background:#FFFFFF}
+.ph .t{font-size:30px;font-weight:700;color:var(--redtext);margin-bottom:12px}
+.ph ul{margin:0;padding-left:26px}
+.ph li{font-size:30px;line-height:1.5;color:var(--body);margin-bottom:14px}
+.asks{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.ask{display:flex;gap:40px;align-items:baseline;border-top:1px solid rgba(255,253,251,0.45);padding:40px 0}
+.ask .n{font-size:56px;font-weight:900;width:60px;color:#FFFDFB}
+.ask h3{font-size:42px;color:#FFFDFB;margin:0 0 8px}
+.ask p{font-size:32px;color:#FFF1EF}
+section.redbg h2{color:#FFFDFB}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.num,.day,.role,.shot,.card,.ph,.ask{animation:rise .6s ease-out both}
+.num:nth-child(2),.day:nth-child(2),.role:nth-child(2),.shot:nth-child(2),.card:nth-child(2),.ph:nth-child(2),.ask:nth-child(2){animation-delay:.12s}
+.num:nth-child(3),.day:nth-child(3),.role:nth-child(3),.shot:nth-child(3),.card:nth-child(3),.ph:nth-child(3),.ask:nth-child(3){animation-delay:.24s}
+.num:nth-child(4),.day:nth-child(4),.shot:nth-child(4),.card:nth-child(4),.ph:nth-child(4){animation-delay:.36s}
+.card:nth-child(5){animation-delay:.48s}.card:nth-child(6){animation-delay:.6s}
+
+.cards .card{display:flex;flex-direction:column;justify-content:center}
+.manualcards{grid-template-columns:1fr 1fr}
+.shots{gap:40px}
+.shots .shot{width:360px}
+.shots .shot img{width:360px;height:520px}
+
+*{animation:none!important}
+.app-link{display:block;max-width:1280px;margin:28px auto 0;text-align:center;font-family:'Noto Sans KR',sans-serif;color:#F5F2EE;font-size:16px}
+.app-link a{color:#FF8A8F;font-weight:700}
+@media (max-width:600px){body{padding:12px 8px 48px}.deck{gap:12px}.frame{border-radius:6px}}
+</style>
+</head>
+<body>
+<main class="deck">
+<div class="frame"><div class="scaler"><section id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">이플리션 · 전주가 · 본가전주옥</p>
+<h1>이플리션 12월 작업 보고</h1>
+<p class="sub">2026년 12월 17일 업무 시작 이후 만든 것과 다음 단계</p>
+<p class="meta">김사라 팀장 · 2026.12.22</p>
+
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="summary">
+<p class="eyebrow">한눈에 보기</p>
+<h2>5일 동안 기획부터 돌아가는 프로그램까지</h2>
+<div class="nums">
+<div class="num"><p class="big">12/17</p><div><p class="lbl">업무 시작일</p><p class="desc">회의 다음 날부터 바로 시작</p></div></div>
+<div class="num"><p class="big">6<span>개</span></p><div><p class="lbl">기획·운영 문서</p><p class="desc">사업 기획서, 업무 합의서, 앱 기획서, UI/UX 플로우, AX 로드맵, 마일스톤 페이지</p></div></div>
+<div class="num"><p class="big">1<span>개</span></p><div><p class="lbl">실제로 써볼 수 있는 프로그램</p><p class="desc">매장관리 프로그램 시안 (본사·점장·매니저)</p></div></div>
+<div class="num"><p class="big">20<span>장</span></p><div><p class="lbl">프로그램 설명서</p><p class="desc">웹 설명서 + PDF + 시연 영상</p></div></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="timeline" class="alt">
+<p class="eyebrow">진행 기록</p>
+<h2>날짜별로 한 일</h2>
+<div class="tl">
+<div class="day on"><p class="d">12/17</p><p class="t">방향 잡기</p><ul><li>회의 내용으로 사업 기획서 작성</li><li>업무 합의서 초안</li><li>마일스톤 페이지 제작·공개 (thesarakims.com)</li></ul></div>
+<div class="day on"><p class="d">12/18</p><p class="t">매장관리 설계·제작</p><ul><li>매장관리 회의 반영 앱 기획서</li><li>UI/UX 화면 흐름</li><li>AX 로드맵</li><li>시제노트·수입지출내역서 양식에 맞춘 프로그램 1차</li></ul></div>
+<div class="day on"><p class="d">12/19</p><p class="t">대표님 피드백 반영</p><ul><li>등급 3개(본사·점장·매니저)로 정리</li><li>점장 최종 승인·결산, 공지, 급여 명세</li><li>이플리션 로고·디자인 다듬기</li><li>설명서 20장 + 시연 영상</li></ul></div>
+<div class="day on"><p class="d">12/21</p><p class="t">정리·공유</p><ul><li>성과 정리 (이 자료)</li><li>프로그램 웹 링크 공유</li></ul></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="docs">
+<p class="eyebrow">기획·운영 문서</p>
+<h2>사업을 굴릴 문서 6개</h2>
+<table>
+<tr><th>문서</th><th>내용</th></tr>
+<tr><td class="k">사업 기획서</td><td>브랜드 3개와 5개 사업 라인(리뉴얼·SNS, 가맹점 SNS 관리, 전주가몰, 전주집, 이플리션 사이트 사업)</td></tr>
+<tr><td class="k">업무 합의서</td><td>직함(팀장), 업무 범위, 매장관리 프로그램 권리(사라·이플리션 공동) 정리</td></tr>
+<tr><td class="k">앱 기획서</td><td>권한 단계, 시제노트 대체, 인력·물류·재무, 단계별 승인 흐름</td></tr>
+<tr><td class="k">UI/UX 플로우</td><td>등급별 화면 흐름과 화면 구성</td></tr>
+<tr><td class="k">AX 로드맵</td><td>법인 AI·SNS 계정, 서버, 결제·재무 역할 등 AI 전환 순서</td></tr>
+<tr><td class="k">마일스톤 페이지</td><td>대표님·이사님과 보는 단계별 진행표와 회의록 (thesarakims.com/이플리션)</td></tr>
+</table>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="app" class="alt">
+<p class="eyebrow">매장관리 프로그램</p>
+<h2>종이 시제노트와 엑셀 결산을 앱 하나로</h2>
+<div class="roles">
+<div class="role"><p class="tag">매니저</p><ul><li>오늘 안 한 일부터 보이는 홈</li><li>일일보고 작성 (매출·매입·지출·현금 시재)</li><li>내 출근부, 이번 달 번 돈, 급여 명세</li></ul></div>
+<div class="role main"><p class="tag">점장 · 가맹점주</p><ul><li>일일보고 최종 승인·반려</li><li>스케줄·인건비 확정, 공과금, 재고</li><li>월말 결산 자동 + 결산 엑셀, 일괄이체 엑셀</li></ul></div>
+<div class="role"><p class="tag">본사</p><ul><li>전 매장 매출·비용·이익 대시보드</li><li>계정 발급·관리</li><li>본사 공지 (공지·레시피·신메뉴·이벤트)</li></ul></div>
+</div>
+<p style="margin-top:48px;font-size:32px">파일럿 매장: 전주가 강서구청점(직영), 본가전주옥 신정역점(가맹)</p>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="app-store">
+<p class="eyebrow">매장 화면</p>
+<h2>매장에서는 해야 할 일만 보이게</h2>
+<div class="shots">
+<div class="shot"><img loading="lazy" src="img/sm_home.jpg" alt="점장 홈 화면: 오늘 안 한 일 목록과 진행률"><h3>점장 홈</h3><p>오늘 안 한 일과 진행률</p></div>
+<div class="shot"><img loading="lazy" src="img/reports.jpg" alt="일일보고 조회 화면: 날짜별 총매출과 승인 상태"><h3>일일보고</h3><p>날짜별 매출과 승인 상태</p></div>
+<div class="shot"><img loading="lazy" src="img/mgr_att.jpg" alt="매니저 출근부 화면: 이번 달 번 돈과 출근 달력"><h3>내 출근부</h3><p>출근할 때마다 번 돈이 쌓임</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px;padding-top:8px"><h3>현장 양식 그대로</h3><p>시제노트 7칸(포스 매출, 매입, 지출, 휴무, 현금 시재)을 그대로 옮겼어요.</p><p>현금이 안 맞으면 차이 이유를 적어야 제출돼요.</p></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="app-settle" class="alt">
+<p class="eyebrow">월말 결산</p>
+<h2>한 달 숫자가 자동으로 모여 결산까지</h2>
+<div class="split">
+<div class="shot"><img loading="lazy" src="img/settle.jpg" alt="월말 정산 화면: 수입지출내역서 요약과 결산 엑셀, 일괄이체 엑셀 버튼"></div>
+<div class="text">
+<h3>수입지출내역서 자동 작성</h3><p>총매출과 실매출(입금액), 인건비·운영비·고정비·공과금·물류비를 매출 대비 %로 보여줘요.</p>
+<h3>엑셀 두 개 바로 받기</h3><p>결산 엑셀과 거래처 결제용 일괄이체 엑셀을 버튼 하나로 받아요.</p>
+<h3>인건비 자동 계산</h3><p>스케줄과 휴무로 월 인건비를 계산하고 점장이 확정해요. 매월 1일에는 누계만 0부터 다시 시작해요.</p>
+</div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="app-hq">
+<p class="eyebrow">본사 화면</p>
+<h2>전 매장 숫자를 한 화면에서</h2>
+<div class="split">
+<div class="shot"><img loading="lazy" src="img/hq.jpg" alt="본사 전 매장 현황 화면: 매출, 물류비, 인건비, 영업이익과 매장별 현황"></div>
+<div class="text">
+<h3>매출 · 물류비 · 인건비 · 영업이익</h3><p>기간별로 전 매장 합계와 매출 대비 비율을 봐요.</p>
+<h3>매장별 현황</h3><p>매장마다 매출, 전월 대비, 일평균을 표로 비교해요.</p>
+<h3>계정과 공지</h3><p>점장·매니저 계정을 발급하고, 첫 로그인 때 비밀번호를 바꾸게 해요. 본사 공지는 읽음 표시까지 확인돼요.</p>
+</div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="tech" class="alt">
+<p class="eyebrow">만든 방식</p>
+<h2>작게 시작해서 그대로 키울 수 있는 구조</h2>
+<div class="cards">
+<div class="card"><h3>승인 규칙은 서버에서</h3><p>누가 무엇을 보고 승인할 수 있는지 데이터베이스가 직접 막아요. 휴대폰·PC 모두 링크로 열려요.</p></div>
+<div class="card"><h3>낮은 운영 비용</h3><p>GitHub, Cloudflare, Supabase로 구성해 초기에는 무료~저비용으로 운영할 수 있어요.</p></div>
+<div class="card"><h3>지금은 시안 모드</h3><p>공유 링크는 예시 데이터로 돌아가요. 실제 매장 데이터는 아직 넣지 않았어요.</p></div>
+<div class="card"><h3>권리와 판매</h3><p>프로그램은 사라 팀장·이플리션 공동 소유로 합의했고, 가맹점용 무료·유료 버전으로 나눌 수 있게 만들었어요.</p></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="manual">
+<p class="eyebrow">설명서와 시연</p>
+<h2>누구나 따라 할 수 있게 설명서까지</h2>
+<div class="cards">
+<div class="card"><h3>웹 설명서 20장</h3><p>thesarakims.com/이플리션/매장관리프로그램 에서 휴대폰으로 바로 볼 수 있어요.</p></div>
+<div class="card"><h3>PDF 설명서</h3><p>인쇄하거나 매장에 전달할 수 있는 버전이에요.</p></div>
+<div class="card"><h3>시연 영상</h3><p>로그인부터 일일보고, 승인, 결산까지 35초 영상으로 보여줘요.</p></div>
+<div class="card"><h3>바로 써보기</h3><p>프로그램 링크에서 본사·점장·매니저 버튼을 눌러 등급별로 직접 둘러볼 수 있어요.</p></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="next" class="alt">
+<p class="eyebrow">다음 단계</p>
+<h2>파일럿 매장 실사용부터 차례로</h2>
+<div class="phase" style="flex:1">
+<div class="ph"><p class="t">지금 바로</p><ul><li>대표님 검토 후 실서버 배포</li><li>파일럿 2개 매장 계정 발급</li><li>실제 데이터로 한 달 운영</li></ul></div>
+<div class="ph"><p class="t">1차 보완</p><ul><li>알바 급여명세서 PDF</li><li>점주 월간 리포트 (순위·개선점)</li><li>은행별 일괄이체 양식</li></ul></div>
+<div class="ph"><p class="t">2차</p><ul><li>물류: 로스율, 재고 자동 계산, POS 연동</li><li>인건비: 시간대별 추천 인원</li><li>거래처 단가·미지급 관리</li></ul></div>
+<div class="ph"><p class="t">3차</p><ul><li>세무사 전달 자료 자동 정리</li><li>AI QSCV, 네이버 리뷰</li><li>직원용 매뉴얼·AI 상담</li></ul></div>
+</div>
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="ask" class="redbg">
+<p class="eyebrow" style="color:#FFE3E1">확인 부탁드릴 것</p>
+<h2>계속 속도 내서 진행하려면</h2>
+<div class="asks">
+<div class="ask"><p class="n">1</p><div><h3>업무 시작일 12/17로 확정</h3><p>회의 다음 날부터 위 작업을 진행했어요. 합의한 조건을 12/17부터 적용해 주세요.</p></div></div>
+<div class="ask"><p class="n">2</p><div><h3>12월분 정산 시기</h3><p>12월은 12/17부터 일한 날만큼 계산해서, 이번 주에 먼저 받을 수 있을지 여쭤봐요.</p></div></div>
+<div class="ask"><p class="n">3</p><div><h3>업무 경비는 따로</h3><p>교통비, AI 구독료처럼 일하며 쓰는 비용은 정리해서 따로 청구할게요.</p></div></div>
+</div>
+</section>
+</div></div>
+</main>
+<p class="app-link">매장관리 프로그램 직접 써보기 → <a href="/eplition/app/">thesarakims.com/eplition/app</a></p>
+<script>
+function fit(){document.querySelectorAll('.frame').forEach(function(f){f.firstElementChild.style.transform='scale('+(f.clientWidth/1920)+')'})}
+addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
