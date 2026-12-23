@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>매장관리 앱 기획 요약 · 이플리션</title>
+<meta property="og:title" content="매장관리 앱 기획 요약"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:#2B2B30;font-family:Pretendard,-apple-system,system-ui,sans-serif;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #EFEDEA;z-index:5}
+.top .in{max-width:820px;margin:0 auto;padding:12px 24px;font-size:14px;color:#7A7670;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top a{color:#7A7670;text-decoration:none}.top a:hover{color:#2B2B30}
+main{max-width:820px;margin:0 auto;padding:48px 24px 96px}
+.icon{font-size:44px;line-height:1;margin-bottom:12px}
+h1{font-size:36px;line-height:1.25;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.props{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:15px;padding:0 0 24px;margin:0 0 28px;border-bottom:1px solid #EFEDEA}
+.props dt{color:#8F8A83}.props dd{margin:0}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:4px;background:#FDECEC;color:#C8232C;margin-right:6px}
+.tag.g{background:#F1F0EE;color:#55524D}
+.callout{display:flex;gap:12px;background:#F7F6F3;border-radius:8px;padding:16px 18px;margin:0 0 28px;font-size:17px;line-height:1.65}
+.callout .e{font-size:20px;line-height:1.5}
+h2{font-size:24px;margin:40px 0 12px;font-weight:700;letter-spacing:-0.02em}
+h3{font-size:18px;margin:24px 0 8px;font-weight:700}
+p,li{font-size:17px;line-height:1.7}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin:2px 0}
+b{font-weight:700}
+.tbl{overflow-x:auto;margin:8px 0 16px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{border:1px solid #EAE8E4;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:#F7F6F3;font-weight:600;color:#55524D}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 16px}
+.card{border:1px solid #EAE8E4;border-radius:10px;padding:16px}
+.card .k{font-size:13px;color:#C8232C;font-weight:700;margin-bottom:4px}
+.card p{font-size:15px;margin:0}
+.card h3{margin:0 0 6px;font-size:17px}
+.note{font-size:14px;color:#8F8A83;margin-top:32px;border-top:1px solid #EFEDEA;padding-top:16px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.next a{flex:1;min-width:200px;border:1px solid #EAE8E4;border-radius:10px;padding:14px 16px;text-decoration:none;color:#2B2B30;font-size:15px}
+.next a span{display:block;font-size:13px;color:#8F8A83;margin-bottom:2px}
+.next a:hover{background:#F7F6F3}
+a.in{color:#C8232C;text-decoration:none;border-bottom:1px solid rgba(200,35,44,.35)}
+@media (max-width:600px){main{padding:32px 18px 72px}h1{font-size:28px}.icon{font-size:36px}h2{font-size:21px}p,li{font-size:16px}.props{grid-template-columns:90px 1fr;font-size:14px}}
+</style></head>
+<body><div class="top"><div class="in"><a href="../../">이플리션 12월 작업 보고</a><span>/</span><span>매장관리 앱 기획 요약</span></div></div>
+<main><div class="icon">📱</div><h1>매장관리 앱 기획 요약</h1>
+<dl class="props"><dt>구분</dt><dd><span class="tag">앱 기획</span><span class="tag g">대표님 보고용 요약</span></dd><dt>작성</dt><dd>김사라 팀장</dd><dt>날짜</dt><dd>2026.12.23</dd></dl>
+<div class="callout"><span class="e">💡</span><div>매장이 하루 매출·지출·근무를 앱에 한 번만 입력하면, 사무실이 옮겨 적고 계산하던 일이 자동으로 끝나게 합니다. 1차 목표는 <b>월말 결산이 자동으로 나오고, 결제할 금액을 엑셀 한 장으로 받아 은행에서 일괄 이체</b>하는 것입니다.</div></div>
+
+<h2>왜 필요한가</h2>
+<p>지금은 매장이 쓴 시제노트를 사무실이 다시 옮겨 적고 통장과 대조하느라, 월말 결산에 여러 사람이 이틀 정도 매달립니다. 자주 생기는 문제는 이렇습니다.</p>
+<ul>
+<li>휴무·대체 근무를 전화로만 알려 급여가 틀려도 찾기 어려움</li>
+<li>알바 시간, 매장 카드 사용 내역이 노트에 빠짐</li>
+<li>거래처 월 누적 금액을 손으로 더하다 자주 틀림</li>
+<li>보고가 문서·카톡·전화로 흩어져 기록이 남지 않음</li>
+</ul>
+<h2>누가 무엇을 하나</h2>
+<div class="tbl"><table><tr><th>등급</th><th>하는 일</th></tr><tr><td>본사</td><td>전 매장 숫자를 한 화면에서 보기, 계정 발급·관리, 본사 공지(공지·레시피·신메뉴·이벤트)</td></tr><tr><td>점장 (가맹은 점주)</td><td>일일보고 최종 승인·반려, 월말 결산과 결산 엑셀, 급여 이체, 직원·스케줄 관리, 매장 공지</td></tr><tr><td>매니저</td><td>일일보고 작성, 영수증 사진, 내 출근부·급여 명세 보기</td></tr></table></div>
+<p>12/19 대표님 통화에서 정한 대로, 승인과 결산은 점장이 끝내고 본사는 전 매장 숫자를 봅니다.</p>
+<h2>핵심 기능</h2>
+<div class="cards">
+<div class="card"><div class="k">1차</div><h3>일일보고</h3><p>시제노트 7칸을 그대로 옮김. 포스 총매출과 카드만 넣으면 현금이 계산되고, 현금이 안 맞으면 이유를 적어야 제출</p></div>
+<div class="card"><div class="k">1차</div><h3>인력·인건비</h3><p>스케줄을 한 번 짜면 예상 인건비가 나오고, 휴무·대체 근무만 고치면 월 급여가 자동 계산</p></div>
+<div class="card"><div class="k">1차</div><h3>물류·매입</h3><p>거래처별 주문 금액만 넣으면 월 누적과 미수금이 자동으로 쌓임</p></div>
+<div class="card"><div class="k">1차</div><h3>월말 결산</h3><p>수입지출내역서와 같은 양식으로 자동 작성, 결산 엑셀과 일괄이체 엑셀 내려받기</p></div>
+<div class="card"><div class="k">1차</div><h3>매장 비교</h3><p>매장별 매출 대비 인건비율·물류비율을 나란히 비교</p></div>
+<div class="card"><div class="k">2차 이후</div><h3>더 붙일 것</h3><p>점주 월간 리포트와 개선 제안, 리뷰 분석, QSC 사진 체크, 사내 매뉴얼·AI 상담, POS·배달앱 연동</p></div>
+</div>
+<h2>진행 방식</h2>
+<ul>
+<li>시범 매장: <b>전주가 강서구청점(직영), 본가전주옥 신정역점(가맹)</b></li>
+<li>기한을 정하지 않는 장기 프로젝트로, 쓰면서 고치고 기능을 조금씩 붙입니다.</li>
+<li>가맹점에는 기능 일부를 먼저 열고, 이후 무료·유료 버전으로 나눌 수 있게 만듭니다.</li>
+</ul>
+<p><a class="in" href="/eplition/app/">프로그램 시안 직접 써보기 ↗</a> · <a class="in" href="../flow/">화면 흐름 요약</a></p>
+
+<p class="note">내부 작업 문서를 대표님 보고용으로 줄인 요약입니다. 자세한 원본은 주간 미팅에서 함께 볼 수 있어요.</p>
+<div class="next"><a href="../business/"><span>← 이전 문서</span>사업 기획 요약</a><a href="../flow/" style="text-align:right"><span>다음 문서 →</span>화면 흐름 요약</a></div></main></body></html>

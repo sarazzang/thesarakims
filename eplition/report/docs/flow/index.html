@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>화면 흐름 요약 · 이플리션</title>
+<meta property="og:title" content="화면 흐름 요약"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:#2B2B30;font-family:Pretendard,-apple-system,system-ui,sans-serif;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #EFEDEA;z-index:5}
+.top .in{max-width:820px;margin:0 auto;padding:12px 24px;font-size:14px;color:#7A7670;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top a{color:#7A7670;text-decoration:none}.top a:hover{color:#2B2B30}
+main{max-width:820px;margin:0 auto;padding:48px 24px 96px}
+.icon{font-size:44px;line-height:1;margin-bottom:12px}
+h1{font-size:36px;line-height:1.25;margin:0 0 20px;font-weight:800;letter-spacing:-0.03em}
+.props{display:grid;grid-template-columns:110px 1fr;gap:8px 16px;font-size:15px;padding:0 0 24px;margin:0 0 28px;border-bottom:1px solid #EFEDEA}
+.props dt{color:#8F8A83}.props dd{margin:0}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:4px;background:#FDECEC;color:#C8232C;margin-right:6px}
+.tag.g{background:#F1F0EE;color:#55524D}
+.callout{display:flex;gap:12px;background:#F7F6F3;border-radius:8px;padding:16px 18px;margin:0 0 28px;font-size:17px;line-height:1.65}
+.callout .e{font-size:20px;line-height:1.5}
+h2{font-size:24px;margin:40px 0 12px;font-weight:700;letter-spacing:-0.02em}
+h3{font-size:18px;margin:24px 0 8px;font-weight:700}
+p,li{font-size:17px;line-height:1.7}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:24px}
+li{margin:2px 0}
+b{font-weight:700}
+.tbl{overflow-x:auto;margin:8px 0 16px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{border:1px solid #EAE8E4;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.55}
+th{background:#F7F6F3;font-weight:600;color:#55524D}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 16px}
+.card{border:1px solid #EAE8E4;border-radius:10px;padding:16px}
+.card .k{font-size:13px;color:#C8232C;font-weight:700;margin-bottom:4px}
+.card p{font-size:15px;margin:0}
+.card h3{margin:0 0 6px;font-size:17px}
+.note{font-size:14px;color:#8F8A83;margin-top:32px;border-top:1px solid #EFEDEA;padding-top:16px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.next a{flex:1;min-width:200px;border:1px solid #EAE8E4;border-radius:10px;padding:14px 16px;text-decoration:none;color:#2B2B30;font-size:15px}
+.next a span{display:block;font-size:13px;color:#8F8A83;margin-bottom:2px}
+.next a:hover{background:#F7F6F3}
+a.in{color:#C8232C;text-decoration:none;border-bottom:1px solid rgba(200,35,44,.35)}
+@media (max-width:600px){main{padding:32px 18px 72px}h1{font-size:28px}.icon{font-size:36px}h2{font-size:21px}p,li{font-size:16px}.props{grid-template-columns:90px 1fr;font-size:14px}}
+</style></head>
+<body><div class="top"><div class="in"><a href="../../">이플리션 12월 작업 보고</a><span>/</span><span>화면 흐름 요약</span></div></div>
+<main><div class="icon">🧭</div><h1>화면 흐름 요약</h1>
+<dl class="props"><dt>구분</dt><dd><span class="tag">UI/UX</span><span class="tag g">대표님 보고용 요약</span></dd><dt>작성</dt><dd>김사라 팀장</dd><dt>날짜</dt><dd>2026.12.23</dd></dl>
+<div class="callout"><span class="e">💡</span><div>등급마다 앱을 열었을 때 가장 먼저 해야 할 일이 보이도록 화면 순서를 짰습니다. 매장은 "오늘 안 한 일"에서 시작하고, 본사는 "전 매장 현황"에서 시작합니다.</div></div>
+
+<h2>매니저</h2>
+<ol>
+<li><b>홈</b>: 오늘 안 한 일 목록과 진행률. 다 하면 축하 화면</li>
+<li><b>일일보고</b>: 매출 → 매입 → 지출 → 근무·휴무 → 현금 시재 순서로 입력하고 제출</li>
+<li><b>내 출근부</b>: 출근한 날과 이번 달 번 돈, 급여 명세</li>
+<li><b>공지</b>: 본사·매장 공지 읽기 (안 읽은 공지는 홈에 한 줄)</li>
+</ol>
+<h2>점장 · 가맹점주</h2>
+<ol>
+<li><b>홈</b>: 오늘 안 한 일 + 매니저가 올린 보고 확인</li>
+<li><b>승인·반려</b>: 버튼 두 개. 반려하면 이유가 매니저에게 바로 감</li>
+<li><b>출근부·스케줄</b>: 직원 등록, 월 스케줄, 휴무 변경, 인건비 확정</li>
+<li><b>월말 정산</b>: 수입지출내역서, 일별 현황, 결제·계좌 탭 → 결산 엑셀과 일괄이체 엑셀</li>
+</ol>
+<h2>본사</h2>
+<ol>
+<li><b>전 매장 현황</b>: 매출, 물류비, 인건비, 영업이익과 매장별 비교표</li>
+<li><b>계정 관리</b>: 점장·매니저 계정 발급. 첫 로그인 때 비밀번호를 바꾸게 함</li>
+<li><b>본사 공지</b>: 공지·레시피·신메뉴·본사 이벤트로 나눠 올리고 읽음 여부 확인</li>
+</ol>
+<h2>디자인 원칙</h2>
+<ul>
+<li>컴퓨터를 제일 모르는 직원도 실수 없이 쓸 수 있게, 한 화면에 한 가지 일만</li>
+<li>종이 시제노트와 같은 칸 순서라 따로 배울 필요가 적음</li>
+<li>휴대폰이 기본이고, 본사 화면은 PC에서 숫자를 한눈에 보게 촘촘하게</li>
+<li>이플리션 로고 빨강을 버튼·강조색으로 통일</li>
+</ul>
+<p><a class="in" href="/eplition/app/">프로그램 시안에서 직접 눌러보기 ↗</a></p>
+
+<p class="note">내부 작업 문서를 대표님 보고용으로 줄인 요약입니다. 자세한 원본은 주간 미팅에서 함께 볼 수 있어요.</p>
+<div class="next"><a href="../app-plan/"><span>← 이전 문서</span>매장관리 앱 기획 요약</a><a href="../ax/" style="text-align:right"><span>다음 문서 →</span>AX(AI 전환) 로드맵 요약</a></div></main></body></html>
