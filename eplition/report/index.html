@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-html,body{margin:0;background:#2A2A30}
+html,body{margin:0;background:#2A2A30}html{scroll-behavior:smooth}
 body{padding:24px 16px 64px;box-sizing:border-box}
 .deck{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .frame{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
@@ -97,6 +97,10 @@ section.redbg h2{color:#FFFDFB}
 .crow .cn{font-size:48px;font-weight:900;color:#FF6B72;width:150px;flex:none;margin:0;line-height:1.1}
 .crow h3{font-size:40px;color:#F5F2EE;margin:0 0 8px}
 .crow p{font-size:30px;color:#C9C4BE;line-height:1.45}
+a.lnk{color:inherit;text-decoration:none;border-bottom:3px solid rgba(244,57,64,.55)}
+a.lnk .arr{color:var(--redtext);font-weight:700}
+section.dark a.lnk .arr{color:#FF6B72}
+.hint{font-size:26px;color:var(--mute);margin:-32px 0 24px}
 
 *{animation:none!important}
 .app-link{display:block;max-width:1280px;margin:28px auto 0;text-align:center;font-family:'Noto Sans KR',sans-serif;color:#F5F2EE;font-size:16px}
@@ -106,7 +110,7 @@ section.redbg h2{color:#FFFDFB}
 </head>
 <body>
 <main class="deck">
-<div class="frame"><div class="scaler"><section id="cover" class="dark" style="flex-direction:row;align-items:center;gap:96px">
+<div class="frame" id="cover"><div class="scaler"><section class="dark" style="flex-direction:row;align-items:center;gap:96px">
 <div style="width:700px;flex:none">
 <p class="eyebrow">이플리션 · 전주가 · 본가전주옥</p>
 <h1>이플리션<br>12월 작업 보고</h1>
@@ -114,15 +118,15 @@ section.redbg h2{color:#FFFDFB}
 <p style="font-size:28px;color:#9C968F;margin-top:72px">김사라 팀장 · 2026.12.23</p>
 </div>
 <div class="covsum">
-<div class="crow"><p class="cn">6개</p><div><h3>기획·운영 문서</h3><p>사업 기획서, 업무 합의서, 앱 기획서, UI/UX 흐름, AX 로드맵, 마일스톤 페이지</p></div></div>
-<div class="crow"><p class="cn">1개</p><div><h3>매장관리 프로그램 시안</h3><p>시제노트·결산 엑셀을 앱 하나로. 본사·점장·매니저별로 지금 써볼 수 있어요</p></div></div>
-<div class="crow"><p class="cn">20장</p><div><h3>설명서 + 시연 영상</h3><p>웹·PDF 설명서와 35초 영상</p></div></div>
-<div class="crow"><p class="cn">다음</p><div><h3>파일럿 2개 매장 실사용</h3><p>대표님 검토 후 강서구청점·신정역점에서 한 달 운영</p></div></div>
+<div class="crow"><p class="cn">6개</p><div><h3><a class="lnk" href="#docs">기획·운영 문서 <span class="arr">↓</span></a></h3><p>사업 기획서, 업무 합의서, 앱 기획서, UI/UX 흐름, AX 로드맵, 마일스톤 페이지</p></div></div>
+<div class="crow"><p class="cn">1개</p><div><h3><a class="lnk" href="https://thesarakims.com/eplition/app/">매장관리 프로그램 시안 <span class="arr">↗</span></a></h3><p>시제노트·결산 엑셀을 앱 하나로. 본사·점장·매니저별로 지금 써볼 수 있어요</p></div></div>
+<div class="crow"><p class="cn">20장</p><div><h3><a class="lnk" href="https://thesarakims.com/이플리션/매장관리프로그램/">설명서 + 시연 영상 <span class="arr">↗</span></a></h3><p>웹·PDF 설명서와 35초 영상</p></div></div>
+<div class="crow"><p class="cn">다음</p><div><h3><a class="lnk" href="#next">파일럿 2개 매장 실사용 <span class="arr">↓</span></a></h3><p>대표님 검토 후 강서구청점·신정역점에서 한 달 운영</p></div></div>
 </div>
 
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="summary">
+<div class="frame" id="summary"><div class="scaler"><section>
 <p class="eyebrow">한눈에 보기</p>
 <h2>5일 동안 기획부터 돌아가는 프로그램까지</h2>
 <div class="nums">
@@ -133,7 +137,7 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="timeline" class="alt">
+<div class="frame" id="timeline"><div class="scaler"><section class="alt">
 <p class="eyebrow">진행 기록</p>
 <h2>날짜별로 한 일</h2>
 <div class="tl">
@@ -144,21 +148,22 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="docs">
+<div class="frame" id="docs"><div class="scaler"><section>
 <p class="eyebrow">기획·운영 문서</p>
 <h2>사업을 굴릴 문서 6개</h2>
+<p class="hint">문서 이름을 누르면 바로 열려요</p>
 <table>
 <tr><th>문서</th><th>내용</th></tr>
-<tr><td class="k">사업 기획서</td><td>브랜드 3개와 5개 사업 라인(리뉴얼·SNS, 가맹점 SNS 관리, 전주가몰, 전주집, 이플리션 사이트 사업)</td></tr>
-<tr><td class="k">업무 합의서</td><td>직함(팀장), 업무 범위, 매장관리 프로그램 권리(사라·이플리션 공동) 정리</td></tr>
-<tr><td class="k">앱 기획서</td><td>권한 단계, 시제노트 대체, 인력·물류·재무, 단계별 승인 흐름</td></tr>
-<tr><td class="k">UI/UX 플로우</td><td>등급별 화면 흐름과 화면 구성</td></tr>
-<tr><td class="k">AX 로드맵</td><td>법인 AI·SNS 계정, 서버, 결제·재무 역할 등 AI 전환 순서</td></tr>
-<tr><td class="k">마일스톤 페이지</td><td>대표님·이사님과 보는 단계별 진행표와 회의록 (thesarakims.com/이플리션)</td></tr>
+<tr><td class="k"><a class="lnk" href="https://claude.ai/artifact/M5E7JaSfWEAAtAYJAUSA4M">사업 기획서 <span class="arr">↗</span></a></td><td>브랜드 3개와 5개 사업 라인(리뉴얼·SNS, 가맹점 SNS 관리, 전주가몰, 전주집, 이플리션 사이트 사업)</td></tr>
+<tr><td class="k"><a class="lnk" href="https://claude.ai/artifact/Hvu21aGfv7jM4EDScKBZoD">업무 합의서 <span class="arr">↗</span></a></td><td>직함(팀장), 업무 범위, 매장관리 프로그램 권리(사라·이플리션 공동) 정리</td></tr>
+<tr><td class="k"><a class="lnk" href="https://claude.ai/artifact/E8BMqiZ3epiEMFtvX95hiv">앱 기획서 <span class="arr">↗</span></a></td><td>권한 단계, 시제노트 대체, 인력·물류·재무, 단계별 승인 흐름</td></tr>
+<tr><td class="k"><a class="lnk" href="https://claude.ai/artifact/A1wt9THSNzZoTHERHHQg6j">UI/UX 플로우 <span class="arr">↗</span></a></td><td>등급별 화면 흐름과 화면 구성</td></tr>
+<tr><td class="k"><a class="lnk" href="https://claude.ai/artifact/92eoRoLxdNnhCtGB6cJ5Wg">AX 로드맵 <span class="arr">↗</span></a></td><td>법인 AI·SNS 계정, 서버, 결제·재무 역할 등 AI 전환 순서</td></tr>
+<tr><td class="k"><a class="lnk" href="https://thesarakims.com/이플리션/">마일스톤 페이지 <span class="arr">↗</span></a></td><td>대표님·이사님과 보는 단계별 진행표와 회의록</td></tr>
 </table>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="app" class="alt">
+<div class="frame" id="app"><div class="scaler"><section class="alt">
 <p class="eyebrow">매장관리 프로그램</p>
 <h2>종이 시제노트와 엑셀 결산을 앱 하나로</h2>
 <div class="roles">
@@ -166,10 +171,10 @@ section.redbg h2{color:#FFFDFB}
 <div class="role main"><p class="tag">점장 · 가맹점주</p><ul><li>일일보고 최종 승인·반려</li><li>스케줄·인건비 확정, 공과금, 재고</li><li>월말 결산 자동 + 결산 엑셀, 일괄이체 엑셀</li></ul></div>
 <div class="role"><p class="tag">본사</p><ul><li>전 매장 매출·비용·이익 대시보드</li><li>계정 발급·관리</li><li>본사 공지 (공지·레시피·신메뉴·이벤트)</li></ul></div>
 </div>
-<p style="margin-top:48px;font-size:32px">파일럿 매장: 전주가 강서구청점(직영), 본가전주옥 신정역점(가맹)</p>
+<p style="margin-top:48px;font-size:32px">파일럿 매장: 전주가 강서구청점(직영), 본가전주옥 신정역점(가맹) · <a class="lnk" href="https://thesarakims.com/eplition/app/">직접 써보기 <span class="arr">↗</span></a></p>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="app-store">
+<div class="frame" id="app-store"><div class="scaler"><section>
 <p class="eyebrow">매장 화면</p>
 <h2>매장에서는 해야 할 일만 보이게</h2>
 <div class="shots">
@@ -180,7 +185,7 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="app-settle" class="alt">
+<div class="frame" id="app-settle"><div class="scaler"><section class="alt">
 <p class="eyebrow">월말 결산</p>
 <h2>한 달 숫자가 자동으로 모여 결산까지</h2>
 <div class="split">
@@ -193,7 +198,7 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="app-hq">
+<div class="frame" id="app-hq"><div class="scaler"><section>
 <p class="eyebrow">본사 화면</p>
 <h2>전 매장 숫자를 한 화면에서</h2>
 <div class="split">
@@ -206,7 +211,7 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="tech" class="alt">
+<div class="frame" id="tech"><div class="scaler"><section class="alt">
 <p class="eyebrow">만든 방식</p>
 <h2>작게 시작해서 그대로 키울 수 있는 구조</h2>
 <div class="cards">
@@ -217,18 +222,18 @@ section.redbg h2{color:#FFFDFB}
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="manual">
+<div class="frame" id="manual"><div class="scaler"><section>
 <p class="eyebrow">설명서와 시연</p>
 <h2>누구나 따라 할 수 있게 설명서까지</h2>
 <div class="cards">
-<div class="card"><h3>웹 설명서 20장</h3><p>thesarakims.com/이플리션/매장관리프로그램 에서 휴대폰으로 바로 볼 수 있어요.</p></div>
+<div class="card"><h3><a class="lnk" href="https://thesarakims.com/이플리션/매장관리프로그램/">웹 설명서 20장 <span class="arr">↗</span></a></h3><p>휴대폰으로 바로 볼 수 있어요.</p></div>
 <div class="card"><h3>PDF 설명서</h3><p>인쇄하거나 매장에 전달할 수 있는 버전이에요.</p></div>
 <div class="card"><h3>시연 영상</h3><p>로그인부터 일일보고, 승인, 결산까지 35초 영상으로 보여줘요.</p></div>
-<div class="card"><h3>바로 써보기</h3><p>프로그램 링크에서 본사·점장·매니저 버튼을 눌러 등급별로 직접 둘러볼 수 있어요.</p></div>
+<div class="card"><h3><a class="lnk" href="https://thesarakims.com/eplition/app/">바로 써보기 <span class="arr">↗</span></a></h3><p>본사·점장·매니저 버튼을 눌러 등급별로 직접 둘러볼 수 있어요.</p></div>
 </div>
 </section>
 </div></div>
-<div class="frame"><div class="scaler"><section id="next" class="alt">
+<div class="frame" id="next"><div class="scaler"><section class="alt">
 <p class="eyebrow">다음 단계</p>
 <h2>파일럿 매장 실사용부터 차례로</h2>
 <div class="phase" style="flex:1">
@@ -243,7 +248,7 @@ section.redbg h2{color:#FFFDFB}
 <p class="app-link">매장관리 프로그램 직접 써보기 → <a href="/eplition/app/">thesarakims.com/eplition/app</a></p>
 <script>
 function fit(){document.querySelectorAll('.frame').forEach(function(f){f.firstElementChild.style.transform='scale('+(f.clientWidth/1920)+')'})}
-addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(fit);
+addEventListener('resize',fit);document.querySelectorAll('a.lnk').forEach(function(a){if(!a.getAttribute('href').startsWith('#')){a.target='_blank';a.rel='noopener'}});fit();document.fonts&&document.fonts.ready.then(fit);
 </script>
 </body>
 </html>
