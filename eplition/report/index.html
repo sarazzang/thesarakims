@@ -91,6 +91,12 @@ section.redbg h2{color:#FFFDFB}
 .shots{gap:40px}
 .shots .shot{width:360px}
 .shots .shot img{width:360px;height:520px}
+.covsum{flex:1;display:flex;flex-direction:column}
+.crow{display:flex;gap:36px;align-items:baseline;padding:30px 0;border-top:1px solid #3A3A42}
+.crow:first-child{border-top:none;padding-top:0}
+.crow .cn{font-size:48px;font-weight:900;color:#FF6B72;width:150px;flex:none;margin:0;line-height:1.1}
+.crow h3{font-size:40px;color:#F5F2EE;margin:0 0 8px}
+.crow p{font-size:30px;color:#C9C4BE;line-height:1.45}
 
 *{animation:none!important}
 .app-link{display:block;max-width:1280px;margin:28px auto 0;text-align:center;font-family:'Noto Sans KR',sans-serif;color:#F5F2EE;font-size:16px}
@@ -100,11 +106,19 @@ section.redbg h2{color:#FFFDFB}
 </head>
 <body>
 <main class="deck">
-<div class="frame"><div class="scaler"><section id="cover" class="dark" style="justify-content:center">
+<div class="frame"><div class="scaler"><section id="cover" class="dark" style="flex-direction:row;align-items:center;gap:96px">
+<div style="width:700px;flex:none">
 <p class="eyebrow">이플리션 · 전주가 · 본가전주옥</p>
-<h1>이플리션 12월 작업 보고</h1>
-<p class="sub">2026년 12월 17일 업무 시작 이후 만든 것과 다음 단계</p>
-<p class="meta">김사라 팀장 · 2026.12.22</p>
+<h1>이플리션<br>12월 작업 보고</h1>
+<p class="sub">12/17 업무 시작 후 만든 것 한눈에</p>
+<p style="font-size:28px;color:#9C968F;margin-top:72px">김사라 팀장 · 2026.12.23</p>
+</div>
+<div class="covsum">
+<div class="crow"><p class="cn">6개</p><div><h3>기획·운영 문서</h3><p>사업 기획서, 업무 합의서, 앱 기획서, UI/UX 흐름, AX 로드맵, 마일스톤 페이지</p></div></div>
+<div class="crow"><p class="cn">1개</p><div><h3>매장관리 프로그램 시안</h3><p>시제노트·결산 엑셀을 앱 하나로. 본사·점장·매니저별로 지금 써볼 수 있어요</p></div></div>
+<div class="crow"><p class="cn">20장</p><div><h3>설명서 + 시연 영상</h3><p>웹·PDF 설명서와 35초 영상</p></div></div>
+<div class="crow"><p class="cn">다음</p><div><h3>파일럿 2개 매장 실사용</h3><p>대표님 검토 후 강서구청점·신정역점에서 한 달 운영</p></div></div>
+</div>
 
 </section>
 </div></div>
