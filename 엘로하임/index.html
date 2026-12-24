@@ -55,6 +55,7 @@ svg{display:block;width:100%;height:auto}
 .strip .ph{aspect-ratio:3/4}
 .ph{position:relative;overflow:hidden;margin:0}
 .ph>svg,.ph>img{display:block;width:100%;height:100%;object-fit:cover}
+.ph>small{position:absolute;left:0;bottom:0;padding:6px 12px;background:var(--ink);color:#fff;font-size:14px}
 .ph>em{position:absolute;white-space:nowrap;left:10px;top:10px;padding:3px 9px;background:var(--ink);color:#fff;font:500 13px/1.5 'IBM Plex Sans KR',sans-serif}
 
 .say{text-align:center}
@@ -66,7 +67,7 @@ svg{display:block;width:100%;height:auto}
 .tale article{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-inline:calc(-1*max(5vw,20px))}
 .tale article:nth-child(even) .ph{order:2}
 .tale .ph{height:100%;min-height:clamp(300px,38vw,520px)}
-.tale .ph>svg{position:absolute;inset:0}
+.tale .ph>svg,.tale .ph>img{position:absolute;inset:0}
 .tale article>div:last-child{padding:clamp(34px,6vw,96px) max(5vw,20px);max-width:660px}
 .tale h2{font-size:clamp(31px,4.2vw,54px)}
 .tale p{margin-top:18px;font-size:clamp(17px,1.5vw,19px)}
@@ -411,7 +412,8 @@ const BOX = (x, y, k, c, d) => `<g transform="translate(${x} ${y}) scale(${k})">
 const SUN = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 
 /* 사진이 오면 a/ 폴더에 넣고 아래 빈 칸에 경로만 적으면 그림 대신 사진이 나와요. 예) togo: '/a/elohaim-togo.webp' */
-const PHOTO = {hero: '', s1: '', s2: '', s3: '', s4: '', s5: '', togo: '', maker: '', boxes: '', tomato: '', blueberry: ''};
+const PHOTO = {hero: '', s1: '', s2: '', s3: '', s4: '', s5: '', togo: '', maker: '', boxes: '', tomato: '', blueberry: '', ...(DEMO && DEMO.photo)};
+const CAPTION = {togo: '선교사님의 현지 활동 사진'};   // 사진을 넣었을 때만 보이는 설명
 const ART = {
   hero: ['마스크팩을 붙이고 웃는 사람과 두 가지 마스크팩', '0 0 1080 560', `${STAR(120, 150, 62, '#fff')}${STAR(962, 116, 48, '#fff')}${STAR(866, 40, 26, '#ffe35a')}
     <path d="M176 560c12-88 110-124 236-136h256c126 12 224 48 236 136z" fill="#fff"/><path d="M540 424h128c126 12 224 48 236 136H640c-20-60-60-110-100-136z" fill="#ffe9df"/><path d="M452 418l88 100 88-100 30 12-104 130h-28L422 430z" fill="#f3d9cd"/>
@@ -433,7 +435,7 @@ const ART = {
 };
 document.querySelectorAll('[data-ph]').forEach(el => {
   const k = el.dataset.ph, [alt, box, body, want] = ART[k];
-  if (PHOTO[k]) { const i = new Image(); i.alt = alt; i.src = PHOTO[k]; if (k !== 'hero') i.loading = 'lazy'; el.append(i); return; }
+  if (PHOTO[k]) { const i = new Image(); i.alt = alt; i.src = PHOTO[k]; if (k !== 'hero') i.loading = 'lazy'; el.append(i); if (CAPTION[k]) { const c = document.createElement('small'); c.textContent = CAPTION[k]; el.append(c); } return; }
   el.innerHTML = svg(box, body, alt);
   if (DEMO && k !== 'hero') { const t = document.createElement('em'); t.textContent = '사진 자리: ' + want; el.append(t); }
 });
