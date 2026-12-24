@@ -34,7 +34,7 @@ svg{display:block;width:100%;height:auto}
 .btn i{width:10px;height:10px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(5vw,20px);height:64px;background:#fff;border-bottom:3px solid var(--red)}
-.top>a{font-family:var(--big);font-size:23px;color:var(--red);text-decoration:none}
+.top img{display:block;width:auto;height:38px}
 .top nav{display:flex;gap:26px;font-size:16px;font-weight:500}
 .top nav a{text-decoration:none;padding:10px 0}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -213,7 +213,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
 </head>
 <body>
 <header class="top">
-  <a href="#top" lang="en">Elohaim</a>
+  <a href="#top"><img src="/a/elohaim-logo.webp" width="300" height="75" alt="Elohaim"></a>
   <nav aria-label="메뉴"><a href="#why">이야기</a><a href="#pack">마스크팩</a><a href="#free">무료 이벤트</a><a href="#order">주문하기</a></nav>
 </header>
 
@@ -266,16 +266,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
 <section class="band" id="pack"><div class="in">
   <h2>빨간 토마토, 보라 블루베리</h2>
   <div class="packs">
-    <figure><div class="ph" data-ph="tomato"></div><figcaption><h3>토마토 마스크</h3><p>1세트 10장</p></figcaption></figure>
-    <figure><div class="ph" data-ph="blueberry"></div><figcaption><h3>블루베리 마스크</h3><p>1세트 10장</p></figcaption></figure>
+    <figure><div class="ph" data-ph="tomato"></div><figcaption><h3>토마토 마스크</h3><p>보습과 유수분 관리를 위한 시트 마스크예요. 라이코펜이 풍부하다고 알려진 토마토추출물을 담았어요.</p></figcaption></figure>
+    <figure><div class="ph" data-ph="blueberry"></div><figcaption><h3>블루베리 마스크</h3><p>보습과 유수분 관리를 위한 시트 마스크예요. 안토시아닌이 풍부하다고 알려진 블루베리추출물을 담았어요.</p></figcaption></figure>
   </div>
   <div class="price">
     <div><s>기존 판매가 30,000원</s><br><b>14,900원</b></div>
     <p><strong>반값인 이유는 사용기한이에요.</strong> 2027년 6월까지라 5월 안에 모두 보내 드리려고 해요. 10장이면 일주일에 두 장씩 써도 5주면 다 씁니다.</p>
   </div>
   <ol class="use">
-    <li><div id="u1"></div><b>세안하고 결 정돈</b><span>토너로 피부결을 정돈해요.</span></li>
-    <li><div id="u2"></div><b>얼굴에 맞춰 붙이기</b><span>얇은 시트를 펴서 밀착시켜요.</span></li>
+    <li><div id="u1"></div><b>세안하고 결 정돈</b><span>스킨으로 피부결을 정돈하고 시트를 펼쳐요.</span></li>
+    <li><div id="u2"></div><b>얼굴에 맞춰 붙이기</b><span>눈, 코, 입부터 맞춘 뒤 고르게 밀착시켜요.</span></li>
     <li><div id="u3"></div><b>10~20분 뒤 떼기</b><span>남은 에센스는 가볍게 두드려 흡수시켜요.</span></li>
   </ol>
 </div></section>
@@ -352,14 +352,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
   </div>
   <dl class="spec"><h3>상품 정보</h3>
     <div><dt>제품</dt><dd>Elohaim(엘로하임) 슈퍼푸드 마스크팩 토마토, 블루베리</dd></div>
-    <div><dt>구성</dt><dd>1세트 10장</dd></div>
-    <div><dt>제조사</dt><dd>제이엠비코스라인</dd></div>
+    <div><dt>구성</dt><dd>1세트 10장 (토마토 10장 또는 블루베리 10장)</dd></div>
+    <div><dt>용량</dt><dd>한 장 25ml</dd></div>
+    <div><dt>제조업자 및<br>책임판매업자</dt><dd>제이엠비코스라인㈜, 인천광역시 남동구 호구포로 14번길 37</dd></div>
+    <div><dt>소비자 상담실</dt><dd>070-7585-3223</dd></div>
     <div><dt>제조국</dt><dd>대한민국</dd></div>
     <div><dt>사용기한</dt><dd>2027년 6월</dd></div>
-    <!-- 판매를 열기 전에 상자에 적힌 그대로 채워 주세요: 한 장 용량, 화장품책임판매업자, 전성분(2종), 정확한 사용기한 -->
-    <div data-todo><dt>용량</dt><dd>상자 확인 후 적을 자리</dd></div>
-    <div data-todo><dt>책임판매업자</dt><dd>상자 확인 후 적을 자리</dd></div>
-    <div data-todo><dt>전성분</dt><dd>상자 확인 후 적을 자리</dd></div>
+    <!-- 아래는 2024년 4월 봉투 인쇄 원본의 국문 표기예요. 판매를 열기 전에 실제 봉투와 같은지, 정확한 사용기한이 며칠인지 확인해 주세요 -->
+    <div><dt>전성분<br>토마토</dt><dd>정제수, 부틸렌글라이콜, 글리세린, 1,2-헥산다이올, 락토바실러스/콩발효추출물, 잇꽃꽃추출물, 작약꽃추출물, 토마토추출물(120ppm), 해당화추출물, 락토바실러스/쌀발효물, 락토바실러스/인삼뿌리발효여과물, 효모/감자추출물발효여과물, 효모/율무씨발효여과물, 다이에톡시에틸석시네이트, 베타인, 세라마이드엔피, 소듐하이알루로네이트, 안하이드로자일리톨, 알지닌, 에리스리톨, 옥틸도데세스-16, 자일리톨, 자일리틸글루코사이드, 카보머, 카프릴릭/카프릭트라이글리세라이드, 포스포리피드, 폴리글루타믹애씨드, 프로판다이올, 하이드로제네이티드레시틴, 하이드록시아세토페논, 하이드록시에틸우레아, 알란토인, 다이소듐이디티에이, 향료</dd></div>
+    <div><dt>전성분<br>블루베리</dt><dd>정제수, 부틸렌글라이콜, 글리세린, 락토바실러스/콩발효추출물, 로우스위트블루베리추출물(125ppm), 서양산딸기추출물, 아사이팜열매추출물, 크랜베리추출물, 락토바실러스/쌀발효물, 락토바실러스/인삼뿌리발효여과물, 효모/감자추출물발효여과물, 효모/율무씨발효여과물, 1,2-헥산다이올, 다이에톡시에틸석시네이트, 베타인, 세라마이드엔피, 소듐하이알루로네이트, 아이소펜틸다이올, 안하이드로자일리톨, 알지닌, 에리스리톨, 옥틸도데세스-16, 자일리톨, 자일리틸글루코사이드, 카보머, 카프릴릭/카프릭트라이글리세라이드, 포스포리피드, 폴리글루타믹애씨드, 프로판다이올, 하이드로제네이티드레시틴, 하이드록시아세토페논, 하이드록시에틸우레아, 알란토인, 다이소듐이디티에이, 향료</dd></div>
+    <div><dt>사용할 때의<br>주의사항</dt><dd>1. 화장품 사용 시 또는 사용 후 직사광선에 의하여 사용부위가 붉은 반점, 부어오름 또는 가려움증 등의 이상 증상이나 부작용이 있는 경우에는 전문의 등과 상담할 것<br>2. 상처가 있는 부위 등에는 사용을 자제할 것<br>3. 보관 및 취급 시의 주의사항: 어린이의 손이 닿지 않는 곳에 보관할 것, 직사광선을 피해서 보관할 것<br>4. 눈 주위를 피하여 사용할 것</dd></div>
+    <div><dt>품질 보증</dt><dd>상품에 이상이 있으면 공정거래위원회 고시 「소비자분쟁해결기준」에 따라 보상해 드려요.</dd></div>
   </dl>
 </div></section>
 </main>
@@ -381,22 +384,12 @@ const $ = id => document.getElementById(id), won = n => n.toLocaleString('ko-KR'
 /* ---------- 그림 ---------- */
 const TOMATO = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 50})"><circle r="50" fill="#e8412c"/><path d="M18-46.6A50 50 0 1 1-34 36.7C10 40 40 4 18-46.6z" fill="#c22c1a"/><ellipse cx="-20" cy="-20" rx="11" ry="7" fill="#ff9a86" transform="rotate(-38 -20 -20)"/><path d="M0-40c-8-10-22-10-30-4 8 0 12 6 14 12 4-4 10-6 14-4 0 6 4 12 10 14 0-8 2-12 6-16 8 2 14 6 18 12 2-12-8-20-20-20 2-6 8-10 14-10-10-6-22 0-26 16z" fill="#2f7d3a"/></g>`;
 const BERRY = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r / 50})"><circle r="50" fill="#4d3cc0"/><path d="M20-46A50 50 0 1 1-36 34C8 38 40 2 20-46z" fill="#2c1f7d"/><path d="M-4-34l8 9 12-2-4 11 8 9-12 1-5 11-6-10-12-1 7-10-4-11z" fill="#1f1560"/><ellipse cx="-26" cy="-14" rx="8" ry="5" fill="#9d90f0" transform="rotate(-50 -26 -14)"/></g>`;
-const pack = (kind, id) => {
-  const t = kind === 'tomato', c = t ? '#e8412c' : '#3c2b9e', d = t ? '#c22c1a' : '#2c1f7d';
-  const line = t
-    ? `<circle cx="112" cy="268" r="42"/><circle cx="178" cy="284" r="34"/><path d="M112 232c-10-10-20-8-26-4m26 4c2-12 12-16 20-14m-20 14c8 6 18 6 24 2m-24-2c-4 8-2 14 2 18M178 254c-8-8-16-6-20-2m20 2c2-10 10-12 16-10m-16 10c6 4 14 4 18 0"/>`
-    : `<circle cx="100" cy="286" r="28"/><circle cx="150" cy="292" r="30"/><circle cx="198" cy="284" r="26"/><circle cx="124" cy="244" r="27"/><circle cx="174" cy="242" r="27"/><path d="M116 236l8 6 8-6-2 10 6 6h-24l6-6zM166 234l8 6 8-6-2 10 6 6h-24l6-6zM142 284l8 6 8-6-2 10 6 6h-24l6-6z"/>`;
-  return `<defs><linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fbf6f3"/><stop offset="1" stop-color="#e6dbd6"/></linearGradient></defs>
-  <path d="M8 6h264l-4 388H12z" fill="url(#g${id})"/><path d="M8 6h264l-1 92L10 140z" fill="${c}"/><path d="M236 6h36l-1 92-35 6z" fill="${d}"/>
-  <path d="M9 18h262M12 382h256" stroke="#24140f" stroke-opacity=".16" stroke-width="2"/>
-  <text x="32" y="62" fill="#fff" font-family="Georgia,serif" font-style="italic" font-size="29">SuperFood</text>
-  <text x="32" y="93" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="24">${t ? 'Tomato' : 'Blueberry'} Mask</text>
-  <g fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${line}</g>
-  <text x="140" y="362" text-anchor="middle" fill="${c}" font-family="Georgia,serif" font-style="italic" font-size="22">Elohaim</text>`;
-};
+/* 봉투 앞면은 인쇄 원본(2024년 4월 PDF)에서 가져온 그림이에요 */
+const pack = (kind, id) => `<defs><linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#24140f" stop-opacity="0"/><stop offset=".7" stop-color="#24140f" stop-opacity=".02"/><stop offset="1" stop-color="#24140f" stop-opacity=".16"/></linearGradient></defs>
+  <image href="/a/elohaim-pack-${kind}.webp" y="6" width="280" height="388" preserveAspectRatio="none"/><path d="M0 6h280v388H0z" fill="url(#g${id})"/><path d="M0 15h280M0 385h280" stroke="#24140f" stroke-opacity=".12" stroke-width="1.5"/>`;
 const svg = (box, body, label) => `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body}</svg>`;
 let gid = 0;
-const PACK = (kind, x, y, k, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(-140 -200)"><path d="M26 22h264l-4 388H30z" fill="#24140f" opacity=".16"/>${pack(kind, 'x' + ++gid)}</g>`;
+const PACK = (kind, x, y, k, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(-140 -200)"><path d="M16 22h280v388H16z" fill="#24140f" opacity=".16"/>${pack(kind, 'x' + ++gid)}</g>`;
 /* 얼굴: mask 를 붙인 모습 / 맨얼굴. 가운데가 0,0 이고 얼굴 높이는 약 380 */
 const FACE = (mask, joy) => `<path d="M-168 20C-196-150-110-236 0-236S196-150 168 20C176 110 150 170 120 190H-120C-150 170-176 110-168 20z" fill="#3a201a"/>
 <path d="M-58 120h116v120H-58z" fill="#e9ab8b"/><path d="M-58 160c30 34 86 34 116 0v34c-30 26-86 26-116 0z" fill="#d08e6d"/>
