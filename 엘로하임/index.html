@@ -226,10 +226,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
 
 <section class="band free" id="free"><div class="in">
   <h2>먼저 써 보실 100분께</h2>
-  <p class="zero"><span><small>마스크팩 1세트 10장</small>0원</span><span>+</span><span><small>택배비</small>4,000원</span></p>
+  <p class="zero"><span><small>마스크팩 1장</small>0원</span><span>+</span><span><small>택배비</small>4,000원</span></p>
   <ul class="notes">
     <li>배송지를 적고 택배비를 결제하면 신청이 끝나요.</li>
-    <li>결제가 끝난 순서로 100명이 차면 바로 닫습니다. 한 분, 한 주소에 1세트예요.</li>
+    <li>결제가 끝난 순서로 100명이 차면 바로 닫습니다. 한 분, 한 주소에 1장이에요.</li>
     <li>무료 이벤트 주문에서는 선교사님께 가는 돈이 없어요. 써 보고 좋으시면 다음에 한 세트 사 주세요.</li>
   </ul>
   <p id="fullTxt" style="margin-top:24px" hidden><strong>100명이 모두 찼어요.</strong> 지금은 1세트 14,900원에 사실 수 있고, 2세트부터 무료배송이에요.</p>
@@ -242,7 +242,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
   <form id="form" novalidate>
     <div class="kind" role="radiogroup" aria-label="주문 종류">
       <label><input type="radio" name="kind" id="k-sale" value="sale" checked><b>구매하기</b>1세트 14,900원</label>
-      <label><input type="radio" name="kind" id="k-event" value="event"><b>무료 이벤트</b><span id="leftTxt">0원 + 택배비 4,000원</span></label>
+      <label><input type="radio" name="kind" id="k-event" value="event"><b>무료 이벤트</b><span id="leftTxt">1장 0원 + 택배비 4,000원</span></label>
     </div>
     <div>
       <fieldset id="fsSale"><legend>몇 세트 보내 드릴까요?</legend>
@@ -357,14 +357,14 @@ function draw() {
   $('fsSale').hidden = ev; $('fsEvent').hidden = !ev;
   $('q-tomato').textContent = cart.tomato; $('q-blueberry').textContent = cart.blueberry;
   $('orderTitle').textContent = ev ? '무료 이벤트 신청' : '주문하기';
-  $('sumWhat').textContent = ev ? '마스크팩 1세트' : `마스크팩 ${n}세트`;
+  $('sumWhat').textContent = ev ? '마스크팩 1장' : `마스크팩 ${n}세트`;
   $('sumPrice').textContent = won(price); $('sumShip').textContent = ship || !n ? won(ship) : '무료'; $('sumTot').textContent = won(price + ship);
   const hint = !ev && n === 1 ? `${won(M.price - M.ship)}만 더하면 2세트를 무료배송으로 받아요.` : '';
   $('hint').hidden = !hint; $('hint').textContent = hint;
   const open = ev ? M.eventOpen : M.saleOpen, b = $('pay');
   b.disabled = !open || (!ev && !n);
   b.textContent = !open ? '곧 열려요' : ev ? '택배비 결제하고 신청하기' : '카드로 결제하기';
-  $('leftTxt').textContent = full ? '마감됐어요' : M.eventOpen && M.left != null ? `0원 + 택배비 ${won(M.ship)}, ${M.left}자리 남음` : `0원 + 택배비 ${won(M.ship)}`;
+  $('leftTxt').textContent = full ? '마감됐어요' : M.eventOpen && M.left != null ? `1장 0원 + 택배비 ${won(M.ship)}, ${M.left}자리 남음` : `1장 0원 + 택배비 ${won(M.ship)}`;
   $('goFree').disabled = full ? !M.saleOpen : !M.eventOpen;
   $('goFree').firstChild.textContent = full && M.saleOpen ? '1세트 14,900원에 구매하기' : M.eventOpen && !full ? '무료로 신청하기' : '곧 열려요';
 }
