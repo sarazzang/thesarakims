@@ -101,6 +101,7 @@ legend{font-weight:700;font-size:21px;padding:0;margin-bottom:14px}
 .dot{width:18px;height:18px;border-radius:50%;flex:none}
 .qty{display:flex;border:1.5px solid var(--ink);background:#fff}
 .qty button{width:46px;height:46px;border:0;background:none;font-size:22px;cursor:pointer}
+.qty button:disabled{color:#b9aca5;cursor:not-allowed;background:none}
 .qty button:hover{background:var(--sun)}
 .qty output{width:44px;line-height:46px;text-align:center;font-weight:700}
 .flavor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -246,8 +247,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
     </div>
     <div>
       <fieldset id="fsSale"><legend>몇 세트 보내 드릴까요?</legend>
-        <div class="row"><span><i class="dot" style="background:var(--red)"></i>토마토 10장</span><div class="qty"><button type="button" data-k="tomato" data-d="-1" aria-label="토마토 한 세트 빼기">−</button><output id="q-tomato">1</output><button type="button" data-k="tomato" data-d="1" aria-label="토마토 한 세트 더하기">+</button></div></div>
-        <div class="row"><span><i class="dot" style="background:var(--blue)"></i>블루베리 10장</span><div class="qty"><button type="button" data-k="blueberry" data-d="-1" aria-label="블루베리 한 세트 빼기">−</button><output id="q-blueberry">1</output><button type="button" data-k="blueberry" data-d="1" aria-label="블루베리 한 세트 더하기">+</button></div></div>
+        <div class="row"><span><i class="dot" style="background:var(--red)"></i>토마토 10장<small id="so-tomato" hidden>&nbsp;품절</small></span><div class="qty"><button type="button" data-k="tomato" data-d="-1" aria-label="토마토 한 세트 빼기">−</button><output id="q-tomato">1</output><button type="button" data-k="tomato" data-d="1" aria-label="토마토 한 세트 더하기">+</button></div></div>
+        <div class="row"><span><i class="dot" style="background:var(--blue)"></i>블루베리 10장<small id="so-blueberry" hidden>&nbsp;품절</small></span><div class="qty"><button type="button" data-k="blueberry" data-d="-1" aria-label="블루베리 한 세트 빼기">−</button><output id="q-blueberry">1</output><button type="button" data-k="blueberry" data-d="1" aria-label="블루베리 한 세트 더하기">+</button></div></div>
       </fieldset>
       <fieldset id="fsEvent" hidden><legend>어떤 팩을 받아 보실래요?</legend>
         <div class="flavor"><label><input type="radio" name="flavor" id="v-tomato" value="tomato" checked><i class="dot" style="background:var(--red)"></i>토마토</label><label><input type="radio" name="flavor" id="v-blueberry" value="blueberry"><i class="dot" style="background:var(--blue)"></i>블루베리</label></div>
@@ -343,16 +344,22 @@ ${TOMATO(92, 506, 74)}${TOMATO(214, 540, 56)}${BERRY(420, 556, 34)}${BERRY(484, 
 $('tape').innerHTML = ('<span>선교사님을 돕는 마스크팩</span><span>1세트 10장 14,900원</span><span>2세트부터 무료배송</span>').repeat(8);
 
 /* ---------- 주문 ---------- */
-let M = {saleOpen: false, eventOpen: false, price: 14900, ship: 4000, freeQty: 2, max: 20, eventLimit: 100, left: null};
+let M = {saleOpen: false, eventOpen: false, price: 14900, ship: 4000, freeQty: 2, max: 20, eventLimit: 100, left: null, avail: null};
 const cart = {tomato: 1, blueberry: 1};
 const kind = () => document.querySelector('[name=kind]:checked').value;
 const eventFull = () => M.left === 0;
-const toSale = () => { const v = document.querySelector('[name=flavor]:checked').value; cart.tomato = +(v === 'tomato'); cart.blueberry = +(v === 'blueberry'); $('k-sale').checked = true; };
+const can = k => M.avail ? M.avail[k] : M.max;       // 종류별로 담을 수 있는 수
+const soldOut = () => !can('tomato') && !can('blueberry');
+const toSale = () => { let v = document.querySelector('[name=flavor]:checked').value; if (!can(v)) v = v === 'tomato' ? 'blueberry' : 'tomato'; cart.tomato = +(v === 'tomato'); cart.blueberry = +(v === 'blueberry'); $('k-sale').checked = true; };
 const refresh = () => call('/info').then(d => { M = {...M, ...d}; draw(); }).catch(() => {});
 function draw() {
   const full = eventFull();
-  $('k-event').disabled = full; $('fullTxt').hidden = !full;
+  $('k-event').disabled = full; $('fullTxt').hidden = !full || soldOut();
   if (full && $('k-event').checked) toSale();       // 마감되면 신청 자리에서 바로 구매로
+  for (const k of ['tomato', 'blueberry']) {
+    cart[k] = Math.min(cart[k], can(k)); $('so-' + k).hidden = can(k) > 0;
+    document.querySelector(`[data-k=${k}][data-d="1"]`).disabled = can(k) < M.max && cart[k] >= can(k);
+  }
   const ev = kind() === 'event', n = cart.tomato + cart.blueberry, price = ev ? 0 : n * M.price, ship = ev || (n && n < M.freeQty) ? M.ship : 0;
   $('fsSale').hidden = ev; $('fsEvent').hidden = !ev;
   $('q-tomato').textContent = cart.tomato; $('q-blueberry').textContent = cart.blueberry;
@@ -363,10 +370,10 @@ function draw() {
   $('hint').hidden = !hint; $('hint').textContent = hint;
   const open = ev ? M.eventOpen : M.saleOpen, b = $('pay');
   b.disabled = !open || (!ev && !n);
-  b.textContent = !open ? '곧 열려요' : ev ? '택배비 결제하고 신청하기' : '카드로 결제하기';
+  b.textContent = !open ? '곧 열려요' : !ev && soldOut() ? '모두 팔렸어요' : ev ? '택배비 결제하고 신청하기' : '카드로 결제하기';
   $('leftTxt').textContent = full ? '마감됐어요' : M.eventOpen && M.left != null ? `1장 0원 + 택배비 ${won(M.ship)}, ${M.left}자리 남음` : `1장 0원 + 택배비 ${won(M.ship)}`;
-  $('goFree').disabled = full ? !M.saleOpen : !M.eventOpen;
-  $('goFree').firstChild.textContent = full && M.saleOpen ? '1세트 14,900원에 구매하기' : M.eventOpen && !full ? '무료로 신청하기' : '곧 열려요';
+  $('goFree').disabled = full ? !M.saleOpen || soldOut() : !M.eventOpen;
+  $('goFree').firstChild.textContent = full && M.saleOpen && soldOut() ? '모두 팔렸어요' : full && M.saleOpen ? '1세트 14,900원에 구매하기' : M.eventOpen && !full ? '무료로 신청하기' : '곧 열려요';
 }
 document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
   const n = cart.tomato + cart.blueberry, d = +b.dataset.d;
@@ -417,7 +424,7 @@ $('form').onsubmit = async e => {
     await TossPayments(d.clientKey).payment({customerKey: id}).requestPayment({method: 'CARD', amount: {currency: 'KRW', value: d.amount}, orderId: d.orderId, orderName: d.orderName,
       successUrl: back + '?pay=ok', failUrl: back + '?pay=fail', customerName: v('s-name'), customerMobilePhone: v('s-phone').replace(/\D/g, ''),
       card: {useEscrow: false, flowMode: 'DEFAULT', useCardPoint: false, useAppCardOnly: false}});
-  } catch (x) { draw(); if (ev) refresh(); fail(x.code === 'USER_CANCEL' ? '결제를 취소했어요.' : x.message || '결제창을 열지 못했어요.'); }
+  } catch (x) { draw(); refresh(); fail(x.code === 'USER_CANCEL' ? '결제를 취소했어요.' : x.message || '결제창을 열지 못했어요.'); }
 };
 
 function finish(title, text, order) {
