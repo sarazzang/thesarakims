@@ -60,12 +60,7 @@ svg{display:block;width:100%;height:auto}
 .two h3{font:400 clamp(26px,3.2vw,38px)/1.15 var(--big)}
 .two svg{max-width:270px;margin:0 auto 14px}
 
-.money{background:var(--paper)}
-.bar{display:flex;margin-top:40px;color:#fff}
-.bar div{padding:22px clamp(14px,2.4vw,28px);display:flex;flex-direction:column;gap:2px}
-.bar b{font:400 clamp(24px,4.4vw,48px)/1.1 var(--big);white-space:nowrap}
-.bar div:first-child{flex:0 0 67.1%;background:var(--red)}
-.bar div:last-child{flex:1;background:var(--blue)}
+.share{margin-top:18px;font-size:14px;color:var(--soft)}
 .notes{list-style:none;margin-top:26px;display:grid;gap:8px;max-width:44em}
 .notes li{padding-left:20px;position:relative}
 .notes li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;background:var(--red)}
@@ -200,7 +195,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
     <article>
       <svg viewBox="0 0 270 190" aria-hidden="true"><ellipse cx="135" cy="172" rx="112" ry="10" fill="#e3c21f"/><path d="M52 58h166l-14 100a16 16 0 0 1-16 14H82a16 16 0 0 1-16-14z" fill="#e8412c"/><path d="M160 58h58l-14 100a16 16 0 0 1-16 14h-46z" fill="#c22c1a"/><path d="M38 40h194v24H38z" fill="#24140f"/><path d="M135 146c-34-20-42-36-34-48 8-11 26-9 34 5 8-14 26-16 34-5 8 12 0 28-34 48z" fill="#fff"/><path d="M96 40c0-34 78-34 78 0" fill="none" stroke="#24140f" stroke-width="9"/></svg>
       <h3>선교사님께</h3>
-      <p>1세트에 10,000원이 선교사님 몫이에요. 남은 마스크팩이 팔리는 만큼 선교사님이 하던 일을 이어 가시는 데 보탬이 돼요.</p>
+      <p>남은 마스크팩이 팔리는 만큼 선교사님이 하던 일을 이어 가시는 데 보탬이 돼요.</p>
     </article>
     <article>
       <svg viewBox="0 0 270 190" aria-hidden="true"><ellipse cx="135" cy="174" rx="116" ry="9" fill="#c22c1a"/><path d="M135 134C104 116 62 114 26 124v44c36-10 78-8 109 6 31-14 73-16 109-6v-44c-36-10-78-8-109 10z" fill="#fff"/><path d="M135 134v40c31-14 73-16 109-6v-44c-36-10-78-8-109 10z" fill="#ffe9df"/><path d="M68 72h134c0 32-26 52-67 52s-67-20-67-52z" fill="#ffe35a"/><path d="M150 72h52c0 32-26 52-67 52 10-10 15-28 15-52z" fill="#f2c92a"/><path d="M80 72c4-30 32-42 55-42s51 12 55 42z" fill="#fff"/><path d="M112 18c-7-8 7-10 0-18M136 16c-7-8 7-10 0-18M160 18c-7-8 7-10 0-18" transform="translate(0 6)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
@@ -208,16 +203,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
       <p>선교사님은 토고에서 아이들의 주일 식사비와 교육비를 지원해 왔어요. 아이들이 든든히 먹고 공부하는 하루를 위해 이 팩을 만들었습니다.</p>
     </article>
   </div>
-</div></section>
-
-<section class="band money"><div class="in">
-  <h2>14,900원은 이렇게 나뉘어요</h2>
-  <div class="bar"><div><span>선교사님</span><b>10,000원</b></div><div><span>사라킴</span><b>4,900원</b></div></div>
-  <ul class="notes">
-    <li>무료배송 주문은 택배비를 선교사님과 사라킴이 나눠 내요. 한 주문에 선교사님이 3,000원, 사라킴이 1,000원까지 냅니다.</li>
-    <li>사라킴 몫에서 포장비와 카드 수수료 같은 판매 비용을 냅니다.</li>
-    <li>제품을 사는 것이라 기부금 영수증은 나오지 않아요.</li>
-  </ul>
+  <!-- 비율이 정해지면 ○ 두 곳을 채워 주세요 -->
+  <p class="share" data-todo>수익금의 ○%는 아프리카 후원비로, 나머지 ○%는 운영경비로 쓰입니다.</p>
 </div></section>
 
 <section class="band" id="pack"><div class="in">
