@@ -232,6 +232,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:16px;color:#ff
     <li>결제가 끝난 순서로 100명이 차면 바로 닫습니다. 한 분, 한 주소에 1세트예요.</li>
     <li>무료 이벤트 주문에서는 선교사님께 가는 돈이 없어요. 써 보고 좋으시면 다음에 한 세트 사 주세요.</li>
   </ul>
+  <p id="fullTxt" hidden><strong>100명이 모두 찼어요.</strong> 지금은 1세트 14,900원에 사실 수 있고, 2세트부터 무료배송이에요.</p>
   <button class="btn" type="button" id="goFree">무료로 신청하기<i></i></button>
 </div></section>
 
@@ -346,7 +347,12 @@ let M = {saleOpen: false, eventOpen: false, price: 14900, ship: 3500, freeQty: 2
 const cart = {tomato: 1, blueberry: 1};
 const kind = () => document.querySelector('[name=kind]:checked').value;
 const eventFull = () => M.left === 0;
+const toSale = () => { const v = document.querySelector('[name=flavor]:checked').value; cart.tomato = +(v === 'tomato'); cart.blueberry = +(v === 'blueberry'); $('k-sale').checked = true; };
+const refresh = () => call('/info').then(d => { M = {...M, ...d}; draw(); }).catch(() => {});
 function draw() {
+  const full = eventFull();
+  $('k-event').disabled = full; $('fullTxt').hidden = !full;
+  if (full && $('k-event').checked) toSale();       // 마감되면 신청 자리에서 바로 구매로
   const ev = kind() === 'event', n = cart.tomato + cart.blueberry, price = ev ? 0 : n * M.price, ship = ev || (n && n < M.freeQty) ? M.ship : 0;
   $('fsSale').hidden = ev; $('fsEvent').hidden = !ev;
   $('q-tomato').textContent = cart.tomato; $('q-blueberry').textContent = cart.blueberry;
@@ -355,12 +361,12 @@ function draw() {
   $('sumPrice').textContent = won(price); $('sumShip').textContent = ship || !n ? won(ship) : '무료'; $('sumTot').textContent = won(price + ship);
   const hint = !ev && n === 1 ? `${won(M.price - M.ship)}만 더하면 2세트를 무료배송으로 받아요.` : '';
   $('hint').hidden = !hint; $('hint').textContent = hint;
-  const open = ev ? M.eventOpen && !eventFull() : M.saleOpen, b = $('pay');
+  const open = ev ? M.eventOpen : M.saleOpen, b = $('pay');
   b.disabled = !open || (!ev && !n);
-  b.textContent = ev && eventFull() ? '100명이 모두 찼어요' : !open ? '곧 열려요' : ev ? '택배비 결제하고 신청하기' : '카드로 결제하기';
-  $('leftTxt').textContent = eventFull() ? '마감됐어요' : M.eventOpen && M.left != null ? `0원 + 택배비 3,500원, ${M.left}자리 남음` : '0원 + 택배비 3,500원';
-  $('goFree').disabled = !M.eventOpen || eventFull();
-  $('goFree').firstChild.textContent = eventFull() ? '100명이 모두 찼어요' : M.eventOpen ? '무료로 신청하기' : '곧 열려요';
+  b.textContent = !open ? '곧 열려요' : ev ? '택배비 결제하고 신청하기' : '카드로 결제하기';
+  $('leftTxt').textContent = full ? '마감됐어요' : M.eventOpen && M.left != null ? `0원 + 택배비 3,500원, ${M.left}자리 남음` : '0원 + 택배비 3,500원';
+  $('goFree').disabled = full ? !M.saleOpen : !M.eventOpen;
+  $('goFree').firstChild.textContent = full && M.saleOpen ? '1세트 14,900원에 구매하기' : M.eventOpen && !full ? '무료로 신청하기' : '곧 열려요';
 }
 document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
   const n = cart.tomato + cart.blueberry, d = +b.dataset.d;
@@ -368,7 +374,7 @@ document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
   cart[b.dataset.k] = Math.max(0, cart[b.dataset.k] + d); fail(''); draw();
 });
 document.querySelectorAll('[name=kind]').forEach(r => r.onchange = () => { fail(''); draw(); });
-$('goFree').onclick = () => { $('k-event').checked = true; draw(); $('order').scrollIntoView(); };
+$('goFree').onclick = () => { if (eventFull()) toSale(); else $('k-event').checked = true; draw(); $('order').scrollIntoView(); };
 document.querySelectorAll('a[href="#order"]').forEach(a => a.addEventListener('click', () => { $('k-sale').checked = true; draw(); }));
 $('s-phone').oninput = e => { const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0, 3)}-${d.slice(3)}` : `${d.slice(0, 3)}-${d.slice(3, -4)}-${d.slice(-4)}`; };
 
@@ -411,7 +417,7 @@ $('form').onsubmit = async e => {
     await TossPayments(d.clientKey).payment({customerKey: id}).requestPayment({method: 'CARD', amount: {currency: 'KRW', value: d.amount}, orderId: d.orderId, orderName: d.orderName,
       successUrl: back + '?pay=ok', failUrl: back + '?pay=fail', customerName: v('s-name'), customerMobilePhone: v('s-phone').replace(/\D/g, ''),
       card: {useEscrow: false, flowMode: 'DEFAULT', useCardPoint: false, useAppCardOnly: false}});
-  } catch (x) { draw(); fail(x.code === 'USER_CANCEL' ? '결제를 취소했어요.' : x.message || '결제창을 열지 못했어요.'); }
+  } catch (x) { draw(); if (ev) refresh(); fail(x.code === 'USER_CANCEL' ? '결제를 취소했어요.' : x.message || '결제창을 열지 못했어요.'); }
 };
 
 function finish(title, text, order) {
@@ -430,7 +436,7 @@ async function payReturn() {
     const d = await call('/confirm', {paymentKey: q.get('paymentKey'), orderId: q.get('orderId'), amount: Number(q.get('amount'))});
     finish('주문이 끝났어요. 고맙습니다', '주문번호를 캡처해 두시면 주문조회에서 볼 수 있어요.', d.order);
   } catch (x) {
-    $('form').hidden = false;
+    $('form').hidden = false; refresh();
     finish('주문을 마치지 못했어요', `${x.message} 카드가 결제됐는데 이 화면이 보이면 아래 번호를 info@thesarakims.com 으로 보내 주세요.`, q.get('orderId'));
   }
 }
@@ -439,7 +445,7 @@ const hide = new Set(), see = new IntersectionObserver(es => { es.forEach(e => h
 [document.querySelector('.hero .btn'), $('order'), document.querySelector('footer')].forEach(el => see.observe(el));
 draw();
 if (DEMO) { M = {...M, ...DEMO}; draw(); }
-else { call('/info').then(d => { M = {...M, ...d}; draw(); }).catch(() => {}); payReturn(); }
+else { refresh(); payReturn(); }
 }
 </script>
 </body>
